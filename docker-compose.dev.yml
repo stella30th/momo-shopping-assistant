@@ -1,0 +1,17 @@
+# Dev: only Postgres in Docker, run backend/frontend locally.
+# docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: momo
+      POSTGRES_USER: momo
+      POSTGRES_PASSWORD: momo
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+
+volumes:
+  pgdata-dev:
