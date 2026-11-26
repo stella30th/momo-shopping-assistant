@@ -15,7 +15,7 @@ Trợ lý tài chính cá nhân theo vòng đời đồ dùng: đọc hóa đơn
 ## Chạy toàn bộ bằng Docker
 
 ```bash
-cp .env.example .env   # điền JWT_SECRET (>= 32 ký tự) và ANTHROPIC_API_KEY
+cp .env.example .env   # điền JWT_SECRET (>= 32 ký tự) và GEMINI_API_KEY, GEMINI_MODEL
 docker compose up --build
 ```
 

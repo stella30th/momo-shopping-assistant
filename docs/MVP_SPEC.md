@@ -27,7 +27,7 @@
 | Frontend | Next.js 15 (App Router, TypeScript), Tailwind + shadcn/ui, TanStack Query, Recharts |
 | Backend | Java 21, Spring Boot 3.x (Web, Security + JWT, Data JPA, Validation, Scheduling), Flyway, springdoc-openapi |
 | DB | PostgreSQL 16 |
-| AI | Claude API (model có vision) gọi từ backend — đọc ảnh hóa đơn, chuẩn hóa tên/danh mục, viết lời giải thích. Output ép JSON schema |
+| AI | Google Gemini API (model đọc được ảnh) gọi từ backend — đọc ảnh hóa đơn, chuẩn hóa tên/danh mục, viết lời giải thích. Output ép JSON schema (`responseSchema`) |
 | Lưu ảnh | Volume Docker local (`/data/uploads`), không cần S3 cho MVP |
 | Hạ tầng | Docker Compose: `frontend`, `backend`, `postgres`. Deploy 1 VPS |
 
@@ -286,7 +286,7 @@ momo-shopping-assistant/
 │     ├─ savings/              # forecast, allocator, rebalance
 │     ├─ advisor/              # purchase-check, ai explanation
 │     ├─ notification/  scheduler/  demo/
-│     └─ ai/                   # client Claude, prompt, schema
+│     └─ ai/                   # client Gemini, prompt, schema
 │     └─ resources/db/migration/   # Flyway V1__init.sql, V2__seed_categories.sql
 └─ frontend/                   # Next.js App Router
    ├─ Dockerfile
@@ -299,7 +299,7 @@ Mỗi feature backend chia `controller / service / repository / dto / domain`; t
 
 ## 13. Câu hỏi cần chốt
 
-1. Nhà cung cấp AI: dùng Claude API (đề xuất) hay bên khác do cuộc thi yêu cầu/tài trợ?
+1. ~~Nhà cung cấp AI~~ → **Đã chốt: Google Gemini.**
 2. Có cần đăng ký tài khoản thật, hay chỉ cần tài khoản demo + đăng nhập đơn giản?
 3. Giao diện: web responsive là đủ, hay cần trông như app mobile (khung điện thoại)?
 4. Có làm màn hình S9 (chi phí mỗi ngày dùng) không?

@@ -40,9 +40,10 @@ app:
   uploads:
     dir: ${UPLOADS_DIR:./data/uploads}
   ai:
-    api-key: ${ANTHROPIC_API_KEY:}
-    model: ${AI_MODEL:claude-sonnet-5-5}
-    base-url: ${AI_BASE_URL:https://api.anthropic.com}
+    # Google Gemini (AI Studio). Model must support image input.
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
     timeout: ${AI_TIMEOUT:60s}
   demo:
     email: ${DEMO_EMAIL:demo@momo.local}
