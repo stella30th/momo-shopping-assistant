@@ -21,7 +21,7 @@ public record AppProperties(
 
     public record Uploads(String dir) {}
 
-    public record Ai(String apiKey, String model, String baseUrl, Duration timeout) {}
+    public record Ai(String apiKey, String model, List<String> fallbackModels, String baseUrl, Duration timeout) {}
 
     public record Demo(String email) {}
 }
