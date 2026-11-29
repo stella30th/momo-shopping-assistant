@@ -18,6 +18,9 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     Optional<Transaction> findByIdAndUserId(Long id, Long userId);
 
+    boolean existsByUserIdAndOccurredOnAndTypeAndAmountAndDescription(Long userId, LocalDate occurredOn,
+            TransactionType type, long amount, String description);
+
     @Query("""
             select coalesce(sum(t.amount), 0) from Transaction t
             where t.userId = :userId and t.type = :type and t.occurredOn between :from and :to

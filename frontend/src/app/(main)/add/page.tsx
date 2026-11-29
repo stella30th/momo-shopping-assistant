@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Card, Tabs } from "@/components/ui";
+import { Tabs } from "@/components/ui";
 import { useMe } from "@/features/auth/use-me";
+import { CsvImport } from "@/features/ingestion/csv-import";
 import { ManualPurchaseForm } from "@/features/ingestion/manual-purchase-form";
+import { ReceiptImport } from "@/features/ingestion/receipt-import";
 
 type Tab = "receipt" | "csv" | "manual";
 
 export default function AddTransactionPage() {
   const me = useMe();
-  const [tab, setTab] = useState<Tab>("manual");
+  const [tab, setTab] = useState<Tab>("receipt");
 
   return (
     <div className="space-y-4">
@@ -23,9 +25,9 @@ export default function AddTransactionPage() {
           { value: "manual", label: "Nhập tay" },
         ]}
       />
+      {tab === "receipt" && <ReceiptImport />}
+      {tab === "csv" && <CsvImport />}
       {tab === "manual" && (me.data ? <ManualPurchaseForm today={me.data.today} /> : <p className="text-sm text-zinc-500">Đang tải…</p>)}
-      {tab === "receipt" && <Card className="text-sm text-zinc-500">Đọc hóa đơn bằng AI — sẽ có trong bản 29/11.</Card>}
-      {tab === "csv" && <Card className="text-sm text-zinc-500">Nhập CSV — sẽ có trong bản 29/11.</Card>}
     </div>
   );
 }

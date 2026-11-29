@@ -30,6 +30,76 @@ export type LineResult = {
 
 export type PurchaseResult = { totalAmount: number; transactionCount: number; lines: LineResult[] };
 
+export type DraftLine = {
+  rawName: string;
+  name: string;
+  categoryCode: string;
+  quantity: number;
+  unitPrice: number;
+  sizeValue: number | null;
+  sizeUnit: string | null;
+  expiryDate: string | null;
+  suggestedCycleDays: number | null;
+  matchedProductId: number | null;
+  matchedProductName: string | null;
+  matchedCycleDays: number | null;
+};
+
+export type ReceiptWarning = "AI_FAILED" | "TOTAL_MISMATCH" | "DATE_MISSING" | "NO_ITEMS";
+
+export type ReceiptDraft = {
+  receiptId: number;
+  merchant: string | null;
+  purchasedOn: string;
+  total: number | null;
+  linesTotal: number;
+  items: DraftLine[];
+  warnings: ReceiptWarning[];
+};
+
+export type ColumnMapping = {
+  dateColumn: number | null;
+  descriptionColumn: number | null;
+  amountColumn: number | null;
+  debitColumn: number | null;
+  creditColumn: number | null;
+  amountSign: "NEGATIVE_IS_EXPENSE" | "ALL_EXPENSE" | null;
+};
+
+export type CsvPreview = { delimiter: string; headerRow: number; rows: string[][]; suggested: ColumnMapping };
+
+export type NormalizedRow = {
+  index: number;
+  occurredOn: string | null;
+  type: "INCOME" | "EXPENSE" | null;
+  amount: number | null;
+  description: string | null;
+  categoryCode: string | null;
+  duplicate: boolean;
+  error: string | null;
+};
+
+export type ImportRow = { occurredOn: string; type: "INCOME" | "EXPENSE"; amount: number; description: string | null; categoryCode: string };
+export type ImportResult = { imported: number; skippedDuplicates: number; totalIncome: number; totalExpense: number };
+
+const upload = (file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return form;
+};
+
 export const ingestionApi = {
   savePurchase: (body: PurchaseInput) => api<PurchaseResult>("/purchases", { method: "POST", body: JSON.stringify(body) }),
+
+  uploadReceipt: (file: File) => api<ReceiptDraft>("/receipts", { method: "POST", body: upload(file) }),
+  confirmReceipt: (id: number, body: PurchaseInput) =>
+    api<PurchaseResult>(`/receipts/${id}/confirm`, { method: "POST", body: JSON.stringify(body) }),
+
+  csvPreview: (file: File) => api<CsvPreview>("/imports/csv/preview", { method: "POST", body: upload(file) }),
+  csvNormalize: (rows: string[][], mapping: ColumnMapping) =>
+    api<{ rows: NormalizedRow[]; aiCategorized: boolean }>("/imports/csv/normalize", {
+      method: "POST",
+      body: JSON.stringify({ rows, mapping }),
+    }),
+  csvConfirm: (rows: ImportRow[]) => api<ImportResult>("/imports/csv/confirm", { method: "POST", body: JSON.stringify({ rows }) }),
 };
