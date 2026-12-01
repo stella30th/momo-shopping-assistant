@@ -130,7 +130,7 @@ public class ReceiptService {
 
     /** Turns AI output into a safe draft: valid categories, clamped cycles, matched cupboard products. */
     static ReceiptDraft buildDraft(long receiptId, ExtractedReceipt ex, List<Category> cats, List<Product> owned,
-            java.time.LocalDate today) {
+            LocalDate today) {
         Map<String, Category> byCode = cats.stream().collect(Collectors.toMap(Category::getCode, c -> c));
         Map<String, Product> byNormalized = new HashMap<>();
         owned.forEach(p -> byNormalized.put(p.getNormalizedName(), p));
