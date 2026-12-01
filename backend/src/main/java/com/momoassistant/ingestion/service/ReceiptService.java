@@ -217,13 +217,22 @@ public class ReceiptService {
         if (receipt.getStatus() == Receipt.Status.CONFIRMED) {
             throw new BusinessException("RECEIPT_CONFIRMED", "Hóa đơn này đã được lưu", HttpStatus.CONFLICT);
         }
+        PurchaseResult result = purchases.save(userId, req, TransactionSource.RECEIPT, receipt.getId());
         if (replaceTransactionId != null) {
             Transaction row = transactions.findByIdAndUserId(replaceTransactionId, userId)
                     .filter(t -> t.getSource() == TransactionSource.CSV)
                     .orElseThrow(() -> new NotFoundException("Không tìm thấy khoản sao kê cần thay"));
+            // Re-check with what is being saved: the date or prices may have been edited since the match was shown.
+            // The printed total also counts, so keeping pre-tax prices does not block replacing the bank row.
+            boolean samePayment = PaymentMatching.matches(req.purchasedOn(), result.totalAmount(), row.getOccurredOn(), row.getAmount())
+                    || receipt.getTotalAmount() != null
+                    && PaymentMatching.matches(req.purchasedOn(), receipt.getTotalAmount(), row.getOccurredOn(), row.getAmount());
+            if (!samePayment) {
+                throw new BusinessException("BANK_ROW_MISMATCH",
+                        "Khoản sao kê không còn khớp ngày hoặc số tiền của hóa đơn, bỏ chọn \"thay khoản sao kê\" rồi lưu lại");
+            }
             transactions.delete(row);
         }
-        PurchaseResult result = purchases.save(userId, req, TransactionSource.RECEIPT, receipt.getId());
         receipt.setStatus(Receipt.Status.CONFIRMED);
         receipt.setPurchasedOn(req.purchasedOn());
         if (req.merchant() != null && !req.merchant().isBlank()) {
