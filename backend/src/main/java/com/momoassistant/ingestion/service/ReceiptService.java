@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.momoassistant.ai.GeminiClient;
 import com.momoassistant.ai.GeminiClient.AiUnavailableException;
 import com.momoassistant.ai.ReceiptExtractor;
 import com.momoassistant.ai.ReceiptExtractor.CategoryOption;
@@ -56,6 +57,8 @@ public class ReceiptService {
 
     private static final Logger log = LoggerFactory.getLogger(ReceiptService.class);
     private static final String FALLBACK_CATEGORY = "OTHER";
+    /** Photos of one long receipt; also keeps the Gemini request under its inline size limit. */
+    public static final int MAX_PHOTOS = 4;
 
     private final UploadStorage storage;
     private final ReceiptRepository receipts;
@@ -66,9 +69,14 @@ public class ReceiptService {
     private final TransactionRepository transactions;
     private final AppClock clock;
 
-    public ReceiptDraft upload(long userId, MultipartFile file) {
-        UploadStorage.Stored stored = storage.saveImage(userId, file);
-        Receipt receipt = receipts.save(new Receipt(userId, stored.relativePath()));
+    /** @param files one photo, or up to {@link #MAX_PHOTOS} consecutive photos of one long receipt, top first */
+    public ReceiptDraft upload(long userId, List<MultipartFile> files) {
+        if (files == null || files.isEmpty() || files.size() > MAX_PHOTOS) {
+            throw new BusinessException("INVALID_PHOTOS", "Chọn từ 1 đến " + MAX_PHOTOS + " ảnh cho một hóa đơn");
+        }
+        List<UploadStorage.Stored> photos = files.stream().map(f -> storage.saveImage(userId, f)).toList();
+        Receipt receipt = receipts.save(new Receipt(userId,
+                String.join(";", photos.stream().map(UploadStorage.Stored::relativePath).toList())));
 
         List<Category> cats = categories.list().stream().filter(c -> !"INCOME".equals(c.getCode())).toList();
         List<Product> owned = products.findByUserIdOrderByNameAsc(userId);
@@ -76,7 +84,8 @@ public class ReceiptService {
 
         ExtractedReceipt extracted;
         try {
-            extracted = extractor.extract(stored.mimeType(), stored.bytes(),
+            extracted = extractor.extract(
+                    photos.stream().map(p -> new GeminiClient.Image(p.mimeType(), p.bytes())).toList(),
                     cats.stream().map(c -> new CategoryOption(c.getCode(), c.getName(), c.isConsumable())).toList(),
                     owned.stream().map(Product::getName).toList(), today);
         } catch (AiUnavailableException e) {
@@ -133,6 +142,21 @@ public class ReceiptService {
                 .findFirst()
                 .map(r -> new DuplicateReceipt(r.getId(), r.getPurchasedOn(), r.getMerchant()))
                 .orElse(null);
+    }
+
+    /**
+     * A purchase cannot be in the future. Screenshots like "Đã giao vào 29 tháng 8" carry no year, so a date
+     * after today is most likely last year's; anything further off falls back to today.
+     */
+    static LocalDate purchaseDate(LocalDate read, LocalDate today) {
+        if (read == null) {
+            return today;
+        }
+        if (!read.isAfter(today)) {
+            return read;
+        }
+        LocalDate lastYear = read.minusYears(1);
+        return lastYear.isAfter(today) ? today : lastYear;
     }
 
     /** Turns AI output into a safe draft: valid categories, clamped cycles, matched cupboard products. */
@@ -208,10 +232,12 @@ public class ReceiptService {
         if (ex.total() != null && Math.abs(ex.total() - linesTotal) > Math.max(1_000, ex.total() / 100)) {
             warnings.add(Warning.TOTAL_MISMATCH);
         }
-        if (ex.purchasedOn() == null) {
+        LocalDate date = purchaseDate(ex.purchasedOn(), today);
+        if (ex.purchasedOn() == null || date.equals(today) && !ex.purchasedOn().equals(today)) {
             warnings.add(Warning.DATE_MISSING);
+        } else if (!date.equals(ex.purchasedOn())) {
+            warnings.add(Warning.DATE_YEAR_GUESSED);
         }
-        var date = ex.purchasedOn() == null || ex.purchasedOn().isAfter(today) ? today : ex.purchasedOn();
         return new ReceiptDraft(receiptId, ex.merchant(), date, ex.total(), linesTotal, lines, warnings, adjustment,
                 null, null);
     }

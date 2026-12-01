@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button, Card, ErrorText, Field, Input } from "@/components/ui";
 import { useCategories } from "@/features/categories/api";
 import { formatDate, formatVnd } from "@/lib/format";
-import { ingestionApi, type PriceAdjustment, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
+import { ingestionApi, MAX_RECEIPT_PHOTOS, type PriceAdjustment, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
 import { SPENDING_QUERIES } from "./manual-purchase-form";
 import { emptyRow, PurchaseLinesEditor, PurchaseResultCard, rowFromDraft, rowsTotal, rowsValid, toPurchaseItems, type LineRow } from "./purchase-lines";
 
@@ -13,6 +13,7 @@ const WARNING_TEXT: Record<ReceiptWarning, string> = {
   AI_FAILED: "AI chưa đọc được ảnh này. Bạn có thể nhập tay các món bên dưới.",
   TOTAL_MISMATCH: "Tổng các món chênh nhiều so với tổng trên hóa đơn (có thể sót món hoặc đọc sai). Hãy kiểm tra lại.",
   DATE_MISSING: "Không thấy ngày mua trên ảnh, đang dùng ngày hôm nay.",
+  DATE_YEAR_GUESSED: "Ảnh không ghi năm mua, đã chọn lần gần nhất trước hôm nay. Hãy kiểm tra lại ngày mua.",
   NO_ITEMS: "Không tìm thấy món hàng nào trên ảnh.",
   POSSIBLE_DUPLICATE: "Hóa đơn này có vẻ đã được lưu trước đó.",
 };
@@ -35,8 +36,9 @@ function adjustmentText(a: PriceAdjustment, total: number | null) {
 export function ReceiptImport() {
   const qc = useQueryClient();
   const categories = useCategories();
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  // Several photos of one long receipt, top first (each phone capture adds one).
+  const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<string[]>([]);
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
   const [rows, setRows] = useState<LineRow[]>([]);
   const [purchasedOn, setPurchasedOn] = useState("");
@@ -59,11 +61,10 @@ export function ReceiptImport() {
   };
 
   useEffect(() => {
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+    const urls = files.map((f) => URL.createObjectURL(f));
+    setPreviews(urls);
+    return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  }, [files]);
 
   const parse = useMutation({
     mutationFn: ingestionApi.uploadReceipt,
@@ -99,8 +100,7 @@ export function ReceiptImport() {
     onSuccess: (res) => {
       setResult(res);
       setDraft(null);
-      setFile(null);
-      setPreview(null);
+      setFiles([]);
       qc.invalidateQueries({ predicate: (q) => SPENDING_QUERIES.includes(q.queryKey[0] as string) });
     },
   });
@@ -110,21 +110,47 @@ export function ReceiptImport() {
       {!draft && (
         <Card className="space-y-3">
           <p className="text-sm text-zinc-600">Chụp hoặc chọn ảnh hóa đơn siêu thị, ảnh chụp màn hình đơn Shopee/TikTok Shop. AI sẽ đọc các món, bạn xem lại trước khi lưu.</p>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-            capture="environment"
-            onChange={(e) => {
-              setResult(null);
-              setFile(e.target.files?.[0] ?? null);
-            }}
-            className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white"
-          />
-          {preview && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="Ảnh hóa đơn" className="max-h-80 rounded-lg border object-contain" />
+          <p className="text-xs text-zinc-500">
+            Hóa đơn dài không chụp vừa một ảnh? Chụp từng đoạn từ trên xuống rồi thêm lần lượt (tối đa {MAX_RECEIPT_PHOTOS} ảnh), AI sẽ
+            ghép thành một hóa đơn.
+          </p>
+          {files.length < MAX_RECEIPT_PHOTOS && (
+            <input
+              key={files.length}
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+              capture="environment"
+              onChange={(e) => {
+                setResult(null);
+                const picked = Array.from(e.target.files ?? []);
+                setFiles((prev) => [...prev, ...picked].slice(0, MAX_RECEIPT_PHOTOS));
+              }}
+              className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white"
+            />
           )}
-          <Button disabled={!file || parse.isPending} onClick={() => file && parse.mutate(file)}>
+          {previews.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {previews.map((url, i) => (
+                <div key={url} className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={url} alt={`Ảnh hóa đơn ${i + 1}`} className="h-40 rounded-lg border object-contain" />
+                  {previews.length > 1 && (
+                    <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 text-xs text-white">{i + 1}</span>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={`Bỏ ảnh ${i + 1}`}
+                    onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
+                    className="absolute right-1 top-1 rounded-full bg-black/60 px-1.5 text-xs text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          <Button disabled={files.length === 0 || parse.isPending} onClick={() => parse.mutate(files)}>
             {parse.isPending ? "AI đang đọc hóa đơn…" : "Đọc hóa đơn"}
           </Button>
           <ErrorText error={parse.error} />
@@ -133,10 +159,12 @@ export function ReceiptImport() {
 
       {draft && (
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-          {preview && (
-            <Card className="h-fit p-2 lg:sticky lg:top-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview} alt="Ảnh hóa đơn" className="w-full rounded-lg object-contain" />
+          {previews.length > 0 && (
+            <Card className="h-fit max-h-[80vh] space-y-2 overflow-y-auto p-2 lg:sticky lg:top-4">
+              {previews.map((url, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={url} src={url} alt={`Ảnh hóa đơn ${i + 1}`} className="w-full rounded-lg object-contain" />
+              ))}
             </Card>
           )}
           <Card className="space-y-4">

@@ -16,6 +16,11 @@ public final class ReceiptPriceAdjuster {
 
     /** Larger gaps usually mean a missed or misread line, so we leave them to the user. */
     public static final int MAX_AUTO_PERCENT = 15;
+    /**
+     * Gaps the receipt does not explain are spread only when this small (rounding, "tiết kiệm" round-downs) or
+     * when they match a VAT rate; anything else is probably a misread line and is shown to the user instead.
+     */
+    public static final int MAX_UNEXPLAINED_PERCENT = 2;
     private static final int[] VAT_RATES = {5, 8, 10};
     /** Printed subtotals can differ from the sum of lines by rounding. */
     private static final long ROUNDING_TOLERANCE = 1_000;
@@ -88,7 +93,10 @@ public final class ReceiptPriceAdjuster {
         if (total == null || total <= 0 || before <= 0 || total == before) {
             return null;
         }
-        if (!explained && Math.abs(total - before) * 100 > (long) MAX_AUTO_PERCENT * before) {
+        long gap = Math.abs(total - before);
+        boolean small = gap * 100 <= (long) MAX_UNEXPLAINED_PERCENT * before || gap <= ROUNDING_TOLERANCE;
+        boolean vat = gap * 100 <= (long) MAX_AUTO_PERCENT * before && detectVat(before, total) != null;
+        if (!explained && !small && !vat) {
             return null;
         }
 

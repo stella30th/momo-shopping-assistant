@@ -42,9 +42,11 @@ class ReceiptPriceAdjusterTest {
     }
 
     @Test
-    void voucherDiscountScalesDown() {
+    void voucherDiscountScalesDownWhenItIsPrinted() {
         var lines = List.of(new Line(1, 200_000), new Line(2, 50_000));
-        var r = ReceiptPriceAdjuster.adjust(lines, 270_000L);
+        assertNull(ReceiptPriceAdjuster.adjust(lines, 270_000L), "an unexplained 10% gap may be a misread line");
+        assertTrue(ReceiptPriceAdjuster.breakdownExplains(lines, 270_000L, null, null, 30_000L));
+        var r = ReceiptPriceAdjuster.adjust(lines, 270_000L, true);
         assertEquals(270_000, total(lines, r.unitPrices()));
         assertNull(r.vatPercent());
     }
@@ -126,5 +128,19 @@ class ReceiptPriceAdjusterTest {
         // Co.opmart prints "Bao gom thue GTGT": the AI must return no added tax, and the total stays as printed.
         var lines = List.of(new Line(1, 1_142_808));
         assertEquals(1_142_808L, ReceiptPriceAdjuster.paidTotal(lines, 1_142_808L, null));
+    }
+
+    @Test
+    void unexplainedGapThatIsNotVatIsLeftToTheUser() {
+        // Co.opmart run where the AI took the price per kg for two weighed items: lines 1.175.100, paid 1.142.808.
+        var lines = List.of(new Line(1, 1_141_600), new Line(1, 33_500));
+        assertNull(ReceiptPriceAdjuster.adjust(lines, 1_142_808L));
+    }
+
+    @Test
+    void roundingDownIsStillSpread() {
+        // Bách Hóa Xanh rounds 62.242 down to 62.000.
+        var lines = List.of(new Line(1, 22_504), new Line(1, 5_928), new Line(1, 33_810));
+        assertEquals(62_000, total(lines, ReceiptPriceAdjuster.adjust(lines, 62_000L).unitPrices()));
     }
 }

@@ -1,5 +1,7 @@
 package com.momoassistant.ingestion.controller;
 
+import java.util.List;
+
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,10 +28,13 @@ public class ReceiptController {
 
     private final ReceiptService receipts;
 
-    /** Uploads a receipt image and returns an AI draft for the review screen. Nothing is spent yet. */
+    /**
+     * Uploads one receipt (one photo, or several photos of one long receipt, top first) and returns an AI draft
+     * for the review screen. Nothing is spent yet.
+     */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ReceiptDraft upload(@RequestPart("file") MultipartFile file) {
-        return receipts.upload(CurrentUser.id(), file);
+    public ReceiptDraft upload(@RequestPart("file") List<MultipartFile> files) {
+        return receipts.upload(CurrentUser.id(), files);
     }
 
     /**

@@ -27,6 +27,8 @@ public final class ReceiptDtos {
         TOTAL_MISMATCH,
         /** No purchase date found; today's date was used. */
         DATE_MISSING,
+        /** The date read was in the future (year not printed); the same day one year earlier was used. */
+        DATE_YEAR_GUESSED,
         /** Nothing that looks like a purchased item was found. */
         NO_ITEMS,
         /** A saved receipt has the same date and total: probably the same receipt scanned again. */
