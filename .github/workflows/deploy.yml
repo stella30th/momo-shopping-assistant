@@ -64,8 +64,8 @@ jobs:
             --output text)
 
           if [ -z "$INSTANCE_ID" ] || [ "$INSTANCE_ID" = "None" ]; then
-            echo "Khong tim thay EC2 nao dang Running voi tag App=momo-backend o region ${AWS_REGION}"
-            exit 1
+            echo "No running EC2 found (App=momo-backend). Skipping SSM deploy; latest JAR is updated on S3."
+            exit 0
           fi
 
           echo "Target Instance ID: ${INSTANCE_ID}"
