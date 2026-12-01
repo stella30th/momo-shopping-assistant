@@ -17,6 +17,8 @@ public final class ReceiptPriceAdjuster {
     /** Larger gaps usually mean a missed or misread line, so we leave them to the user. */
     public static final int MAX_AUTO_PERCENT = 15;
     private static final int[] VAT_RATES = {5, 8, 10};
+    /** Printed subtotals can differ from the sum of lines by rounding. */
+    private static final long ROUNDING_TOLERANCE = 1_000;
 
     private ReceiptPriceAdjuster() {}
 
@@ -34,6 +36,25 @@ public final class ReceiptPriceAdjuster {
         public long difference() {
             return linesTotalAfter - linesTotalBefore;
         }
+    }
+
+    /**
+     * The amount actually paid, using the printed tax amount to catch a total read from the pre-tax subtotal
+     * ("Cộng tiền hàng"): AI reads the numbers, this decides which total to trust.
+     *
+     * @return {@code total} unchanged, unless a positive tax amount is printed and the total is missing or
+     *         equals the pre-tax lines; then lines + tax
+     */
+    public static Long paidTotal(List<Line> lines, Long total, Long taxAmount) {
+        if (taxAmount == null || taxAmount <= 0) {
+            return total;
+        }
+        long before = lines.stream().mapToLong(Line::amount).sum();
+        if (before <= 0) {
+            return total;
+        }
+        boolean totalIsSubtotal = total == null || Math.abs(total - before) <= ROUNDING_TOLERANCE;
+        return totalIsSubtotal ? before + taxAmount : total;
     }
 
     /** @return null when no adjustment should be made automatically */

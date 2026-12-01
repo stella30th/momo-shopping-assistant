@@ -17,7 +17,13 @@ const WARNING_TEXT: Record<ReceiptWarning, string> = {
   POSSIBLE_DUPLICATE: "Hóa đơn này có vẻ đã được lưu trước đó.",
 };
 
-const signedVnd = (n: number) => (n >= 0 ? "+" : "−") + formatVnd(Math.abs(n));
+/** Mirrors PaymentMatching on the server: within 1.000đ and 3 days. */
+const DAY_MS = 86_400_000;
+function samePayment(date: string, amount: number, otherDate: string, otherAmount: number) {
+  return Math.abs(amount - otherAmount) <= 1_000 && Math.abs(Date.parse(date) - Date.parse(otherDate)) <= 3 * DAY_MS;
+}
+
+const signedVnd =(n: number) => (n >= 0 ? "+" : "−") + formatVnd(Math.abs(n));
 
 function adjustmentText(a: PriceAdjustment, total: number | null) {
   const paid = total !== null ? ` để tổng khớp số tiền đã trả ${formatVnd(total)}` : "";
@@ -71,6 +77,14 @@ export function ReceiptImport() {
     },
   });
 
+  // The date or prices may be edited after the match was found; only replace the bank row while it still fits.
+  const bank = draft?.bankMatch;
+  const bankStillMatches =
+    !!bank &&
+    !!purchasedOn &&
+    (samePayment(purchasedOn, rowsTotal(rows), bank.occurredOn, bank.amount) ||
+      (draft?.total != null && samePayment(purchasedOn, draft.total, bank.occurredOn, bank.amount)));
+
   const confirm = useMutation({
     mutationFn: () =>
       ingestionApi.confirmReceipt(
@@ -80,7 +94,7 @@ export function ReceiptImport() {
           merchant: merchant || undefined,
           items: toPurchaseItems(rows, categories.data),
         },
-        draft!.bankMatch && replaceBankRow ? draft!.bankMatch.transactionId : undefined,
+        bank && bankStillMatches && replaceBankRow ? bank.transactionId : undefined,
       ),
     onSuccess: (res) => {
       setResult(res);
@@ -154,11 +168,19 @@ export function ReceiptImport() {
             )}
             {draft.bankMatch && (
               <label className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                <input type="checkbox" className="mt-1" checked={replaceBankRow} onChange={(e) => setReplaceBankRow(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  disabled={!bankStillMatches}
+                  checked={bankStillMatches && replaceBankRow}
+                  onChange={(e) => setReplaceBankRow(e.target.checked)}
+                />
                 <span>
                   Sao kê đã có khoản <b>{draft.bankMatch.description ?? "thanh toán"}</b> −{formatVnd(draft.bankMatch.amount)} ngày{" "}
-                  {formatDate(draft.bankMatch.occurredOn)}, có vẻ chính là lần thanh toán này. Thay khoản đó bằng các món trong hóa đơn
-                  để không bị tính 2 lần.
+                  {formatDate(draft.bankMatch.occurredOn)}
+                  {bankStillMatches
+                    ? ", có vẻ chính là lần thanh toán này. Thay khoản đó bằng các món trong hóa đơn để không bị tính 2 lần."
+                    : ". Ngày hoặc số tiền bạn vừa sửa không còn khớp khoản này nên sẽ giữ nguyên khoản sao kê."}
                 </span>
               </label>
             )}

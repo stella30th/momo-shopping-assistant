@@ -32,8 +32,14 @@ public class ReceiptExtractor {
             BigDecimal sizeValue, String sizeUnit, LocalDate expiryDate, Integer suggestedCycleDays,
             String existingProduct) {}
 
-    public record ExtractedReceipt(String merchant, LocalDate purchasedOn, Long total, List<ExtractedLine> items,
-            String rawJson) {}
+    /** @param taxAmount VAT amount printed on the invoice (not a rate), null when none is printed */
+    public record ExtractedReceipt(String merchant, LocalDate purchasedOn, Long total, Long taxAmount,
+            List<ExtractedLine> items, String rawJson) {
+
+        public ExtractedReceipt withTotal(Long newTotal) {
+            return new ExtractedReceipt(merchant, purchasedOn, newTotal, taxAmount, items, rawJson);
+        }
+    }
 
     private static final String SYSTEM = """
             You read Vietnamese shopping receipts and e-commerce order screenshots (Shopee, TikTok Shop, Lazada, \
@@ -58,7 +64,10 @@ public class ReceiptExtractor {
             - unit_price: copy the unit price exactly as printed, even when it is before VAT (VAT invoices \
             "hóa đơn GTGT" print pre-tax prices); the app spreads tax and fees itself.
             - total: the FINAL amount the customer paid, as printed: after VAT, shipping and vouchers \
-            ("Tổng tiền thanh toán", "Tổng cộng", "Thành tiền sau thuế"). Never the pre-tax subtotal. null if absent.
+            ("Tổng tiền thanh toán", "Tổng cộng tiền thanh toán", "Thành tiền sau thuế"). Never the pre-tax subtotal \
+            ("Cộng tiền hàng", "Tiền trước thuế"). null if absent.
+            - tax_amount: the VAT amount in dong as printed ("Tiền thuế GTGT", "Thuế VAT"), not the rate. \
+            null when the receipt shows no separate tax amount.
             - merchant: store or shop name, or null.
             """;
 
@@ -93,7 +102,7 @@ public class ReceiptExtractor {
                     text(it, "existing_product")));
         }
         return new ExtractedReceipt(text(root, "merchant"), date(root, "purchased_on"), longValue(root, "total"),
-                lines, root.toString());
+                longValue(root, "tax_amount"), lines, root.toString());
     }
 
     private static Map<String, Object> schema(List<String> categoryCodes) {
@@ -111,6 +120,7 @@ public class ReceiptExtractor {
                 entry("merchant", Schema.nullable(Schema.string("Store name"))),
                 entry("purchased_on", Schema.nullable(Schema.string("yyyy-MM-dd"))),
                 entry("total", Schema.nullable(Schema.integer("Final amount paid in VND"))),
+                entry("tax_amount", Schema.nullable(Schema.integer("VAT amount in VND"))),
                 entry("items", Schema.array(item))));
     }
 

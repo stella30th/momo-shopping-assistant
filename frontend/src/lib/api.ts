@@ -25,7 +25,8 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   const res = await fetch(`${API_URL}/api${path}`, { ...init, headers });
 
-  if (res.status === 401) {
+  // Sign out only if this request carried the current token: a stale request finishing after a new login must not clear it.
+  if (res.status === 401 && token && getToken() === token && !path.startsWith("/auth/")) {
     clearToken();
     if (typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
       window.location.href = "/login";

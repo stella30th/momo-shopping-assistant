@@ -87,6 +87,13 @@ public class ReceiptService {
                     List.of(Warning.AI_FAILED), null, null, null);
         }
 
+        extracted = extracted.withTotal(ReceiptPriceAdjuster.paidTotal(
+                extracted.items().stream()
+                        .filter(l -> l.name() != null && l.unitPrice() != null && l.unitPrice() >= 0)
+                        .map(l -> new ReceiptPriceAdjuster.Line(l.quantity() == null || l.quantity() < 1 ? 1 : l.quantity(),
+                                l.unitPrice()))
+                        .toList(),
+                extracted.total(), extracted.taxAmount()));
         receipt.setStatus(Receipt.Status.PARSED);
         receipt.setMerchant(extracted.merchant());
         receipt.setPurchasedOn(extracted.purchasedOn());

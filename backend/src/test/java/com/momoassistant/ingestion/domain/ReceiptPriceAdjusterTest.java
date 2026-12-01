@@ -67,4 +67,27 @@ class ReceiptPriceAdjusterTest {
         var r = ReceiptPriceAdjuster.adjust(lines, 118_800L);
         assertEquals(118_800, total(lines, r.unitPrices()));
     }
+
+    /** Pantone invoice from Tân's test: one line 6.000.000đ, VAT 10% printed separately. */
+    private static final List<Line> PANTONE = List.of(new Line(1, 6_000_000));
+
+    @Test
+    void totalReadFromPreTaxSubtotalGetsTheTaxAdded() {
+        assertEquals(6_600_000L, ReceiptPriceAdjuster.paidTotal(PANTONE, 6_000_000L, 600_000L));
+        var r = ReceiptPriceAdjuster.adjust(PANTONE, ReceiptPriceAdjuster.paidTotal(PANTONE, 6_000_000L, 600_000L));
+        assertEquals(6_600_000, r.unitPrices()[0]);
+        assertEquals(10, r.vatPercent());
+    }
+
+    @Test
+    void missingTotalIsLinesPlusTax() {
+        assertEquals(6_480_000L, ReceiptPriceAdjuster.paidTotal(PANTONE, null, 480_000L));
+    }
+
+    @Test
+    void printedFinalTotalIsKeptWhenItAlreadyDiffersFromTheLines() {
+        // Shipping on top of VAT: the printed final total wins.
+        assertEquals(6_630_000L, ReceiptPriceAdjuster.paidTotal(PANTONE, 6_630_000L, 600_000L));
+        assertEquals(6_000_000L, ReceiptPriceAdjuster.paidTotal(PANTONE, 6_000_000L, null));
+    }
 }
