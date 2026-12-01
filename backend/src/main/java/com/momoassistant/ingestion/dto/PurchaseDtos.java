@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.momoassistant.common.money.Vnd;
 import com.momoassistant.inventory.domain.CycleLearner.Outcome;
 import com.momoassistant.inventory.domain.CycleSource;
 
@@ -14,7 +15,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
 public final class PurchaseDtos {
@@ -30,8 +30,8 @@ public final class PurchaseDtos {
     public record PurchaseLineRequest(
             @NotBlank @Size(max = 200) String name,
             @NotBlank String categoryCode,
-            @Min(1) @Max(1000) int quantity,
-            @PositiveOrZero long unitPrice,
+            @Min(value = 1, message = "Số lượng từ 1 đến 1000") @Max(value = 1000, message = "Số lượng từ 1 đến 1000") int quantity,
+            @Positive(message = Vnd.MSG_POSITIVE) @Max(value = Vnd.MAX_AMOUNT, message = Vnd.MSG_MAX) long unitPrice,
             @Positive BigDecimal sizeValue,
             @Size(max = 10) String sizeUnit,
             LocalDate expiryDate,

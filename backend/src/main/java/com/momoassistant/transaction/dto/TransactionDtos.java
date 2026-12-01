@@ -2,10 +2,12 @@ package com.momoassistant.transaction.dto;
 
 import java.time.LocalDate;
 
+import com.momoassistant.common.money.Vnd;
 import com.momoassistant.transaction.domain.Transaction;
 import com.momoassistant.transaction.domain.TransactionSource;
 import com.momoassistant.transaction.domain.TransactionType;
 
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -17,7 +19,7 @@ public final class TransactionDtos {
 
     public record CreateTransactionRequest(
             @NotNull TransactionType type,
-            @Positive long amount,
+            @Positive(message = Vnd.MSG_POSITIVE) @Max(value = Vnd.MAX_AMOUNT, message = Vnd.MSG_MAX) long amount,
             @NotNull LocalDate occurredOn,
             @NotBlank String categoryCode,
             @Size(max = 300) String description) {}

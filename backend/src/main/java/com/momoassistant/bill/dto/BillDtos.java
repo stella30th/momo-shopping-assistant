@@ -3,6 +3,7 @@ package com.momoassistant.bill.dto;
 import java.time.LocalDate;
 
 import com.momoassistant.bill.domain.RecurringBill;
+import com.momoassistant.common.money.Vnd;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -16,7 +17,7 @@ public final class BillDtos {
 
     public record BillRequest(
             @NotBlank @Size(max = 100) String name,
-            @Positive long amount,
+            @Positive(message = Vnd.MSG_POSITIVE) @Max(value = Vnd.MAX_AMOUNT, message = Vnd.MSG_MAX) long amount,
             @Min(1) @Max(31) int dayOfMonth,
             @NotBlank String categoryCode,
             Boolean active) {}
