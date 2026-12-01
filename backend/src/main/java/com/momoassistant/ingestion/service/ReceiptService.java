@@ -183,8 +183,11 @@ public class ReceiptService {
 
         // Tax / shipping / vouchers: make lines add up to what was actually paid.
         PriceAdjustment adjustment = null;
-        var adjusted = ReceiptPriceAdjuster.adjust(
-                lines.stream().map(d -> new ReceiptPriceAdjuster.Line(d.quantity(), d.unitPrice())).toList(), ex.total());
+        List<ReceiptPriceAdjuster.Line> rawLines = lines.stream()
+                .map(d -> new ReceiptPriceAdjuster.Line(d.quantity(), d.unitPrice())).toList();
+        boolean explained = ReceiptPriceAdjuster.breakdownExplains(rawLines, ex.total(), ex.taxAmount(),
+                ex.shippingFee(), ex.discounts());
+        var adjusted = ReceiptPriceAdjuster.adjust(rawLines, ex.total(), explained);
         if (adjusted != null) {
             List<DraftLine> scaled = new ArrayList<>();
             for (int i = 0; i < lines.size(); i++) {

@@ -39,11 +39,12 @@ public final class ReceiptPriceAdjuster {
     }
 
     /**
-     * The amount actually paid, using the printed tax amount to catch a total read from the pre-tax subtotal
-     * ("Cộng tiền hàng"): AI reads the numbers, this decides which total to trust.
+     * The amount actually paid when the receipt prints no total: pre-tax lines + the VAT added on top.
+     * A printed total is always kept. Supermarket receipts print VAT that is already inside the prices
+     * ("Bao gom thue GTGT") and the AI sometimes reports it as added, so a total equal to the lines must never
+     * get tax added again.
      *
-     * @return {@code total} unchanged, unless a positive tax amount is printed and the total is missing or
-     *         equals the pre-tax lines; then lines + tax
+     * @return {@code total} unchanged, unless it is missing and a positive added tax is known; then lines + tax
      */
     public static Long paidTotal(List<Line> lines, Long total, Long taxAmount) {
         if (taxAmount == null || taxAmount <= 0) {
@@ -53,17 +54,41 @@ public final class ReceiptPriceAdjuster {
         if (before <= 0) {
             return total;
         }
-        boolean totalIsSubtotal = total == null || Math.abs(total - before) <= ROUNDING_TOLERANCE;
-        return totalIsSubtotal ? before + taxAmount : total;
+        return total == null ? before + taxAmount : total;
+    }
+
+    /**
+     * True when lines + tax + shipping − vouchers, all as printed, add up to the total (Shopee/TikTok order
+     * breakdowns): the gap is fees and vouchers, not a missed item.
+     */
+    public static boolean breakdownExplains(List<Line> lines, Long total, Long tax, Long shipping, Long discounts) {
+        if (total == null || (tax == null && shipping == null && discounts == null)) {
+            return false;
+        }
+        long before = lines.stream().mapToLong(Line::amount).sum();
+        long expected = before + nz(tax) + nz(shipping) - nz(discounts);
+        return before > 0 && expected > 0 && Math.abs(expected - total) <= ROUNDING_TOLERANCE;
+    }
+
+    private static long nz(Long v) {
+        return v == null || v < 0 ? 0 : v;
     }
 
     /** @return null when no adjustment should be made automatically */
     public static Result adjust(List<Line> lines, Long total) {
+        return adjust(lines, total, false);
+    }
+
+    /**
+     * @param explained the receipt's own breakdown (tax, shipping, vouchers) accounts for the gap, so it is not
+     *                  a misread line and may be spread even when larger than {@link #MAX_AUTO_PERCENT}
+     */
+    public static Result adjust(List<Line> lines, Long total, boolean explained) {
         long before = lines.stream().mapToLong(Line::amount).sum();
         if (total == null || total <= 0 || before <= 0 || total == before) {
             return null;
         }
-        if (Math.abs(total - before) * 100 > (long) MAX_AUTO_PERCENT * before) {
+        if (!explained && Math.abs(total - before) * 100 > (long) MAX_AUTO_PERCENT * before) {
             return null;
         }
 

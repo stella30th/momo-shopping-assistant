@@ -32,12 +32,17 @@ public class ReceiptExtractor {
             BigDecimal sizeValue, String sizeUnit, LocalDate expiryDate, Integer suggestedCycleDays,
             String existingProduct) {}
 
-    /** @param taxAmount VAT amount printed on the invoice (not a rate), null when none is printed */
+    /**
+     * @param taxAmount   VAT added on top of the item prices (null when prices already include it)
+     * @param shippingFee shipping / service fees charged, before shipping vouchers
+     * @param discounts   all order-level vouchers and discounts together, as a positive amount
+     */
     public record ExtractedReceipt(String merchant, LocalDate purchasedOn, Long total, Long taxAmount,
-            List<ExtractedLine> items, String rawJson) {
+            Long shippingFee, Long discounts, List<ExtractedLine> items, String rawJson) {
 
         public ExtractedReceipt withTotal(Long newTotal) {
-            return new ExtractedReceipt(merchant, purchasedOn, newTotal, taxAmount, items, rawJson);
+            return new ExtractedReceipt(merchant, purchasedOn, newTotal, taxAmount, shippingFee, discounts, items,
+                    rawJson);
         }
     }
 
@@ -101,8 +106,11 @@ public class ReceiptExtractor {
                     integer(it, "suggested_cycle_days"),
                     text(it, "existing_product")));
         }
+        // VAT already inside the prices must never be added again; only tax on top of the prices counts.
+        Long addedTax = root.path("prices_include_vat").asBoolean(true) ? null : longValue(root, "tax_amount");
         return new ExtractedReceipt(text(root, "merchant"), date(root, "purchased_on"), longValue(root, "total"),
-                longValue(root, "tax_amount"), lines, root.toString());
+                addedTax, longValue(root, "shipping_fee"), longValue(root, "discounts"), lines,
+                root.toString());
     }
 
     private static Map<String, Object> schema(List<String> categoryCodes) {
@@ -120,7 +128,10 @@ public class ReceiptExtractor {
                 entry("merchant", Schema.nullable(Schema.string("Store name"))),
                 entry("purchased_on", Schema.nullable(Schema.string("yyyy-MM-dd"))),
                 entry("total", Schema.nullable(Schema.integer("Final amount paid in VND"))),
-                entry("tax_amount", Schema.nullable(Schema.integer("VAT amount in VND"))),
+                entry("prices_include_vat", Schema.bool("Item prices already include VAT")),
+                entry("tax_amount", Schema.nullable(Schema.integer("VAT amount as printed, VND"))),
+                entry("shipping_fee", Schema.nullable(Schema.integer("Shipping and service fees, VND"))),
+                entry("discounts", Schema.nullable(Schema.integer("Sum of order-level vouchers, positive VND"))),
                 entry("items", Schema.array(item))));
     }
 
