@@ -233,8 +233,12 @@ function ReviewStep({
 }) {
   const qc = useQueryClient();
   const categories = useCategories();
-  const [excluded, setExcluded] = useState<Set<number>>(() => new Set(rows.filter((r) => r.duplicate || r.error).map((r) => r.index)));
+  // Rows already recorded (same row, or the same payment saved from a scanned receipt) start unticked.
+  const [excluded, setExcluded] = useState<Set<number>>(
+    () => new Set(rows.filter((r) => r.duplicate || r.error || r.receiptMatch).map((r) => r.index)),
+  );
   const importable = rows.filter((r) => !r.error && !excluded.has(r.index));
+  const receiptMatches = rows.filter((r) => r.receiptMatch).length;
 
   const confirm = useMutation({
     mutationFn: () =>
@@ -271,6 +275,12 @@ function ReviewStep({
           </Button>
         </div>
       </div>
+      {receiptMatches > 0 && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          {receiptMatches} khoản chi trùng số tiền và ngày với hóa đơn bạn đã quét, nên đã bỏ chọn để không bị tính 2 lần. Nếu đó là
+          lần thanh toán khác, hãy tick lại.
+        </p>
+      )}
       <div className="max-h-[480px] overflow-auto rounded-lg border">
         <table className="min-w-full text-sm">
           <thead className="sticky top-0 bg-zinc-50 text-xs">
@@ -293,6 +303,11 @@ function ReviewStep({
                   <span className="line-clamp-2">{r.description}</span>
                   {r.error && <Badge color="red">{r.error}</Badge>}
                   {r.duplicate && <Badge color="amber">Đã có</Badge>}
+                  {r.receiptMatch && (
+                    <span title={`Đã ghi ${formatVnd(r.receiptMatch.amount)} từ hóa đơn ngày ${formatDate(r.receiptMatch.purchasedOn)}`}>
+                      <Badge color="amber">Đã ghi từ hóa đơn {r.receiptMatch.merchant ?? ""}</Badge>
+                    </span>
+                  )}
                 </td>
                 <td className={clsx("whitespace-nowrap px-2 py-1 text-right", r.type === "INCOME" && "text-emerald-600")}>
                   {r.amount !== null && (r.type === "INCOME" ? "+" : "−") + formatVnd(r.amount)}

@@ -17,7 +17,8 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("ngrok-skip-browser-warning", "true");
   const token = getToken();
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  // Never send a token to login/register: an expired or stale one makes Spring reject the request with 401.
+  if (token && !path.startsWith("/auth/")) headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }

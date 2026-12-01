@@ -30,7 +30,8 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest req) {
-        if (users.existsByEmailIgnoreCase(req.email())) {
+        // The demo address is reserved, otherwise demo login could hand out a real user's token.
+        if (req.email().equalsIgnoreCase(props.demo().email()) || users.existsByEmailIgnoreCase(req.email())) {
             throw new BusinessException("EMAIL_TAKEN", "Email đã được sử dụng", HttpStatus.CONFLICT);
         }
         User user = users.save(new User(req.email().toLowerCase(), passwordEncoder.encode(req.password()), req.displayName()));
@@ -53,6 +54,9 @@ public class AuthService {
             u.setDemo(true);
             return users.save(u);
         });
+        if (!user.isDemo()) {
+            throw new BusinessException("DEMO_UNAVAILABLE", "Tài khoản demo không khả dụng", HttpStatus.CONFLICT);
+        }
         return toResponse(user);
     }
 

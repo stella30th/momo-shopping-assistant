@@ -1,0 +1,91 @@
+package com.momoassistant.ingestion.domain;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.IntStream;
+
+/**
+ * Makes receipt lines add up to the amount actually paid.
+ * VAT invoices print unit prices before tax; e-commerce orders add shipping or subtract vouchers.
+ * The difference is spread over lines in proportion to their amount (spec rule: the algorithm computes money,
+ * not the AI). Pure Java, no Spring.
+ */
+public final class ReceiptPriceAdjuster {
+
+    /** Larger gaps usually mean a missed or misread line, so we leave them to the user. */
+    public static final int MAX_AUTO_PERCENT = 15;
+    private static final int[] VAT_RATES = {5, 8, 10};
+
+    private ReceiptPriceAdjuster() {}
+
+    public record Line(int quantity, long unitPrice) {
+        long amount() {
+            return unitPrice * quantity;
+        }
+    }
+
+    /**
+     * @param unitPrices new unit price per line, same order as the input
+     * @param vatPercent detected VAT rate when the gap matches 5/8/10 %, else null
+     */
+    public record Result(long[] unitPrices, long linesTotalBefore, long linesTotalAfter, Integer vatPercent) {
+        public long difference() {
+            return linesTotalAfter - linesTotalBefore;
+        }
+    }
+
+    /** @return null when no adjustment should be made automatically */
+    public static Result adjust(List<Line> lines, Long total) {
+        long before = lines.stream().mapToLong(Line::amount).sum();
+        if (total == null || total <= 0 || before <= 0 || total == before) {
+            return null;
+        }
+        if (Math.abs(total - before) * 100 > (long) MAX_AUTO_PERCENT * before) {
+            return null;
+        }
+
+        long[] units = new long[lines.size()];
+        BigDecimal ratio = BigDecimal.valueOf(total).divide(BigDecimal.valueOf(before), 12, RoundingMode.HALF_UP);
+        for (int i = 0; i < units.length; i++) {
+            long scaled = BigDecimal.valueOf(lines.get(i).unitPrice()).multiply(ratio)
+                    .setScale(0, RoundingMode.HALF_UP).longValueExact();
+            units[i] = Math.max(1, scaled);
+        }
+
+        // Rounding leaves a few dong; put them where they divide evenly, preferring single-unit lines.
+        long residual = total - sum(lines, units);
+        if (residual != 0) {
+            int target = IntStream.range(0, units.length).boxed()
+                    .filter(i -> residual % lines.get(i).quantity() == 0)
+                    .filter(i -> units[i] + residual / lines.get(i).quantity() > 0)
+                    .max(Comparator.<Integer>comparingInt(i -> lines.get(i).quantity() == 1 ? 1 : 0)
+                            .thenComparingLong(i -> units[i] * lines.get(i).quantity()))
+                    .orElse(-1);
+            if (target >= 0) {
+                units[target] += residual / lines.get(target).quantity();
+            }
+        }
+        return new Result(units, before, sum(lines, units), detectVat(before, total));
+    }
+
+    static Integer detectVat(long before, long total) {
+        long tolerance = Math.max(500, total / 2000);
+        for (int rate : VAT_RATES) {
+            long expected = Math.round(before * (100 + rate) / 100.0);
+            if (Math.abs(expected - total) <= tolerance) {
+                return rate;
+            }
+        }
+        return null;
+    }
+
+    private static long sum(List<Line> lines, long[] units) {
+        long s = 0;
+        for (int i = 0; i < units.length; i++) {
+            s += units[i] * lines.get(i).quantity();
+        }
+        return s;
+    }
+}

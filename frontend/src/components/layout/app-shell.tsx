@@ -6,8 +6,9 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import { authApi } from "@/features/auth/api";
+import { TimeTravelBar } from "@/features/demo/time-travel-bar";
+import { notificationsApi } from "@/features/notifications/api";
 import { getToken } from "@/lib/auth-storage";
-import { formatDate } from "@/lib/format";
 
 const NAV = [
   { href: "/dashboard", label: "Tổng quan" },
@@ -28,6 +29,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const me = useQuery({ queryKey: ["me"], queryFn: authApi.me });
+  const unread = useQuery({
+    queryKey: ["notifications", "unread-count"],
+    queryFn: notificationsApi.unreadCount,
+    refetchInterval: 60_000,
+  });
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
@@ -44,21 +50,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             >
               {item.label}
+              {item.href === "/notifications" && !!unread.data?.count && (
+                <span className="ml-2 rounded-full bg-red-500 px-1.5 py-0.5 text-xs font-medium text-white">
+                  {unread.data.count}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
       </aside>
 
       <div className="flex-1">
-        <header className="flex items-center justify-between gap-2 border-b bg-white px-4 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-white px-4 py-3">
           <span className="text-sm text-zinc-600">{me.data?.displayName}</span>
-          {/* Time-travel bar — wired up in the demo feature (spec §3). */}
-          <div className="flex items-center gap-2 text-sm">
-            <span className="rounded bg-zinc-100 px-2 py-1">
-              Hôm nay: {me.data ? formatDate(me.data.today) : "…"}
-              {me.data?.simulated && " (ảo)"}
-            </span>
-          </div>
+          <TimeTravelBar />
         </header>
         <main className="p-4 md:p-6">{children}</main>
       </div>

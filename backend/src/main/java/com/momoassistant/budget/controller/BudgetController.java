@@ -13,13 +13,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.momoassistant.budget.service.BudgetService;
 import com.momoassistant.budget.service.BudgetService.BudgetStatus;
+import com.momoassistant.budget.service.BudgetService;
+import com.momoassistant.common.money.Vnd;
 import com.momoassistant.common.security.CurrentUser;
 import com.momoassistant.common.time.AppClock;
 import com.momoassistant.common.time.Months;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +34,7 @@ public class BudgetController {
     private final BudgetService budgets;
     private final AppClock clock;
 
-    public record BudgetRequest(String month, @NotBlank String categoryCode, @PositiveOrZero long limitAmount) {}
+    public record BudgetRequest(String month, @NotBlank String categoryCode, @PositiveOrZero(message = Vnd.MSG_NOT_NEGATIVE) @Max(value = Vnd.MAX_AMOUNT, message = Vnd.MSG_MAX) long limitAmount) {}
 
     public record BudgetDto(long id, String month, String categoryCode, String categoryName, long limitAmount,
             long spent, long remaining) {

@@ -56,7 +56,10 @@ export function Field({ label, children, className }: { label: string; children:
   );
 }
 
-/** Integer VND input shown with thousands separators. */
+/** Same cap as the backend (Vnd.MAX_AMOUNT): 10 tỷ đ. */
+export const MAX_AMOUNT = 10_000_000_000;
+
+/** Integer VND input shown with thousands separators; never exceeds MAX_AMOUNT. */
 export function MoneyInput({
   value,
   onChange,
@@ -66,7 +69,11 @@ export function MoneyInput({
     <Input
       inputMode="numeric"
       value={value ? value.toLocaleString("vi-VN") : ""}
-      onChange={(e) => onChange(Number(e.target.value.replace(/\D/g, "")) || 0)}
+      onChange={(e) => {
+        // Cap digits before Number() so huge pastes never lose precision.
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+        onChange(Math.min(Number(digits) || 0, MAX_AMOUNT));
+      }}
       {...props}
     />
   );
@@ -113,5 +120,20 @@ export function Tabs<T extends string>({
 
 export function ErrorText({ error }: { error: unknown }) {
   if (!error) return null;
-  return <p className="text-sm text-red-600">{error instanceof Error ? error.message : "Đã có lỗi xảy ra"}</p>;
+  // Validation errors carry per-field messages ({ "items[0].unitPrice": "Số tiền phải lớn hơn 0" }).
+  const details = (error as { details?: unknown }).details;
+  const fieldMessages =
+    details && typeof details === "object" ? [...new Set(Object.values(details as Record<string, string>))] : [];
+  return (
+    <div className="text-sm text-red-600">
+      <p>{error instanceof Error ? error.message : "Đã có lỗi xảy ra"}</p>
+      {fieldMessages.length > 0 && (
+        <ul className="list-disc pl-5">
+          {fieldMessages.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }

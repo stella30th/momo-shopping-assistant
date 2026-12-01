@@ -55,7 +55,10 @@ public class ReceiptExtractor {
             - existing_product: if the item is clearly the same product as one in the user's cupboard list \
             (same product, maybe written differently), return that cupboard name EXACTLY; otherwise null.
             - purchased_on: purchase date as yyyy-MM-dd; receipts print dd/MM/yy or dd/MM/yyyy. null if absent.
-            - total: the final amount paid as printed, or null.
+            - unit_price: copy the unit price exactly as printed, even when it is before VAT (VAT invoices \
+            "hóa đơn GTGT" print pre-tax prices); the app spreads tax and fees itself.
+            - total: the FINAL amount the customer paid, as printed: after VAT, shipping and vouchers \
+            ("Tổng tiền thanh toán", "Tổng cộng", "Thành tiền sau thuế"). Never the pre-tax subtotal. null if absent.
             - merchant: store or shop name, or null.
             """;
 

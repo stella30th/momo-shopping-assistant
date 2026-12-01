@@ -60,4 +60,5 @@ app:
     timeout: ${AI_TIMEOUT:60s}
 
   demo:
-    email: ${DEMO_EMAIL:}
+    # Not a secret; an empty value would create a demo user with a blank email.
+    email: ${DEMO_EMAIL:demo@momo.local}
