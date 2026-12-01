@@ -13,9 +13,9 @@ export class ApiError extends Error {
   }
 }
 
-/** Thin fetch wrapper: adds JWT, parses JSON and RFC 9457 problem details. */
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
+  headers.set("ngrok-skip-browser-warning", "true");
   const token = getToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {
