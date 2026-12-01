@@ -1,0 +1,355 @@
+﻿STT,Thời gian ,Mã giao dịch,Loại giao dịch,Tài khoản chuyển,"Tên định danh
+ Tài khoản chuyển",Tài khoản nhận,"Tên định danh 
+Tài khoản nhận",Số Tiền,Số Dư Sau giao dịch,Trạng Thái GD
+1,1/12/2026 2:08,24002185728,Tiền lời Túi Thần Tài ngày 30/11/2026,,,,30/11/2026,256,"2,348,108",Thành công
+2,30/11/2026 19:09:50,1.59468E+11,Thanh toán cho HO KINH DOANH PHO AN (Vietcombank),,,,HO KINH DOANH PHO AN (Vietcombank),"-60,000","2,347,852",Thành công
+3,30/11/2026 17:22:14,1.59448E+11,Chuyển tiền qua mã QR đến Đinh Trọng Phúc,,,,Đinh Trọng Phúc,"-25,000","2,407,852",Thành công
+4,30/11/2026 10:56:45,1.59395E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000","2,432,852",Thành công
+5,30/11/2026 10:52:55,1.59394E+11,Thanh toán cho BANH CUON TRA OI CS2 (Techcombank),,,,BANH CUON TRA OI CS2 (Techcombank),"-25,000","2,450,852",Thành công
+6,30/11/2026 02:13:51,23980421850,Tiền lời Túi Thần Tài ngày 29/11/2026,,,,29/11/2026,270,"2,475,852",Thành công
+7,29/11/2026 14:33:51,1.59268E+11,Thanh toán cho HO KINH DOANH MA BU (Techcombank),,,,HO KINH DOANH MA BU (Techcombank),"-25,000","2,475,582",Thành công
+8,29/11/2026 11:36:07,1.5924E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-28,000",735,Thành công
+9,29/11/2026 02:11:36,23962894145,Tiền lời Túi Thần Tài ngày 28/11/2026,,,,28/11/2026,273,"2,500,582",Thành công
+10,28/11/2026 22:07:06,1.59173E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","2,500,309",Thành công
+11,28/11/2026 22:05:20,1.59173E+11,Thanh toán cho LUONG THANH HAI (VietinBank),,,,LUONG THANH HAI (VietinBank),"-51,000","2,511,309",Thành công
+12,28/11/2026 18:52:09,1.59146E+11,Thanh toán cho TRAN MINH TUAN (SACOMBANK),,,,TRAN MINH TUAN (SACOMBANK),"-20,000","2,562,309",Thành công
+13,28/11/2026 11:43:16,1.59087E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-3,000","2,582,309",Thành công
+14,28/11/2026 11:40:54,1.59087E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-15,000",735,Thành công
+15,28/11/2026 11:39:50,1.59086E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-10,000","2,585,309",Thành công
+16,28/11/2026 11:13:13,1.59082E+11,Chuyển đến DOANH NGHEP TU NHAN 9 GIANG (Techcombank),,,,DOANH NGHEP TU NHAN 9 GIANG (Techcombank),"-50,000","2,595,309",Thành công
+17,28/11/2026 08:50:56,1.59062E+11,Chuyển tiền qua mã QR đến Nguyễn Đoàn Nhật Đăng,,,,Nguyễn Đoàn Nhật Đăng,"-180,000",735,Thành công
+18,28/11/2026 02:04:00,23945511504,Tiền lời Túi Thần Tài ngày 27/11/2026,,,,27/11/2026,343,"2,645,309",Thành công
+19,28/11/2026 00:06:55,1.59027E+11,Rút tiền từ Túi Thần Tài về MBBank,,,,MBBank,"-500,000","2,644,966",Thành công
+20,27/11/2026 20:14:16,1.59002E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-52,000","3,144,966",Thành công
+21,27/11/2026 11:24:20,1.58924E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","3,196,966",Thành công
+22,27/11/2026 11:23:10,1.58924E+11,Thanh toán cho DINH THI HUONG (Techcombank),,,,DINH THI HUONG (Techcombank),"-33,000","3,209,966",Thành công
+23,27/11/2026 02:08:08,23925713369,Tiền lời Túi Thần Tài ngày 26/11/2026,,,,26/11/2026,335,"3,242,966",Thành công
+24,26/11/2026 20:54:07,1.58853E+11,Nhận từ VND-TGTT-LE TRAN THUY TRANG,,,,NGUYỄN XUÂN TÂN,"200,000","3,242,631",Thành công
+25,26/11/2026 11:21:05,1.58766E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-25,000","3,042,631",Thành công
+26,26/11/2026 02:08:38,23905236846,Tiền lời Túi Thần Tài ngày 25/11/2026,,,,25/11/2026,335,"3,067,631",Thành công
+27,25/11/2026 18:27:31,1.58668E+11,Thanh toán cho MAI THI THU KIEU (Vietcombank),,,,MAI THI THU KIEU (Vietcombank),"-35,000","3,067,296",Thành công
+28,25/11/2026 02:09:07,23884696110,Tiền lời Túi Thần Tài ngày 24/11/2026,,,,24/11/2026,339,"3,102,296",Thành công
+29,24/11/2026 11:55:22,1.58457E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-50,000","3,101,957",Thành công
+30,24/11/2026 09:07:16,1.58431E+11,Thanh toán BETTY COFFEE,,,,BETTY COFFEE,"-45,000","3,151,957",Thành công
+31,24/11/2026 02:08:55,23864771032,Tiền lời Túi Thần Tài ngày 23/11/2026,,,,23/11/2026,349,"3,196,957",Thành công
+32,23/11/2026 19:31:25,1.58365E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-32,000","3,196,608",Thành công
+33,23/11/2026 10:33:52,1.58288E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-1,000","3,228,608",Thành công
+34,23/11/2026 10:31:28,1.58288E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-54,000","3,229,608",Thành công
+35,23/11/2026 02:05:34,23843727811,Tiền lời Túi Thần Tài ngày 22/11/2026,,,,22/11/2026,359,"3,283,608",Thành công
+36,22/11/2026 18:17:35,1.58195E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-75,000","3,283,249",Thành công
+37,22/11/2026 12:49:49,1.58148E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-36,000",735,Thành công
+38,22/11/2026 06:35:13,1.58093E+11,Thanh toán cho DINH THI HUONG (Techcombank),,,,DINH THI HUONG (Techcombank),"-18,000","3,358,249",Thành công
+39,22/11/2026 03:09:38,1.58086E+11,Thanh toán BETTY COFFEE,,,,BETTY COFFEE,"-38,000","3,376,249",Thành công
+40,22/11/2026 02:13:03,23825975464,Tiền lời Túi Thần Tài ngày 21/11/2026,,,,21/11/2026,373,"3,414,249",Thành công
+41,21/11/2026 23:32:42,1.58075E+11,Thanh toán GALAXY CINEMA,,,,GALAXY CINEMA,"-110,000","3,413,876",Thành công
+42,21/11/2026 10:23:57,1.57965E+11,Thanh toán cho HO KINH DOANH MA BU (Techcombank),,,,HO KINH DOANH MA BU (Techcombank),"-25,000","3,523,876",Thành công
+43,21/11/2026 02:13:11,23808337521,Tiền lời Túi Thần Tài ngày 20/11/2026,,,,20/11/2026,393,"3,548,876",Thành công
+44,21/11/2026 00:49:45,1.57917E+11,TikTok Shop Seller,,,,TikTok Shop Seller,"-42,200","3,548,483",Thành công
+45,20/11/2026 19:42:05,1.57885E+11,Thanh toán cho LE DINH HUYNH NHU (VPBank),,,,LE DINH HUYNH NHU (VPBank),"-30,000","3,590,683",Thành công
+46,20/11/2026 10:42:20,1.57804E+11,Thanh toán cho NGUYEN THI HIEN (VietinBank),,,,NGUYEN THI HIEN (VietinBank),"-25,000","3,620,683",Thành công
+47,20/11/2026 02:21:32,23788050448,Tiền lời Túi Thần Tài ngày 19/11/2026,,,,19/11/2026,399,"3,645,683",Thành công
+48,19/11/2026 20:05:05,1.57724E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","3,645,284",Thành công
+49,19/11/2026 17:41:10,1.57698E+11,Chuyển đến Phan Đặng Minh Anh,,,,Phan Đặng Minh Anh,"-35,000","3,658,284",Thành công
+50,19/11/2026 11:17:19,1.57642E+11,Discord,,,,Discord,"-113,000","3,693,284",Thành công
+51,19/11/2026 01:54:56,23764031176,Tiền lời Túi Thần Tài ngày 18/11/2026,,,,18/11/2026,417,"3,806,284",Thành công
+52,18/11/2026 18:09:15,1.57538E+11,Thanh toán cho PHAN QUOC KHANH (TPBank),,,,PHAN QUOC KHANH (TPBank),"-110,000","3,805,867",Thành công
+53,18/11/2026 02:45:40,23740857852,Tiền lời Túi Thần Tài ngày 17/11/2026,,,,17/11/2026,428,"3,915,867",Thành công
+54,17/11/2026 12:06:44,1.57328E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-1,000","3,915,439",Thành công
+55,17/11/2026 12:02:21,1.57327E+11,Thanh toán cho TRAN DANH HAI DANG (MBBank),,,,TRAN DANH HAI DANG (MBBank),"-30,000","3,916,439",Thành công
+56,17/11/2026 02:45:21,23719795701,Tiền lời Túi Thần Tài ngày 16/11/2026,,,,16/11/2026,432,"3,946,439",Thành công
+57,16/11/2026 17:52:22,1.57207E+11,Thanh toán PHAN THỊ LUẬN,,,,PHAN THỊ LUẬN,"-50,000","3,946,007",Thành công
+58,16/11/2026 11:15:17,1.57149E+11,Thanh toán BETTY COFFEE,,,,BETTY COFFEE,"-75,000","3,996,007",Thành công
+59,16/11/2026 10:37:34,1.57143E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-57,000","4,071,007",Thành công
+60,16/11/2026 02:38:06,23697811966,Tiền lời Túi Thần Tài ngày 15/11/2026,,,,15/11/2026,452,"4,128,007",Thành công
+61,15/11/2026 21:27:55,1.57075E+11,Thanh toán HONGKONG BALEY NGUYỄN GIA TRÍ,,,,HONGKONG BALEY NGUYỄN GIA TRÍ,"-44,000","4,127,555",Thành công
+62,15/11/2026 20:12:02,1.57064E+11,Thanh toán cho NA EUNA (Woori Bank),,,,NA EUNA (Woori Bank),"-604,120","4,171,555",Thành công
+63,15/11/2026 17:52:26,1.5704E+11,Thanh toán cho HUYNH QUANG HUY (Vietcombank),,,,HUYNH QUANG HUY (Vietcombank),"-91,000","4,775,675",Thành công
+64,15/11/2026 02:20:05,23679553005,Tiền lời Túi Thần Tài ngày 14/11/2026,,,,14/11/2026,532,"4,866,675",Thành công
+65,14/11/2026 18:02:39,1.56873E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-33,000","4,866,143",Thành công
+66,14/11/2026 13:57:36,1.56836E+11,Thanh toán cho HO KINH DOANH MA BU (Techcombank),,,,HO KINH DOANH MA BU (Techcombank),"-20,000","4,899,143",Thành công
+67,14/11/2026 13:49:11,1.56835E+11,Thanh toán cho NGUYEN TRONG HIEU (BIDV),,,,NGUYEN TRONG HIEU (BIDV),"-30,000","4,919,143",Thành công
+68,14/11/2026 02:32:28,23661310200,Tiền lời Túi Thần Tài ngày 13/11/2026,,,,13/11/2026,541,"4,949,143",Thành công
+69,13/11/2026 20:02:46,1.56723E+11,Thanh toán cho LUONG THANH HAI (VietinBank),,,,LUONG THANH HAI (VietinBank),"-36,000","4,948,602",Thành công
+70,13/11/2026 19:43:11,1.5672E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-40,000","4,984,602",Thành công
+71,13/11/2026 18:32:48,1.56706E+11,Thanh toán cho CHAU THI KIM THANH (MBBank),,,,CHAU THI KIM THANH (MBBank),"-30,000","5,024,602",Thành công
+72,13/11/2026 13:31:02,1.5666E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"7,000","5,054,602",Thành công
+73,13/11/2026 11:00:07,1.56636E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-10,000","5,047,602",Thành công
+74,13/11/2026 10:59:36,1.56636E+11,Thanh toán cho Dinh Thi Huong (BIDV),,,,Dinh Thi Huong (BIDV),"-27,000","5,057,602",Thành công
+75,13/11/2026 02:28:55,23640122081,Tiền lời Túi Thần Tài ngày 12/11/2026,,,,12/11/2026,556,"5,084,602",Thành công
+76,12/11/2026 18:32,1.56537E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-12,000","5,084,046",Thành công
+77,12/11/2026 18:16,1.56534E+11,Rút tiền từ Túi Thần Tài về MBBank,,,,MBBank,"-260,000","5,096,046",Thành công
+78,12/11/2026 9:47,1.56455E+11,Chuyển tiền qua mã QR đến Trần Văn Lâm,,,,Trần Văn Lâm,"-26,000","5,356,046",Thành công
+79,12/11/2026 2:23,23618637739,Tiền lời Túi Thần Tài ngày 11/11/2026,,,,11/11/2026,589,"5,382,046",Thành công
+80,11/11/2026 19:52,1.56378E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-16,000","5,381,457",Thành công
+81,11/11/2026 18:03,1.56358E+11,Thanh toán NGUYỄN THỊ LAN,,,,NGUYỄN THỊ LAN,"-25,000","5,397,457",Thành công
+82,11/11/2026 13:15,1.56314E+11,Chuyển tiền qua mã QR đến Nguyễn Đình Hải Đăng,,,,Nguyễn Đình Hải Đăng,"-7,000","5,422,457",Thành công
+83,11/11/2026 12:44,1.5631E+11,Thanh toán cho LAM GIA BAO (VietinBank),,,,LAM GIA BAO (VietinBank),"-135,000","5,429,457",Thành công
+84,11/11/2026 12:43,1.5631E+11,Nhận từ NGUYEN TRONG HIEU,,,,NGUYỄN XUÂN TÂN,"35,000","5,564,457",Thành công
+85,11/11/2026 2:16,23597061399,Tiền lời Túi Thần Tài ngày 10/11/2026,,,,10/11/2026,605,"5,529,457",Thành công
+86,10/11/2026 11:19,1.56109E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000","5,528,852",Thành công
+87,10/11/2026 11:18,1.56109E+11,Chuyển tiền qua mã QR đến Trịnh Thị Kiều Duyên,,,,Trịnh Thị Kiều Duyên,"-25,000","5,546,852",Thành công
+88,10/11/2026 2:20,23575140726,Tiền lời Túi Thần Tài ngày 09/11/2026,,,,9/11/2026,609,"5,571,852",Thành công
+89,9/11/2026 19:02,1.56012E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-10,000","5,571,243",Thành công
+90,9/11/2026 18:58,1.56011E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-25,000","5,581,243",Thành công
+91,9/11/2026 12:14,1.5595E+11,Chuyển tiền qua mã QR đến Nguyễn Thụy Ái Vân,,,,Nguyễn Thụy Ái Vân,"-49,000","5,606,243",Thành công
+92,9/11/2026 2:19,23554177994,Tiền lời Túi Thần Tài ngày 08/11/2026,,,,8/11/2026,619,"5,655,243",Thành công
+93,8/11/2026 18:02,1.5583E+11,Thanh toán cho NGUYEN TRUONG SON (Vietcombank),,,,NGUYEN TRUONG SON (Vietcombank),"-40,000","5,654,624",Thành công
+94,8/11/2026 13:07,1.55784E+11,Nhận từ HO NGUYEN VAN TRANG,,,,NGUYỄN XUÂN TÂN,"50,000","5,694,624",Thành công
+95,8/11/2026 10:57,1.55764E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-75,000","5,644,624",Thành công
+96,8/11/2026 10:51,1.55763E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000","5,719,624",Thành công
+97,8/11/2026 2:07,23536491956,Tiền lời Túi Thần Tài ngày 07/11/2026,,,,7/11/2026,627,"5,737,624",Thành công
+98,7/11/2026 19:05,1.55664E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"50,000","5,736,997",Thành công
+99,7/11/2026 18:22,1.55656E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000","5,686,997",Thành công
+100,7/11/2026 18:03,1.55652E+11,Thanh toán cho MAI VAN TAO (MBBank),,,,MAI VAN TAO (MBBank),"-250,000","5,704,997",Thành công
+101,7/11/2026 17:15,1.55642E+11,Thanh toán cho NGUYEN HUY PHONG (Vietcombank),,,,NGUYEN HUY PHONG (Vietcombank),"-28,000","5,954,997",Thành công
+102,7/11/2026 2:01,23518275189,Tiền lời Túi Thần Tài ngày 06/11/2026,,,,6/11/2026,709,"5,982,997",Thành công
+103,7/11/2026 0:15,1.55527E+11,Nhận từ NGUYEN XUAN KY DUYEN,,,,NGUYỄN XUÂN TÂN,"500,000","5,982,288",Thành công
+104,7/11/2026 0:14,1.55527E+11,Thanh toán cho NGUYEN XUAN KY DUYEN (Shinhan Bank),,,,NGUYEN XUAN KY DUYEN (Shinhan Bank),"-1,000,000","5,482,288",Thành công
+105,6/11/2026 15:10,1.55444E+11,Thanh toán cho ZALOPAY_HO XUAN KY (BVBank),,,,ZALOPAY_HO XUAN KY (BVBank),"-48,000","6,482,288",Thành công
+106,6/11/2026 14:16,1.55437E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-13,000","6,530,288",Thành công
+107,6/11/2026 9:08,1.55389E+11,Thanh toán SUMO COFFEE,,,,SUMO COFFEE,"-27,000","6,543,288",Thành công
+108,6/11/2026 9:03,1.55388E+11,Thanh toán cho PHO VI KHANG (MBBank),,,,PHO VI KHANG (MBBank),"-60,000","6,570,288",Thành công
+109,6/11/2026 2:07,23497536678,Tiền lời Túi Thần Tài ngày 05/11/2026,,,,5/11/2026,725,"6,630,288",Thành công
+110,5/11/2026 19:32,1.55309E+11,Thanh toán cho LUONG THANH HAI (VietinBank),,,,LUONG THANH HAI (VietinBank),"-30,000","6,629,563",Thành công
+111,5/11/2026 17:31,1.55286E+11,Thanh toán cho BUI XUAN PHUC (DongABank),,,,BUI XUAN PHUC (DongABank),"-28,000","6,659,563",Thành công
+112,5/11/2026 15:51,1.55268E+11,Thanh toán cho KY TUC XA DHQG HCM (Vietcombank),,,,KY TUC XA DHQG HCM (Vietcombank),"-284,088","6,687,563",Thành công
+113,5/11/2026 11:29,1.55232E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000","6,971,651",Thành công
+114,5/11/2026 11:28,1.55231E+11,Thanh toán cho NGUYEN THI THAN (Techcombank),,,,NGUYEN THI THAN (Techcombank),"-25,000","6,989,651",Thành công
+115,5/11/2026 2:02,23476517044,Tiền lời Túi Thần Tài ngày 04/11/2026,,,,4/11/2026,768,"7,014,651",Thành công
+116,4/11/2026 23:27,1.55162E+11,Chuyển đến Em iu (MBBank),,,,Em iu (MBBank),"-310,000",735,Thành công
+117,4/11/2026 20:23,1.55141E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000",735,Thành công
+118,3/11/2026 12:20,1.54892E+11,Nạp tiền vào Túi Thần Tài,,,,Túi Thần Tài,"-7,000,000",735,Thành công
+119,3/11/2026 12:20,23448271210,Nạp tiền vào Túi Thần Tài,,,,Nhận tiền từ ví vào Túi Thần Tài,"7,000,000","7,013,883",Thành công
+120,2/11/2026 9:46,1.54695E+11,Nạp tiền điện thoại Mobifone,,,,Mobifone,"-100,000",735,Thành công
+121,1/11/2026 10:00,1.54516E+11,Green SM,,,,Green SM,"-72,000",735,Thành công
+122,1/11/2026 9:52,1.54516E+11,Nạp tiền vào Ví để thanh toán dịch vụ,,,,Green SM,"72,000","72,735",Thành công
+123,29/10/2026 21:41:07,1.54133E+11,GRAB,,,,GRAB,"-117,000",735,Thành công
+124,29/10/2026 20:53:50,1.54134E+11,Nạp tiền vào Ví để thanh toán dịch vụ,,,,GRAB,"117,000","117,735",Thành công
+125,29/10/2026 18:23:12,1.54109E+11,Chuyển tiền qua mã QR đến Trương Đình Lân,,,,Trương Đình Lân,"-40,000",735,Thành công
+126,26/10/2026 14:30:13,1.53603E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-23,000",735,Thành công
+127,26/10/2026 14:27:11,1.53603E+11,Thanh toán MÌ TRỘN ÔNG LÊ,,,,MÌ TRỘN ÔNG LÊ,"-25,000",735,Thành công
+128,26/10/2026 11:00:35,1.53574E+11,Thanh toán cho HO KINH DOANH MA BU (Techcombank),,,,HO KINH DOANH MA BU (Techcombank),"-25,000",735,Thành công
+129,26/10/2026 09:53:49,1.53565E+11,Thanh toán cho BV RANG HAM MAT TRUNG UONG TP.HCM (Vietcombank),,,,BV RANG HAM MAT TRUNG UONG TP.HCM (Vietcombank),"-4,000,000",735,Thành công
+130,26/10/2026 08:34:08,1.53554E+11,Thanh toán cho Tran Thi Ngoc Oanh (Techcombank),,,,Tran Thi Ngoc Oanh (Techcombank),"-35,000",735,Thành công
+131,25/10/2026 19:35:32,1.5349E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000",735,Thành công
+132,25/10/2026 18:55:59,1.53483E+11,Thanh toán cho HO KINH DOANH BAMBOO 47/24/33 (MBBank),,,,HO KINH DOANH BAMBOO 47/24/33 (MBBank),"-47,000",735,Thành công
+133,25/10/2026 11:13:45,1.53417E+11,Thanh toán cho HO KINH DOANH TIEM COFFEE (Techcombank),,,,HO KINH DOANH TIEM COFFEE (Techcombank),"-35,000",735,Thành công
+134,24/10/2026 21:25:06,1.53345E+11,Chuyển đến Em iu (MBBank),,,,Em iu (MBBank),"-500,000",735,Thành công
+135,24/10/2026 18:28:12,1.53317E+11,Thanh toán cho DINH THI HUONG (Techcombank),,,,DINH THI HUONG (Techcombank),"-27,000",735,Thành công
+136,24/10/2026 10:45:03,1.53248E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-57,000",735,Thành công
+137,23/10/2026 22:48:53,1.5319E+11,Chuyển đến DOANH NGHEP TU NHAN 9 GIANG (Techcombank),,,,DOANH NGHEP TU NHAN 9 GIANG (Techcombank),"-50,000",735,Thành công
+138,23/10/2026 20:00:49,1.53169E+11,Thanh toán cho LE TUONG VY (Vietcombank),,,,LE TUONG VY (Vietcombank),"-50,000",735,Thành công
+139,23/10/2026 17:44:38,1.53145E+11,Thanh toán cho HO KINH DOANH PHO AN (Vietcombank),,,,HO KINH DOANH PHO AN (Vietcombank),"-60,000",735,Thành công
+140,23/10/2026 15:49:26,1.53126E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-24,000",735,Thành công
+141,23/10/2026 12:20:02,1.53102E+11,Chuyển đến Em iu (MBBank),,,,Em iu (MBBank),"-30,000",735,Thành công
+142,22/10/2026 19:51:34,1.53005E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000",735,Thành công
+143,22/10/2026 19:00:35,1.52997E+11,Thanh toán cho NGUYEN THI KIM LUYEN (Vietcombank),,,,NGUYEN THI KIM LUYEN (Vietcombank),"-35,000","13,883",Thành công
+144,22/10/2026 18:37:09,1.52993E+11,Chuyển đến Em iu (MBBank),,,,Em iu (MBBank),"-150,000",735,Thành công
+145,22/10/2026 11:39:52,1.52932E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-22,000","48,883",Thành công
+146,22/10/2026 11:38:37,1.52932E+11,Thanh toán cho NGO MINH DAT (MBBank),,,,NGO MINH DAT (MBBank),"-30,000","70,883",Thành công
+147,22/10/2026 06:34:17,23205341893,Tiền lời Túi Thần Tài ngày 21/10/2026,,,,21/10/2026,10,"100,883",Thành công
+148,21/10/2026 18:14:45,1.52827E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-25,000","100,873",Thành công
+149,21/10/2026 06:04:55,23184022295,Tiền lời Túi Thần Tài ngày 20/10/2026,,,,20/10/2026,13,"125,873",Thành công
+150,20/10/2026 21:18:05,1.52693E+11,Chuyển tiền qua mã QR đến Nguyễn Hoàng Anh Tuấn,,,,Nguyễn Hoàng Anh Tuấn,"-20,000","125,860",Thành công
+151,20/10/2026 16:15:14,1.52625E+11,GRAB,,,,GRAB,"-124,400","145,860",Thành công
+152,20/10/2026 13:34:36,1.52616E+11,GRAB,,,,GRAB,"-70,000","270,260",Thành công
+153,20/10/2026 11:38:10,1.52602E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","340,260",Thành công
+154,20/10/2026 11:37:06,1.52602E+11,Thanh toán cho BUI XUAN PHUC (MBBank),,,,BUI XUAN PHUC (MBBank),"-28,000","353,260",Thành công
+155,20/10/2026 05:06:09,23160933952,Tiền lời Túi Thần Tài ngày 19/10/2026,,,,19/10/2026,40,"381,260",Thành công
+156,19/10/2026 19:06:20,1.52501E+11,Thanh toán cho NGUYEN HUYNH NHU NGOC (MBBank),,,,NGUYEN HUYNH NHU NGOC (MBBank),"-35,000","381,220",Thành công
+157,19/10/2026 18:16:44,1.52492E+11,Thanh toán cho DUONG MINH KY (MBBank),,,,DUONG MINH KY (MBBank),"-20,000","416,220",Thành công
+158,19/10/2026 11:36:13,1.52435E+11,Discord,,,,Discord,"-113,000","436,220",Thành công
+159,19/10/2026 10:23:01,1.52424E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-5,000","549,220",Thành công
+160,19/10/2026 10:21:34,1.52424E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-20,000","554,220",Thành công
+161,18/10/2026 22:11:12,1.52364E+11,Nhận từ Nguyễn Đức Nam Anh,,,,Nguyễn Xuân Tân,"282,000","574,220",Thành công
+162,18/10/2026 21:36:13,1.52361E+11,Nhận từ VU VAN CHIEN,,,,NGUYỄN XUÂN TÂN,"282,000","292,220",Thành công
+163,18/10/2026 21:35:38,1.5236E+11,Thanh toán cho TRAN VAN KIEN (Techcombank),,,,TRAN VAN KIEN (Techcombank),"-846,000",735,Thành công
+164,18/10/2026 11:40:34,1.52273E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000",735,Thành công
+165,17/10/2026 18:41:23,1.52168E+11,Thanh toán cho TRAN DO NHAT TRUONG (MBBank),,,,TRAN DO NHAT TRUONG (MBBank),"-40,000",735,Thành công
+166,17/10/2026 10:26:31,1.52093E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-22,000",735,Thành công
+167,17/10/2026 10:25:06,1.52093E+11,Thanh toán cho HOANG GIA LONG (BIDV),,,,HOANG GIA LONG (BIDV),"-27,000",735,Thành công
+168,16/10/2026 14:17:01,1.51958E+11,Thanh toán cho HO KINH DOANH START COFFEE VA TEA (Techcombank),,,,HO KINH DOANH START COFFEE VA TEA (Techcombank),"-40,000",735,Thành công
+169,16/10/2026 14:08:49,1.51957E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-22,000",735,Thành công
+170,16/10/2026 10:22:43,1.51923E+11,Thanh toán cho NGUYEN TONG KHANH BANG (MBBank),,,,NGUYEN TONG KHANH BANG (MBBank),"-60,000",735,Thành công
+171,15/10/2026 19:39:11,1.51837E+11,Thanh toán cho GIAT SAY HUNG CHAU (VietinBank),,,,GIAT SAY HUNG CHAU (VietinBank),"-35,000",735,Thành công
+172,15/10/2026 19:35:28,1.51837E+11,Chuyển tiền qua mã QR đến Si Tiểu Yến,,,,Si Tiểu Yến,"-15,000",735,Thành công
+173,15/10/2026 12:11:30,1.51767E+11,Thanh toán cho NGUYEN GIA BAO (MBBank),,,,NGUYEN GIA BAO (MBBank),"-30,000",735,Thành công
+174,15/10/2026 11:48:50,1.51763E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","10,220",Thành công
+175,15/10/2026 08:53:46,1.51737E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-201,000",735,Thành công
+176,15/10/2026 05:50:04,1.51711E+11,Google,,,,Google,"-135,556","21,220",Thành công
+177,14/10/2026 18:46:28,1.51662E+11,Nhận tiền qua mã QR từ Ngô Trung Kiên,,,,Nguyễn Xuân Tân,"150,000","156,776",Thành công
+178,14/10/2026 18:13:07,1.51656E+11,Chuyển tiền qua mã QR đến Phan Quốc Khánh,,,,Phan Quốc Khánh,"-90,000",735,Thành công
+179,14/10/2026 16:59:20,1.51642E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000",735,Thành công
+180,14/10/2026 08:29:40,1.51574E+11,Thanh toán BETTY COFFEE,,,,BETTY COFFEE,"-45,000",735,Thành công
+181,13/10/2026 21:38:53,1.5153E+11,Thanh toán cho DAO TRONG HIEU (BIDV),,,,DAO TRONG HIEU (BIDV),"-25,000",735,Thành công
+182,13/10/2026 17:53:03,1.51496E+11,Thanh toán cho NGUYEN THI THAN (Techcombank),,,,NGUYEN THI THAN (Techcombank),"-50,000",735,Thành công
+183,13/10/2026 11:02:53,1.51441E+11,Thanh toán cho TRAN VAN PHUC (Vietcombank),,,,TRAN VAN PHUC (Vietcombank),"-50,000",735,Thành công
+184,13/10/2026 09:03:49,1.51425E+11,Thanh toán cho LE TUAN PHUONG (ACB),,,,LE TUAN PHUONG (ACB),"-15,000",735,Thành công
+185,12/10/2026 19:09,1.51355E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-29,000",735,Thành công
+186,12/10/2026 18:33,1.51349E+11,Thanh toán cho NGUYEN NGOC THU (Techcombank),,,,NGUYEN NGOC THU (Techcombank),"-31,000",735,Thành công
+187,12/10/2026 13:20,1.51305E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-19,000",735,Thành công
+188,12/10/2026 10:38,1.51281E+11,Thanh toán cho NGUYEN TAN DUOC (Techcombank),,,,NGUYEN TAN DUOC (Techcombank),"-50,000",735,Thành công
+189,12/10/2026 7:25,1.51252E+11,Thanh toán cho NGUYEN KHAC HUU DUNG (MBBank),,,,NGUYEN KHAC HUU DUNG (MBBank),"-30,000",735,Thành công
+190,11/10/2026 12:15,1.51135E+11,Chuyển tiền qua mã QR đến Đỗ Thị Kim Ngân,,,,Đỗ Thị Kim Ngân,"-35,000",735,Thành công
+191,10/10/2026 18:50,1.51026E+11,Thanh toán cho NGUYEN HOANG DUY (Techcombank),,,,NGUYEN HOANG DUY (Techcombank),"-25,000",735,Thành công
+192,10/10/2026 16:44,1.51003E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-15,000",735,Thành công
+193,10/10/2026 11:03,1.50954E+11,Thanh toán cho NGUYEN HUY PHONG (Vietcombank),,,,NGUYEN HUY PHONG (Vietcombank),"-71,000",735,Thành công
+194,10/10/2026 9:24,1.50938E+11,Thanh toán cho LE TUAN ANH (Techcombank),,,,LE TUAN ANH (Techcombank),"-15,000",735,Thành công
+195,10/10/2026 9:19,1.50938E+11,Thanh toán cho LE TUAN ANH (Techcombank),,,,LE TUAN ANH (Techcombank),"-12,000",735,Thành công
+196,9/10/2026 11:18,1.50789E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-1,000","6,776",Thành công
+197,9/10/2026 8:48,1.50766E+11,Thanh toán cho HO THANH PHONG (BIDV),,,,HO THANH PHONG (BIDV),"-30,000",735,Thành công
+198,8/10/2026 10:38,1.50623E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-15,000",735,Thành công
+199,8/10/2026 10:34,1.50622E+11,Thanh toán cho TRAN DONG HAI (Vietcombank),,,,TRAN DONG HAI (Vietcombank),"-30,000","7,776",Thành công
+200,8/10/2026 8:00,22925805034,Tiền lời Túi Thần Tài ngày 07/10/2026,,,,7/10/2026,3,"37,776",Thành công
+201,7/10/2026 15:26,1.50506E+11,Thanh toán cho NGUYEN TRONG HIEU (BIDV),,,,NGUYEN TRONG HIEU (BIDV),"-50,400",735,Thành công
+202,7/10/2026 11:20,1.50474E+11,Nạp tiền điện thoại Mobifone,,,,Mobifone,"-100,000","37,773",Thành công
+203,7/10/2026 5:52,22902470692,Tiền lời Túi Thần Tài ngày 06/10/2026,,,,6/10/2026,14,"137,773",Thành công
+204,6/10/2026 14:43,1.5034E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-302,000","137,759",Thành công
+205,6/10/2026 14:42,1.5034E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","439,759",Thành công
+206,6/10/2026 13:41,1.50333E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"305,000","450,759",Thành công
+207,6/10/2026 12:22,1.50323E+11,Thanh toán cho DO NGUYEN HOAN THIEN (MBBank),,,,DO NGUYEN HOAN THIEN (MBBank),"-26,000","145,759",Thành công
+208,6/10/2026 6:44,22883293899,Tiền lời Túi Thần Tài ngày 05/10/2026,,,,5/10/2026,6,"171,759",Thành công
+209,5/10/2026 21:49,1.50243E+11,Chuyển đến HOANG THAI KHANH (BIDV),,,,HOANG THAI KHANH (BIDV),"-500,000","171,753",Thành công
+210,5/10/2026 20:25,1.50231E+11,Thanh toán cho nguyen xuan tan (BIDV),,,,nguyen xuan tan (BIDV),"-310,556","671,753",Thành công
+211,5/10/2026 20:08,1.50229E+11,Chuyển đến NGUYEN XUAN TAN (MBBank),,,,NGUYEN XUAN TAN (MBBank),"-3,200,000","982,309",Thành công
+212,5/10/2026 19:04,1.50215E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","4,182,309",Thành công
+213,5/10/2026 18:59,1.50214E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","4,195,309",Thành công
+214,5/10/2026 18:43,1.50215E+11,Chuyển đến HOANG THAI KHANH (BIDV),,,,HOANG THAI KHANH (BIDV),"-10,000","4,208,309",Thành công
+215,5/10/2026 17:49,1.50205E+11,Nhận từ NGUYEN XUAN TAN,,,,NGUYỄN XUÂN TÂN,"350,000","4,218,309",Thành công
+216,5/10/2026 14:55,1.50177E+11,Nhận từ NGUYEN XUAN TAN,,,,NGUYỄN XUÂN TÂN,"3,800,000","3,868,309",Thành công
+217,5/10/2026 10:14,1.50135E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-1,000","68,309",Thành công
+218,5/10/2026 10:11,1.50134E+11,Thanh toán cho BUI XUAN PHUC (MBBank),,,,BUI XUAN PHUC (MBBank),"-28,000",735,Thành công
+219,5/10/2026 6:44,22861008462,Tiền lời Túi Thần Tài ngày 04/10/2026,,,,4/10/2026,6,"69,309",Thành công
+220,4/10/2026 17:40,1.50032E+11,Thanh toán cho NGUYEN THI LOAN (Vietcombank),,,,NGUYEN THI LOAN (Vietcombank),"-54,000","69,303",Thành công
+221,4/10/2026 5:21,22840576917,Tiền lời Túi Thần Tài ngày 03/10/2026,,,,3/10/2026,13,"123,303",Thành công
+222,3/10/2026 19:38,1.49881E+11,Thanh toán cho NGUYEN THI LAN (Vietcombank),,,,NGUYEN THI LAN (Vietcombank),"-10,000","123,290",Thành công
+223,3/10/2026 19:34,1.4988E+11,Thanh toán cho NGUYEN MINH HIEU (Techcombank),,,,NGUYEN MINH HIEU (Techcombank),"-28,000","133,290",Thành công
+224,3/10/2026 9:36,1.49785E+11,Thanh toán cho HO QUOC VINH (BIDV),,,,HO QUOC VINH (BIDV),"-55,000","161,290",Thành công
+225,3/10/2026 5:37,22822098129,Tiền lời Túi Thần Tài ngày 02/10/2026,,,,2/10/2026,14,"216,290",Thành công
+226,2/10/2026 19:20,1.49698E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-12,000","216,276",Thành công
+227,2/10/2026 16:25,1.49666E+11,Nhận tiền qua mã QR từ Bùi Phúc Nguyên,,,,Nguyễn Xuân Tân,"159,000","228,276",Thành công
+228,2/10/2026 10:41,1.49615E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","69,276",Thành công
+229,2/10/2026 10:40,1.49614E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-54,000","82,276",Thành công
+230,2/10/2026 5:54,22801676980,Tiền lời Túi Thần Tài ngày 01/10/2026,,,,1/10/2026,14,"136,276",Thành công
+231,1/10/2026 19:58,1.49525E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-22,000","136,262",Thành công
+232,1/10/2026 13:47,1.49465E+11,Thanh toán NGUYỄN HUY CẨN,,,,NGUYỄN HUY CẨN,"-27,000","158,262",Thành công
+233,1/10/2026 13:41,1.49464E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-10,000","185,262",Thành công
+234,1/10/2026 8:29,1.49414E+11,Thanh toán CIRCLE K,,,,CIRCLE K,"-20,000","195,262",Thành công
+235,1/10/2026 5:35,22779413137,Tiền lời Túi Thần Tài ngày 30/09/2026,,,,30/09/2026,22,"215,262",Thành công
+236,30/09/2026 12:28:29,1.49283E+11,Thanh toán PHÚC LONG,,,,PHÚC LONG,"-60,000","215,240",Thành công
+237,30/09/2026 05:07:10,22759086170,Tiền lời Túi Thần Tài ngày 29/09/2026,,,,29/09/2026,29,"275,240",Thành công
+238,29/09/2026 06:27:06,1.49078E+11,Thanh toán SUMO COFFEE,,,,SUMO COFFEE,"-15,000","275,211",Thành công
+239,29/09/2026 05:08:47,22739455734,Tiền lời Túi Thần Tài ngày 28/09/2026,,,,28/09/2026,31,"290,211",Thành công
+240,28/09/2026 11:31:15,1.48968E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-1,000","290,180",Thành công
+241,28/09/2026 11:29:54,1.48968E+11,Thanh toán cho NGUYEN THI THAN (Techcombank),,,,NGUYEN THI THAN (Techcombank),"-25,000","291,180",Thành công
+242,28/09/2026 06:17:01,22720953728,Tiền lời Túi Thần Tài ngày 27/09/2026,,,,27/09/2026,9,"316,180",Thành công
+243,27/09/2026 18:03:35,1.48868E+11,Thanh toán cho NGUYEN THI THANH TAM (SACOMBANK),,,,NGUYEN THI THANH TAM (SACOMBANK),"-50,000","316,171",Thành công
+244,27/09/2026 06:19:57,22703385201,Tiền lời Túi Thần Tài ngày 26/09/2026,,,,26/09/2026,9,"366,171",Thành công
+245,26/09/2026 22:58:34,1.48755E+11,Nhận từ VND-TGTT-LE TRAN THUY TRANG,,,,NGUYỄN XUÂN TÂN,"318,000","366,162",Thành công
+246,26/09/2026 07:18:52,22688003607,Tiền lời Túi Thần Tài ngày 25/09/2026,,,,25/09/2026,4,"48,162",Thành công
+247,25/09/2026 11:17:10,1.485E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-22,000","48,158",Thành công
+248,25/09/2026 11:15:32,1.48499E+11,Thanh toán cho HOANG QUANG QUY (VietinBank),,,,HOANG QUANG QUY (VietinBank),"-25,000","70,158",Thành công
+249,25/09/2026 06:32:23,22668029930,Tiền lời Túi Thần Tài ngày 24/09/2026,,,,24/09/2026,9,"95,158",Thành công
+250,24/09/2026 18:22:38,1.48398E+11,Chuyển đến DOANH NGHEP TU NHAN 9 GIANG (Techcombank),,,,DOANH NGHEP TU NHAN 9 GIANG (Techcombank),"-50,000",735,Thành công
+251,24/09/2026 14:13:15,1.48363E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","95,149",Thành công
+252,24/09/2026 11:13:50,1.48338E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-27,000","106,149",Thành công
+253,24/09/2026 06:03:13,22647594778,Tiền lời Túi Thần Tài ngày 23/09/2026,,,,23/09/2026,14,"133,149",Thành công
+254,23/09/2026 10:39:35,1.48178E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-15,000","133,135",Thành công
+255,23/09/2026 10:38:40,1.48178E+11,Thanh toán cho DUONG KHANH DUY (VietinBank),,,,DUONG KHANH DUY (VietinBank),"-60,000","148,135",Thành công
+256,23/09/2026 06:05:27,22628151728,Tiền lời Túi Thần Tài ngày 22/09/2026,,,,22/09/2026,13,"208,135",Thành công
+257,22/09/2026 19:25:23,1.481E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-19,000","208,122",Thành công
+258,22/09/2026 16:27:57,1.48073E+11,Nhận từ Nguyễn Lê Hữu Khánh,,,,Nguyễn Xuân Tân,"58,000","227,122",Thành công
+259,22/09/2026 12:37:10,1.48048E+11,Nhận từ NGUYEN TRONG HIEU,,,,NGUYỄN XUÂN TÂN,"45,000","169,122",Thành công
+260,22/09/2026 06:03:24,22608144982,Tiền lời Túi Thần Tài ngày 21/09/2026,,,,21/09/2026,13,"124,122",Thành công
+261,21/09/2026 18:45:46,1.47948E+11,Thanh toán cho VO TUAN KIET (MBBank),,,,VO TUAN KIET (MBBank),"-67,000","124,109",Thành công
+262,21/09/2026 15:52:35,1.4792E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-18,000","191,109",Thành công
+263,21/09/2026 14:28:18,1.47911E+11,Thanh toán cho BV RANG HAM MAT TRUNG UONG TP.HCM (Vietcombank),,,,BV RANG HAM MAT TRUNG UONG TP.HCM (Vietcombank),"-2,140,000","209,109",Thành công
+264,21/09/2026 14:27:43,1.47911E+11,Nạp tiền vào Túi Thần Tài,,,,Túi Thần Tài,"-2,000,000",735,Thành công
+265,21/09/2026 14:27:42,22596826952,Nạp tiền vào Túi Thần Tài,,,,Nhận tiền từ ví vào Túi Thần Tài,"2,000,000","2,349,109",Thành công
+266,21/09/2026 05:02:26,22586722628,Tiền lời Túi Thần Tài ngày 20/09/2026,,,,20/09/2026,38,"349,109",Thành công
+267,20/09/2026 11:18:44,1.47733E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-35,000",735,Thành công
+268,20/09/2026 10:37:34,1.47727E+11,Thanh toán cho DO DUY TAN (Vietcombank),,,,DO DUY TAN (Vietcombank),"-81,000",735,Thành công
+269,20/09/2026 04:40:00,22569162380,Tiền lời Túi Thần Tài ngày 19/09/2026,,,,19/09/2026,38,"349,071",Thành công
+270,19/09/2026 17:57:12,1.47631E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-25,000",735,Thành công
+271,19/09/2026 14:57:46,1.47606E+11,Thanh toán cho CT TNHH MTV CPN THUAN PHONG-CN BIEN HOA (Vietcombank),,,,CT TNHH MTV CPN THUAN PHONG-CN BIEN HOA (Vietcombank),"-149,000","374,033",Thành công
+272,19/09/2026 11:19:51,1.47578E+11,Chuyển đến NGUYEN XUAN TAN (MBBank),,,,NGUYEN XUAN TAN (MBBank),"-50,000",735,Thành công
+273,19/09/2026 11:19:12,1.47578E+11,Chuyển đến NGUYEN XUAN TAN (MBBank),,,,NGUYEN XUAN TAN (MBBank),"-200,000",735,Thành công
+274,19/09/2026 11:11:11,1.47577E+11,Discord,,,,Discord,"-113,000","773,033",Thành công
+275,19/09/2026 09:45:59,1.47565E+11,Thanh toán cho HO KINH DOANH MA BU (Techcombank),,,,HO KINH DOANH MA BU (Techcombank),"-25,000","886,033",Thành công
+276,19/09/2026 04:08:31,22550948634,Tiền lời Túi Thần Tài ngày 18/09/2026,,,,18/09/2026,99,"911,033",Thành công
+277,18/09/2026 17:41:00,1.47473E+11,Thanh toán CO.OP SMILE & CHEERS,,,,CO.OP SMILE & CHEERS,"-26,000","910,934",Thành công
+278,18/09/2026 14:36:57,1.47448E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-10,000","936,934",Thành công
+279,18/09/2026 10:41:08,1.47415E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-10,000","946,934",Thành công
+280,18/09/2026 10:38:32,1.47415E+11,Thanh toán cho DINH THI HUONG (Techcombank),,,,DINH THI HUONG (Techcombank),"-27,000",735,Thành công
+281,18/09/2026 04:37:47,22531866989,Tiền lời Túi Thần Tài ngày 17/09/2026,,,,17/09/2026,107,"983,934",Thành công
+282,17/09/2026 17:38:50,1.47314E+11,Thanh toán cho CAO NGUYEN THE (Vietcombank),,,,CAO NGUYEN THE (Vietcombank),"-35,000","983,827",Thành công
+283,17/09/2026 10:00:23,1.47253E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","1,018,827",Thành công
+284,17/09/2026 09:57:28,1.47252E+11,Chuyển tiền qua mã QR đến Hoàng Văn Hoàn,,,,Hoàng Văn Hoàn,"-26,000","1,031,827",Thành công
+285,17/09/2026 04:09:05,22511774430,Tiền lời Túi Thần Tài ngày 16/09/2026,,,,16/09/2026,115,"1,057,827",Thành công
+286,16/09/2026 12:01:18,1.47111E+11,Green SM,,,,Green SM,"-14,000","1,057,712",Thành công
+287,16/09/2026 11:46:10,1.47109E+11,Nạp tiền điện thoại Viettel,,,,Viettel,"-20,000","1,071,712",Thành công
+288,16/09/2026 11:37:28,1.47106E+11,Green SM,,,,Green SM,"-90,000","1,091,712",Thành công
+289,16/09/2026 08:54:41,1.47084E+11,Green SM,,,,Green SM,"-28,000","1,181,712",Thành công
+290,16/09/2026 08:07:33,1.47077E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-15,000","1,209,712",Thành công
+291,16/09/2026 04:09:07,22491070079,Tiền lời Túi Thần Tài ngày 15/09/2026,,,,15/09/2026,133,"1,224,712",Thành công
+292,15/09/2026 20:32:38,1.47025E+11,Thanh toán KOHO COFFEE,,,,KOHO COFFEE,"-26,000","1,224,579",Thành công
+293,15/09/2026 12:57:06,1.46958E+11,Thanh toán cho LE HOANG PHONG (Vietcombank),,,,LE HOANG PHONG (Vietcombank),"-50,000","1,250,579",Thành công
+294,15/09/2026 11:48:10,1.46947E+11,Chuyển tiền qua mã QR đến Huỳnh Vỹ Văn,,,,Huỳnh Vỹ Văn,"-108,000","1,300,579",Thành công
+295,15/09/2026 03:43:32,22470574520,Tiền lời Túi Thần Tài ngày 14/09/2026,,,,14/09/2026,145,"1,408,579",Thành công
+296,14/09/2026 16:40:19,1.46828E+11,Nhận tiền qua mã QR từ Ngô Trung Kiên,,,,Nguyễn Xuân Tân,"100,000","1,408,434",Thành công
+297,14/09/2026 11:53:26,1.46793E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000","1,308,434",Thành công
+298,14/09/2026 03:39:15,22450243627,Tiền lời Túi Thần Tài ngày 13/09/2026,,,,13/09/2026,145,"1,326,434",Thành công
+299,13/09/2026 22:24:56,1.46724E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","1,326,289",Thành công
+300,13/09/2026 20:49:40,1.46713E+11,Thanh toán BINGSUS KEBOB,,,,BINGSUS KEBOB,"-144,000","1,337,289",Thành công
+301,13/09/2026 18:39:30,1.46693E+11,Thanh toán cho MAI THI THU KIEU (Vietcombank),,,,MAI THI THU KIEU (Vietcombank),"-135,000","1,481,289",Thành công
+302,13/09/2026 10:35:22,1.46625E+11,Thanh toán cho DANG THE TAI (MBBank),,,,DANG THE TAI (MBBank),"-17,000","1,616,289",Thành công
+303,13/09/2026 03:23:39,22432851091,Tiền lời Túi Thần Tài ngày 12/09/2026,,,,12/9/2026,178,"1,633,289",Thành công
+304,12/9/2026 23:20,1.46572E+11,Chuyển đến HOANG THAI KHANH (BIDV),,,,HOANG THAI KHANH (BIDV),"-500,000","1,633,111",Thành công
+305,12/9/2026 21:20,1.4656E+11,Thanh toán cho NGUYEN VAN CHUNG (TPBank),,,,NGUYEN VAN CHUNG (TPBank),"-64,000","2,133,111",Thành công
+306,12/9/2026 12:55,1.46488E+11,Thanh toán cho HO KINH DOANH LONELYBEAN (Vietcombank),,,,HO KINH DOANH LONELYBEAN (Vietcombank),"-45,000","2,197,111",Thành công
+307,12/9/2026 10:15,1.46463E+11,Thanh toán cho DANG VAN HAI (Techcombank),,,,DANG VAN HAI (Techcombank),"-27,000",735,Thành công
+308,12/9/2026 3:08,22415349920,Tiền lời Túi Thần Tài ngày 11/09/2026,,,,11/9/2026,247,"2,269,111",Thành công
+309,11/9/2026 19:43,1.46385E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-11,000","2,268,864",Thành công
+310,11/9/2026 17:26,1.4636E+11,Thanh toán cho NGUYEN THI THAN (Techcombank),,,,NGUYEN THI THAN (Techcombank),"-75,000",735,Thành công
+311,11/9/2026 16:32,1.46351E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","2,354,864",Thành công
+312,11/9/2026 12:21,1.46319E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"81,000","2,367,864",Thành công
+313,11/9/2026 9:34,1.46293E+11,Thanh toán cho HO KINH DOANH BAMBOO 47/24/33 (MBBank),,,,HO KINH DOANH BAMBOO 47/24/33 (MBBank),"-47,000","2,286,864",Thành công
+314,11/9/2026 7:52,1.46276E+11,Thanh toán cho DANG THE TAI (MBBank),,,,DANG THE TAI (MBBank),"-15,000","2,333,864",Thành công
+315,11/9/2026 3:14,22395842234,Tiền lời Túi Thần Tài ngày 10/09/2026,,,,10/9/2026,256,"2,348,864",Thành công
+316,10/9/2026 18:30,1.46204E+11,Thanh toán cho BUI XUAN PHUC (MBBank),,,,BUI XUAN PHUC (MBBank),"-28,000","2,348,608",Thành công
+317,10/9/2026 13:59,1.46162E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-10,000","2,376,608",Thành công
+318,10/9/2026 13:46,1.46161E+11,Thanh toán GÀ TA TAM KỲ 385,,,,GÀ TA TAM KỲ 385,"-90,000","2,386,608",Thành công
+319,10/9/2026 11:36,1.46141E+11,Thanh toán KOHNAN,,,,KOHNAN,"-78,000","2,476,608",Thành công
+320,10/9/2026 7:57,1.46107E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"38,000","2,554,608",Thành công
+321,10/9/2026 7:56,1.46107E+11,Thanh toán cho CTY TNHH MTV DUONG SAT DO THI SO 1 TP HO CHI MINH (Techcombank),,,,CTY TNHH MTV DUONG SAT DO THI SO 1 TP HO CHI MINH (Techcombank),"-76,000",735,Thành công
+322,10/9/2026 7:48,1.46105E+11,Nhận từ NGUYEN HUY PHONG,,,,NGUYỄN XUÂN TÂN,"40,000","2,592,608",Thành công
+323,10/9/2026 7:46,1.46105E+11,Thanh toán cho PHO BO LAM VIEN (Techcombank),,,,PHO BO LAM VIEN (Techcombank),"-125,000",735,Thành công
+324,10/9/2026 7:46,1.46105E+11,Nhận từ NGUYEN TRONG HIEU,,,,NGUYỄN XUÂN TÂN,"75,000","2,677,608",Thành công
+325,10/9/2026 3:00,22374962920,Tiền lời Túi Thần Tài ngày 09/09/2026,,,,9/9/2026,285,"2,602,608",Thành công
+326,9/9/2026 23:22,1.46075E+11,TikTok Shop Seller,,,,TikTok Shop Seller,"-257,550","2,602,323",Thành công
+327,9/9/2026 23:17,1.46074E+11,Nhận từ Nguyễn Xuân Kỳ Duyên,,,,Nguyễn Xuân Tân,"300,000","2,859,873",Thành công
+328,9/9/2026 18:48,1.4604E+11,Thanh toán QUÁN LẨU CHAY HOẰNG ĐẠT 2 (CƠ SỞ 5),,,,QUÁN LẨU CHAY HOẰNG ĐẠT 2 (CƠ SỞ 5),"-170,000","2,559,873",Thành công
+329,9/9/2026 16:07,1.46014E+11,Thanh toán G-BARBER SHOP,,,,G-BARBER SHOP,"-80,000","2,729,873",Thành công
+330,9/9/2026 11:54,1.45985E+11,Thanh toán cho NGUYEN THI THANH TAM (MBBank),,,,NGUYEN THI THANH TAM (MBBank),"-19,000","2,809,873",Thành công
+331,9/9/2026 3:08,22355480165,Tiền lời Túi Thần Tài ngày 08/09/2026,,,,8/9/2026,309,"2,828,873",Thành công
+332,8/9/2026 20:07,1.45902E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-13,000","2,828,564",Thành công
+333,8/9/2026 15:37,1.4586E+11,Thanh toán cho NGUYEN HUU HOANG (MBBank),,,,NGUYEN HUU HOANG (MBBank),"-90,000","2,841,564",Thành công
+334,8/9/2026 12:23,1.45838E+11,Thanh toán cho NGUYEN MONG CAM (MBBank),,,,NGUYEN MONG CAM (MBBank),"-20,000","2,931,564",Thành công
+335,8/9/2026 12:16,1.45837E+11,Thanh toán cho NGUYEN MONG CAM (MBBank),,,,NGUYEN MONG CAM (MBBank),"-25,000","2,951,564",Thành công
+336,8/9/2026 9:12,1.4581E+11,Thanh toán cho NGUYEN MONG CAM (MBBank),,,,NGUYEN MONG CAM (MBBank),"-25,000","2,976,564",Thành công
+337,8/9/2026 8:59,1.45808E+11,Chuyển tiền qua mã QR đến Nguyễn Thị Lan Anh,,,,Nguyễn Thị Lan Anh,"-78,000","3,001,564",Thành công
+338,8/9/2026 8:58,1.45808E+11,Nhận từ NGUYEN TRONG HIEU,,,,NGUYỄN XUÂN TÂN,"35,000","3,079,564",Thành công
+339,8/9/2026 5:16,22339185817,Tiền lời Túi Thần Tài ngày 07/09/2026,,,,7/9/2026,21,"3,044,564",Thành công
+340,7/9/2026 19:00,1.45736E+11,Thanh toán QUẦY NƯỚC GIẢI KHÁT D5-D6,,,,QUẦY NƯỚC GIẢI KHÁT D5-D6,"-18,000","3,044,543",Thành công
+341,7/9/2026 15:14,1.457E+11,Thanh toán cho VU THI KIM PHI (SACOMBANK),,,,VU THI KIM PHI (SACOMBANK),"-50,000","3,062,543",Thành công
+342,7/9/2026 14:09,1.45693E+11,Nạp tiền điện thoại Viettel,,,,Viettel,"-20,000","3,112,543",Thành công
+343,7/9/2026 14:08,1.45693E+11,Nạp tiền vào Túi Thần Tài,,,,Túi Thần Tài,"-3,000,000",735,Thành công
+344,7/9/2026 14:08,22328415420,Nạp tiền vào Túi Thần Tài,,,,Nhận tiền từ ví vào Túi Thần Tài,"3,000,000","3,132,543",Thành công
+345,7/9/2026 10:34,1.45663E+11,TikTok Shop Seller,,,,TikTok Shop Seller,"-69,300","132,543",Thành công
+346,7/9/2026 7:49,1.4564E+11,Chuyển đến nguyen xuan tan/3148989890/TRUNG TAM QUAN LY KY TUC XA VA KHU DO THI D (BIDV),,,,nguyen xuan tan/3148989890/TRUNG TAM QUAN LY KY TUC XA VA KHU DO THI D (BIDV),"-330,000",735,Thành công
+347,7/9/2026 7:48,1.4564E+11,Chuyển đến nguyen xuan tan/3148989890/TRUNG TAM QUAN LY KY TUC XA VA KHU DO THI D (BIDV),,,,nguyen xuan tan/3148989890/TRUNG TAM QUAN LY KY TUC XA VA KHU DO THI D (BIDV),"-242,222",735,Thành công
+348,7/9/2026 5:06,22318924775,Tiền lời Túi Thần Tài ngày 06/09/2026,,,,6/9/2026,21,"201,843",Thành công
+349,6/9/2026 4:41,22301930059,Tiền lời Túi Thần Tài ngày 05/09/2026,,,,5/9/2026,21,"201,822",Thành công
+350,5/9/2026 17:47,1.45407E+11,Thanh toán CÔNG TY CP THƯƠNG MẠI ĐIỆN TỬ VẬN THÔNG,,,,CÔNG TY CP THƯƠNG MẠI ĐIỆN TỬ VẬN THÔNG,"-240,000",735,Thành công
+351,5/9/2026 5:05,22285415721,Tiền lời Túi Thần Tài ngày 04/09/2026,,,,4/9/2026,21,"201,801",Thành công
+352,3/9/2026 11:08,1.45035E+11,Nhận từ Nguyễn Xuân Kỳ Duyên,,,,Nguyễn Xuân Tân,"200,000","201,780",Thành công
