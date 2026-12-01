@@ -77,4 +77,28 @@ class CsvParsingTest {
         assertEquals(1, m.descriptionColumn());
         assertEquals(2, m.amountColumn());
     }
+
+    @Test
+    void momoLoaiGiaoDichIsTheDescription() {
+        var m = ColumnGuesser.guess(List.of(List.of("Ngày giao dịch", "Loại giao dịch", "Số tiền")));
+        assertEquals(0, m.dateColumn());
+        assertEquals(1, m.descriptionColumn());
+        assertEquals(2, m.amountColumn());
+    }
+
+    @Test
+    void mbVietnameseOnlyHeader() {
+        var m = ColumnGuesser.guess(List.of(List.of(
+                "Ngày giao dịch", "Ngày hạch toán", "Số bút toán", "Phát sinh nợ", "Phát sinh có", "Số dư lũy kế", "Nội dung")));
+        assertEquals(0, m.dateColumn());
+        assertEquals(6, m.descriptionColumn());
+        assertEquals(3, m.debitColumn());
+        assertEquals(4, m.creditColumn());
+    }
+
+    @Test
+    void noiDungStillWinsOverLoaiGiaoDich() {
+        var m = ColumnGuesser.guess(List.of(List.of("Ngày", "Loại giao dịch", "Nội dung", "Số tiền")));
+        assertEquals(2, m.descriptionColumn());
+    }
 }

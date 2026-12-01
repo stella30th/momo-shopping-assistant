@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button, Card, ErrorText, Field, Input } from "@/components/ui";
 import { useCategories } from "@/features/categories/api";
 import { formatDate, formatVnd } from "@/lib/format";
-import { ingestionApi, type PriceAdjustment, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
+import { ingestionApi, MAX_RECEIPT_PHOTOS, type PriceAdjustment, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
 import { SPENDING_QUERIES } from "./manual-purchase-form";
 import { emptyRow, PurchaseLinesEditor, PurchaseResultCard, rowFromDraft, rowsTotal, rowsValid, toPurchaseItems, type LineRow } from "./purchase-lines";
 
@@ -13,11 +13,19 @@ const WARNING_TEXT: Record<ReceiptWarning, string> = {
   AI_FAILED: "AI chưa đọc được ảnh này. Bạn có thể nhập tay các món bên dưới.",
   TOTAL_MISMATCH: "Tổng các món chênh nhiều so với tổng trên hóa đơn (có thể sót món hoặc đọc sai). Hãy kiểm tra lại.",
   DATE_MISSING: "Không thấy ngày mua trên ảnh, đang dùng ngày hôm nay.",
+  DATE_YEAR_GUESSED: "Ảnh không ghi năm mua, đã chọn lần gần nhất trước hôm nay. Hãy kiểm tra lại ngày mua.",
+  OVERLAP_REMOVED: "Đã bỏ các món bị chụp lặp ở chỗ nối giữa các ảnh (tổng tiền trên hóa đơn xác nhận điều này).",
   NO_ITEMS: "Không tìm thấy món hàng nào trên ảnh.",
   POSSIBLE_DUPLICATE: "Hóa đơn này có vẻ đã được lưu trước đó.",
 };
 
-const signedVnd = (n: number) => (n >= 0 ? "+" : "−") + formatVnd(Math.abs(n));
+/** Mirrors PaymentMatching on the server: within 1.000đ and 3 days. */
+const DAY_MS = 86_400_000;
+function samePayment(date: string, amount: number, otherDate: string, otherAmount: number) {
+  return Math.abs(amount - otherAmount) <= 1_000 && Math.abs(Date.parse(date) - Date.parse(otherDate)) <= 3 * DAY_MS;
+}
+
+const signedVnd =(n: number) => (n >= 0 ? "+" : "−") + formatVnd(Math.abs(n));
 
 function adjustmentText(a: PriceAdjustment, total: number | null) {
   const paid = total !== null ? ` để tổng khớp số tiền đã trả ${formatVnd(total)}` : "";
@@ -29,8 +37,9 @@ function adjustmentText(a: PriceAdjustment, total: number | null) {
 export function ReceiptImport() {
   const qc = useQueryClient();
   const categories = useCategories();
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  // Several photos of one long receipt, top first (each phone capture adds one).
+  const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<string[]>([]);
   const [draft, setDraft] = useState<ReceiptDraft | null>(null);
   const [rows, setRows] = useState<LineRow[]>([]);
   const [purchasedOn, setPurchasedOn] = useState("");
@@ -52,12 +61,16 @@ export function ReceiptImport() {
     setUsePrinted(printed);
   };
 
+  const addPhotos = (picked: File[]) => {
+    setResult(null);
+    setFiles((prev) => [...prev, ...picked].slice(0, MAX_RECEIPT_PHOTOS));
+  };
+
   useEffect(() => {
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+    const urls = files.map((f) => URL.createObjectURL(f));
+    setPreviews(urls);
+    return () => urls.forEach((u) => URL.revokeObjectURL(u));
+  }, [files]);
 
   const parse = useMutation({
     mutationFn: ingestionApi.uploadReceipt,
@@ -71,6 +84,14 @@ export function ReceiptImport() {
     },
   });
 
+  // The date or prices may be edited after the match was found; only replace the bank row while it still fits.
+  const bank = draft?.bankMatch;
+  const bankStillMatches =
+    !!bank &&
+    !!purchasedOn &&
+    (samePayment(purchasedOn, rowsTotal(rows), bank.occurredOn, bank.amount) ||
+      (draft?.total != null && samePayment(purchasedOn, draft.total, bank.occurredOn, bank.amount)));
+
   const confirm = useMutation({
     mutationFn: () =>
       ingestionApi.confirmReceipt(
@@ -80,13 +101,12 @@ export function ReceiptImport() {
           merchant: merchant || undefined,
           items: toPurchaseItems(rows, categories.data),
         },
-        draft!.bankMatch && replaceBankRow ? draft!.bankMatch.transactionId : undefined,
+        bank && bankStillMatches && replaceBankRow ? bank.transactionId : undefined,
       ),
     onSuccess: (res) => {
       setResult(res);
       setDraft(null);
-      setFile(null);
-      setPreview(null);
+      setFiles([]);
       qc.invalidateQueries({ predicate: (q) => SPENDING_QUERIES.includes(q.queryKey[0] as string) });
     },
   });
@@ -96,21 +116,40 @@ export function ReceiptImport() {
       {!draft && (
         <Card className="space-y-3">
           <p className="text-sm text-zinc-600">Chụp hoặc chọn ảnh hóa đơn siêu thị, ảnh chụp màn hình đơn Shopee/TikTok Shop. AI sẽ đọc các món, bạn xem lại trước khi lưu.</p>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-            capture="environment"
-            onChange={(e) => {
-              setResult(null);
-              setFile(e.target.files?.[0] ?? null);
-            }}
-            className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white"
-          />
-          {preview && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="Ảnh hóa đơn" className="max-h-80 rounded-lg border object-contain" />
+          <p className="text-xs text-zinc-500">
+            Hóa đơn dài không chụp vừa một ảnh? Chụp từng đoạn từ trên xuống rồi thêm lần lượt (tối đa {MAX_RECEIPT_PHOTOS} ảnh), AI sẽ
+            ghép thành một hóa đơn.
+          </p>
+          {files.length < MAX_RECEIPT_PHOTOS && (
+            // Two separate inputs: phones mishandle one input that mixes `capture`, `multiple` and a list of
+            // image types (the picker shows nothing). "image/*" lets every gallery app offer its photos.
+            <div className="flex flex-wrap gap-2">
+              <PhotoPicker label={files.length ? "Chụp thêm đoạn tiếp" : "Chụp ảnh"} camera onPick={addPhotos} />
+              <PhotoPicker label={files.length ? "Thêm ảnh có sẵn" : "Chọn ảnh có sẵn"} onPick={addPhotos} />
+            </div>
           )}
-          <Button disabled={!file || parse.isPending} onClick={() => file && parse.mutate(file)}>
+          {previews.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {previews.map((url, i) => (
+                <div key={url} className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={url} alt={`Ảnh hóa đơn ${i + 1}`} className="h-40 rounded-lg border object-contain" />
+                  {previews.length > 1 && (
+                    <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 text-xs text-white">{i + 1}</span>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={`Bỏ ảnh ${i + 1}`}
+                    onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
+                    className="absolute right-1 top-1 rounded-full bg-black/60 px-1.5 text-xs text-white"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          <Button disabled={files.length === 0 || parse.isPending} onClick={() => parse.mutate(files)}>
             {parse.isPending ? "AI đang đọc hóa đơn…" : "Đọc hóa đơn"}
           </Button>
           <ErrorText error={parse.error} />
@@ -119,10 +158,12 @@ export function ReceiptImport() {
 
       {draft && (
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-          {preview && (
-            <Card className="h-fit p-2 lg:sticky lg:top-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview} alt="Ảnh hóa đơn" className="w-full rounded-lg object-contain" />
+          {previews.length > 0 && (
+            <Card className="h-fit max-h-[80vh] space-y-2 overflow-y-auto p-2 lg:sticky lg:top-4">
+              {previews.map((url, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={url} src={url} alt={`Ảnh hóa đơn ${i + 1}`} className="w-full rounded-lg object-contain" />
+              ))}
             </Card>
           )}
           <Card className="space-y-4">
@@ -154,11 +195,19 @@ export function ReceiptImport() {
             )}
             {draft.bankMatch && (
               <label className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                <input type="checkbox" className="mt-1" checked={replaceBankRow} onChange={(e) => setReplaceBankRow(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  disabled={!bankStillMatches}
+                  checked={bankStillMatches && replaceBankRow}
+                  onChange={(e) => setReplaceBankRow(e.target.checked)}
+                />
                 <span>
                   Sao kê đã có khoản <b>{draft.bankMatch.description ?? "thanh toán"}</b> −{formatVnd(draft.bankMatch.amount)} ngày{" "}
-                  {formatDate(draft.bankMatch.occurredOn)}, có vẻ chính là lần thanh toán này. Thay khoản đó bằng các món trong hóa đơn
-                  để không bị tính 2 lần.
+                  {formatDate(draft.bankMatch.occurredOn)}
+                  {bankStillMatches
+                    ? ", có vẻ chính là lần thanh toán này. Thay khoản đó bằng các món trong hóa đơn để không bị tính 2 lần."
+                    : ". Ngày hoặc số tiền bạn vừa sửa không còn khớp khoản này nên sẽ giữ nguyên khoản sao kê."}
                 </span>
               </label>
             )}
@@ -187,5 +236,26 @@ export function ReceiptImport() {
 
       {result && <PurchaseResultCard result={result} />}
     </div>
+  );
+}
+
+/** A button-looking label around a visually hidden file input (works with taps on phones). */
+function PhotoPicker({ label, camera = false, onPick }: { label: string; camera?: boolean; onPick: (files: File[]) => void }) {
+  return (
+    <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-medium text-white hover:opacity-90">
+      <span aria-hidden>{camera ? "📷" : "🖼️"}</span>
+      {label}
+      <input
+        type="file"
+        accept="image/*"
+        {...(camera ? { capture: "environment" as const } : { multiple: true })}
+        className="sr-only"
+        onChange={(e) => {
+          const picked = Array.from(e.target.files ?? []);
+          e.target.value = ""; // picking the same photo again must still fire onChange
+          if (picked.length) onPick(picked);
+        }}
+      />
+    </label>
   );
 }

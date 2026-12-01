@@ -13,9 +13,11 @@ public final class ColumnGuesser {
             Integer debitColumn, Integer creditColumn) {}
 
     private static final List<String> DATE = List.of("ngay giao dich", "ngay gd", "ngay", "thoi gian", "date", "transaction date", "posting date");
-    private static final List<String> DESC = List.of("noi dung", "mo ta", "dien giai", "chi tiet", "ghi chu", "description", "details", "remark", "narrative");
-    private static final List<String> DEBIT = List.of("ghi no", "so tien ghi no", "rut ra", "chi ra", "tien ra", "debit", "withdrawal", "money out");
-    private static final List<String> CREDIT = List.of("ghi co", "so tien ghi co", "gui vao", "thu vao", "tien vao", "credit", "deposit", "money in");
+    private static final List<String> DESC = List.of("noi dung", "mo ta", "dien giai", "chi tiet", "ghi chu", "description", "details", "remark", "narrative",
+            // MoMo statements: last, so a real "Nội dung" column still wins when both exist
+            "loai giao dich");
+    private static final List<String> DEBIT = List.of("ghi no", "so tien ghi no", "phat sinh no", "rut ra", "chi ra", "tien ra", "debit", "withdrawal", "money out");
+    private static final List<String> CREDIT = List.of("ghi co", "so tien ghi co", "phat sinh co", "gui vao", "thu vao", "tien vao", "credit", "deposit", "money in");
     private static final List<String> AMOUNT = List.of("so tien", "so tien giao dich", "amount", "gia tri", "tien");
 
     public static Mapping guess(List<List<String>> rows) {

@@ -89,7 +89,8 @@ function UploadStep({ onDone }: { onDone: (p: CsvPreview) => void }) {
       <p className="text-sm text-zinc-600">Tải file CSV sao kê từ ngân hàng hoặc ví điện tử (tối đa 2MB). Bạn sẽ chọn cột và xem lại trước khi lưu.</p>
       <input
         type="file"
-        accept=".csv,text/csv"
+        // Android gallery/file apps label CSV files with several types; listing only text/csv greys them out.
+        accept=".csv,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel,text/plain"
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white"
       />

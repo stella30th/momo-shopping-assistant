@@ -47,7 +47,17 @@ export type DraftLine = {
   originalUnitPrice: number | null;
 };
 
-export type ReceiptWarning = "AI_FAILED" | "TOTAL_MISMATCH" | "DATE_MISSING" | "NO_ITEMS" | "POSSIBLE_DUPLICATE";
+export type ReceiptWarning =
+  | "AI_FAILED"
+  | "TOTAL_MISMATCH"
+  | "DATE_MISSING"
+  | "DATE_YEAR_GUESSED"
+  | "OVERLAP_REMOVED"
+  | "NO_ITEMS"
+  | "POSSIBLE_DUPLICATE";
+
+/** Photos of one long receipt (backend ReceiptService.MAX_PHOTOS). */
+export const MAX_RECEIPT_PHOTOS = 4;
 
 export type PriceAdjustment = { linesTotalBefore: number; difference: number; vatPercent: number | null };
 export type BankMatch = { transactionId: number; occurredOn: string; amount: number; description: string | null };
@@ -102,7 +112,12 @@ const upload = (file: File) => {
 export const ingestionApi = {
   savePurchase: (body: PurchaseInput) => api<PurchaseResult>("/purchases", { method: "POST", body: JSON.stringify(body) }),
 
-  uploadReceipt: (file: File) => api<ReceiptDraft>("/receipts", { method: "POST", body: upload(file) }),
+  /** One photo, or several photos of one long receipt in order (top first). */
+  uploadReceipt: (files: File[]) => {
+    const body = new FormData();
+    files.forEach((f) => body.append("file", f));
+    return api<ReceiptDraft>("/receipts", { method: "POST", body });
+  },
   /** replaceTransactionId: CSV statement row of this same payment, removed so it is counted once. */
   confirmReceipt: (id: number, body: PurchaseInput, replaceTransactionId?: number) =>
     api<PurchaseResult>(`/receipts/${id}/confirm${replaceTransactionId ? `?replaceTransactionId=${replaceTransactionId}` : ""}`, {

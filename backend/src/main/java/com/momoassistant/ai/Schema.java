@@ -21,6 +21,10 @@ public final class Schema {
         return Map.of("type", "INTEGER", "description", description);
     }
 
+    public static Map<String, Object> bool(String description) {
+        return Map.of("type", "BOOLEAN", "description", description);
+    }
+
     public static Map<String, Object> number(String description) {
         return Map.of("type", "NUMBER", "description", description);
     }

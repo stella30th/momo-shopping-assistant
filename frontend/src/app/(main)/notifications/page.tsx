@@ -41,7 +41,14 @@ export default function NotificationsPage() {
 function NotificationRow({ n, onChanged }: { n: AppNotification; onChanged: () => void }) {
   const read = useMutation({ mutationFn: () => notificationsApi.read(n.id), onSuccess: onChanged });
   const t = TYPE_LABEL[n.type];
-  const link = n.refType === "INVENTORY_ITEM" ? "/inventory" : n.refType === "RECURRING_BILL" || n.refType === "BUDGET" ? "/money" : null;
+  const link =
+    n.refType === "INVENTORY_ITEM"
+      ? "/inventory"
+      : n.refType === "RECURRING_BILL" || n.refType === "BUDGET"
+        ? "/money"
+        : n.refType === "SAVINGS_GOAL"
+          ? "/savings"
+          : null;
 
   return (
     <Card className={clsx("flex items-start gap-3", !n.read && "border-brand/40 bg-brand/5")}>

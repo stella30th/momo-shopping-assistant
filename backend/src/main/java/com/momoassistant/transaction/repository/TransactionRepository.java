@@ -55,6 +55,22 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
             """)
     long sumAmountUntil(Long userId, TransactionType type, LocalDate until);
 
+    /**
+     * Day-to-day spending in a period (spec 6.5 living_fc): expenses that are neither a recurring bill nor a
+     * cupboard purchase, since those two are forecast separately.
+     */
+    @Query("""
+            select coalesce(sum(t.amount), 0) from Transaction t
+            where t.userId = :userId and t.type = com.momoassistant.transaction.domain.TransactionType.EXPENSE
+              and t.occurredOn between :from and :to
+              and t.source <> com.momoassistant.transaction.domain.TransactionSource.BILL
+              and not exists (select 1 from InventoryItem i where i.transactionId = t.id)
+            """)
+    long sumLivingExpense(Long userId, LocalDate from, LocalDate to);
+
+    @Query("select min(t.occurredOn) from Transaction t where t.userId = :userId")
+    Optional<LocalDate> firstTransactionDate(Long userId);
+
     /** Expense per category in a period: rows of [categoryId, sum]. */
     @Query("""
             select t.category.id, sum(t.amount) from Transaction t
