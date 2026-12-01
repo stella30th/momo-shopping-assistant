@@ -52,6 +52,7 @@ export type ReceiptWarning =
   | "TOTAL_MISMATCH"
   | "DATE_MISSING"
   | "DATE_YEAR_GUESSED"
+  | "OVERLAP_REMOVED"
   | "NO_ITEMS"
   | "POSSIBLE_DUPLICATE";
 

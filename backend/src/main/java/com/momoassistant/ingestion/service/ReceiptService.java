@@ -25,6 +25,7 @@ import com.momoassistant.category.service.CategoryService;
 import com.momoassistant.common.time.AppClock;
 import com.momoassistant.common.web.BusinessException;
 import com.momoassistant.common.web.NotFoundException;
+import com.momoassistant.ingestion.domain.OverlapDeduplicator;
 import com.momoassistant.ingestion.domain.PaymentMatching;
 import com.momoassistant.ingestion.domain.Receipt;
 import com.momoassistant.ingestion.domain.ReceiptPriceAdjuster;
@@ -205,6 +206,20 @@ public class ReceiptService {
                     null));
         }
 
+        // Overlapping photos of one long receipt: drop lines listed twice when the printed total proves it.
+        List<Integer> repeated = OverlapDeduplicator.duplicatesToDrop(lines.stream()
+                .map(d -> new OverlapDeduplicator.Line(NameNormalizer.normalize(d.rawName()), d.quantity(), d.unitPrice()))
+                .toList(), ex.total());
+        if (!repeated.isEmpty()) {
+            List<DraftLine> kept = new ArrayList<>();
+            for (int i = 0; i < lines.size(); i++) {
+                if (!repeated.contains(i)) {
+                    kept.add(lines.get(i));
+                }
+            }
+            lines = kept;
+        }
+
         // Tax / shipping / vouchers: make lines add up to what was actually paid.
         PriceAdjustment adjustment = null;
         List<ReceiptPriceAdjuster.Line> rawLines = lines.stream()
@@ -228,6 +243,9 @@ public class ReceiptService {
         List<Warning> warnings = new ArrayList<>();
         if (lines.isEmpty()) {
             warnings.add(Warning.NO_ITEMS);
+        }
+        if (!repeated.isEmpty()) {
+            warnings.add(Warning.OVERLAP_REMOVED);
         }
         if (ex.total() != null && Math.abs(ex.total() - linesTotal) > Math.max(1_000, ex.total() / 100)) {
             warnings.add(Warning.TOTAL_MISMATCH);

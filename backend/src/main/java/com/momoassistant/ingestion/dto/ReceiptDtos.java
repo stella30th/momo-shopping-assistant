@@ -29,6 +29,8 @@ public final class ReceiptDtos {
         DATE_MISSING,
         /** The date read was in the future (year not printed); the same day one year earlier was used. */
         DATE_YEAR_GUESSED,
+        /** Lines read twice where photos of one receipt overlap were dropped (the printed total proved it). */
+        OVERLAP_REMOVED,
         /** Nothing that looks like a purchased item was found. */
         NO_ITEMS,
         /** A saved receipt has the same date and total: probably the same receipt scanned again. */

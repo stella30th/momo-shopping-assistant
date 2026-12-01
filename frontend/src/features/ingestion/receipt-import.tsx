@@ -14,6 +14,7 @@ const WARNING_TEXT: Record<ReceiptWarning, string> = {
   TOTAL_MISMATCH: "Tổng các món chênh nhiều so với tổng trên hóa đơn (có thể sót món hoặc đọc sai). Hãy kiểm tra lại.",
   DATE_MISSING: "Không thấy ngày mua trên ảnh, đang dùng ngày hôm nay.",
   DATE_YEAR_GUESSED: "Ảnh không ghi năm mua, đã chọn lần gần nhất trước hôm nay. Hãy kiểm tra lại ngày mua.",
+  OVERLAP_REMOVED: "Đã bỏ các món bị chụp lặp ở chỗ nối giữa các ảnh (tổng tiền trên hóa đơn xác nhận điều này).",
   NO_ITEMS: "Không tìm thấy món hàng nào trên ảnh.",
   POSSIBLE_DUPLICATE: "Hóa đơn này có vẻ đã được lưu trước đó.",
 };
@@ -58,6 +59,11 @@ export function ReceiptImport() {
       ),
     );
     setUsePrinted(printed);
+  };
+
+  const addPhotos = (picked: File[]) => {
+    setResult(null);
+    setFiles((prev) => [...prev, ...picked].slice(0, MAX_RECEIPT_PHOTOS));
   };
 
   useEffect(() => {
@@ -115,19 +121,12 @@ export function ReceiptImport() {
             ghép thành một hóa đơn.
           </p>
           {files.length < MAX_RECEIPT_PHOTOS && (
-            <input
-              key={files.length}
-              type="file"
-              multiple
-              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-              capture="environment"
-              onChange={(e) => {
-                setResult(null);
-                const picked = Array.from(e.target.files ?? []);
-                setFiles((prev) => [...prev, ...picked].slice(0, MAX_RECEIPT_PHOTOS));
-              }}
-              className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white"
-            />
+            // Two separate inputs: phones mishandle one input that mixes `capture`, `multiple` and a list of
+            // image types (the picker shows nothing). "image/*" lets every gallery app offer its photos.
+            <div className="flex flex-wrap gap-2">
+              <PhotoPicker label={files.length ? "Chụp thêm đoạn tiếp" : "Chụp ảnh"} camera onPick={addPhotos} />
+              <PhotoPicker label={files.length ? "Thêm ảnh có sẵn" : "Chọn ảnh có sẵn"} onPick={addPhotos} />
+            </div>
           )}
           {previews.length > 0 && (
             <div className="flex flex-wrap gap-2">
@@ -237,5 +236,26 @@ export function ReceiptImport() {
 
       {result && <PurchaseResultCard result={result} />}
     </div>
+  );
+}
+
+/** A button-looking label around a visually hidden file input (works with taps on phones). */
+function PhotoPicker({ label, camera = false, onPick }: { label: string; camera?: boolean; onPick: (files: File[]) => void }) {
+  return (
+    <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-medium text-white hover:opacity-90">
+      <span aria-hidden>{camera ? "📷" : "🖼️"}</span>
+      {label}
+      <input
+        type="file"
+        accept="image/*"
+        {...(camera ? { capture: "environment" as const } : { multiple: true })}
+        className="sr-only"
+        onChange={(e) => {
+          const picked = Array.from(e.target.files ?? []);
+          e.target.value = ""; // picking the same photo again must still fire onChange
+          if (picked.length) onPick(picked);
+        }}
+      />
+    </label>
   );
 }
