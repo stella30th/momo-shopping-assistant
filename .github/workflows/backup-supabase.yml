@@ -1,0 +1,69 @@
+name: Backup Supabase to S3
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   
+  workflow_dispatch:        
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  S3_BUCKET: momo-assist-deploy-bucket
+  S3_PREFIX: backup-data
+
+jobs:
+  backup:
+    name: Dump Supabase DB and upload to S3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo apt-get install -y curl ca-certificates
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Dump database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          TS=$(date -u +%Y-%m-%dT%H-%M-%SZ)
+          echo "TS=${TS}" >> "$GITHUB_ENV"
+
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+            --format=custom \
+            --no-owner \
+            --no-privileges \
+            --schema=public \
+            --schema=auth \
+            --file="supabase_${TS}.dump"
+
+          # Kiểm tra file dump đọc được, không bị hỏng
+          /usr/lib/postgresql/17/bin/pg_restore --list "supabase_${TS}.dump" > /dev/null
+          ls -lh "supabase_${TS}.dump"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload to S3
+        run: |
+          YEAR=$(date -u +%Y)
+          MONTH=$(date -u +%m)
+          aws s3 cp "supabase_${TS}.dump" \
+            "s3://${S3_BUCKET}/${S3_PREFIX}/${YEAR}/${MONTH}/supabase_${TS}.dump" \
+            --sse AES256
+          echo "Uploaded to s3://${S3_BUCKET}/${S3_PREFIX}/${YEAR}/${MONTH}/supabase_${TS}.dump"
