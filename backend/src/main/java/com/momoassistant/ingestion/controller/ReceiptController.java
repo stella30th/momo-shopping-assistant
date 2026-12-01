@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -31,9 +32,13 @@ public class ReceiptController {
         return receipts.upload(CurrentUser.id(), file);
     }
 
-    /** Saves the reviewed lines as spending + cupboard items. */
+    /**
+     * Saves the reviewed lines as spending + cupboard items.
+     * {@code replaceTransactionId}: statement row (CSV) of this same payment, removed to avoid counting it twice.
+     */
     @PostMapping("/{id}/confirm")
-    public PurchaseResult confirm(@PathVariable long id, @Valid @RequestBody PurchaseRequest req) {
-        return receipts.confirm(CurrentUser.id(), id, req);
+    public PurchaseResult confirm(@PathVariable long id, @Valid @RequestBody PurchaseRequest req,
+            @RequestParam(required = false) Long replaceTransactionId) {
+        return receipts.confirm(CurrentUser.id(), id, req, replaceTransactionId);
     }
 }

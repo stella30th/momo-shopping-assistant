@@ -33,6 +33,10 @@ import com.momoassistant.ingestion.dto.CsvDtos.ImportRow;
 import com.momoassistant.ingestion.dto.CsvDtos.NormalizeRequest;
 import com.momoassistant.ingestion.dto.CsvDtos.NormalizeResult;
 import com.momoassistant.ingestion.dto.CsvDtos.NormalizedRow;
+import com.momoassistant.ingestion.dto.CsvDtos.ReceiptMatch;
+import com.momoassistant.ingestion.domain.PaymentMatching;
+import com.momoassistant.ingestion.domain.Receipt;
+import com.momoassistant.ingestion.repository.ReceiptRepository;
 import com.momoassistant.inventory.domain.NameNormalizer;
 import com.momoassistant.transaction.domain.TransactionSource;
 import com.momoassistant.transaction.domain.TransactionType;
@@ -54,6 +58,7 @@ public class CsvImportService {
     private final TransactionCategorizer categorizer;
     private final TransactionRepository transactionRepo;
     private final TransactionService transactions;
+    private final ReceiptRepository receipts;
 
     public CsvPreview preview(MultipartFile file) {
         if (file.isEmpty() || file.getSize() > MAX_BYTES) {
@@ -115,9 +120,49 @@ public class CsvImportService {
             String category = type == TransactionType.INCOME ? "INCOME" : null;
             boolean duplicate = error == null
                     && transactionRepo.existsByUserIdAndOccurredOnAndTypeAndAmountAndDescription(userId, date, type, amount, desc);
-            rows.add(new NormalizedRow(i, date, type, amount, desc, category, duplicate, error));
+            rows.add(new NormalizedRow(i, date, type, amount, desc, category, duplicate, error, null));
         }
-        return categorize(rows);
+        NormalizeResult categorized = categorize(rows);
+        return new NormalizeResult(attachReceiptMatches(userId, categorized.rows()), categorized.aiCategorized());
+    }
+
+    /**
+     * Marks statement rows whose payment was already saved from a scanned receipt (same total, within a few
+     * days). The UI leaves them unticked; the user can still import one that is really a separate payment.
+     */
+    private List<NormalizedRow> attachReceiptMatches(long userId, List<NormalizedRow> rows) {
+        List<PaymentMatching.Payment> statement = rows.stream()
+                .filter(r -> r.error() == null && !r.duplicate() && r.type() == TransactionType.EXPENSE)
+                .map(r -> new PaymentMatching.Payment(r.index(), r.occurredOn(), r.amount()))
+                .toList();
+        if (statement.isEmpty()) {
+            return rows;
+        }
+        LocalDate from = statement.stream().map(PaymentMatching.Payment::date).min(LocalDate::compareTo).orElseThrow();
+        LocalDate to = statement.stream().map(PaymentMatching.Payment::date).max(LocalDate::compareTo).orElseThrow();
+        List<PaymentMatching.Payment> receiptPayments = transactionRepo.receiptTotals(userId,
+                from.minusDays(PaymentMatching.WINDOW_DAYS), to.plusDays(PaymentMatching.WINDOW_DAYS)).stream()
+                .map(o -> new PaymentMatching.Payment((Long) o[0], (LocalDate) o[2], ((Number) o[1]).longValue()))
+                .toList();
+        if (receiptPayments.isEmpty()) {
+            return rows;
+        }
+        Map<Long, Long> pairs = PaymentMatching.pair(statement, receiptPayments);
+        Map<Long, PaymentMatching.Payment> paymentById = new java.util.HashMap<>();
+        receiptPayments.forEach(p -> paymentById.put(p.id(), p));
+        Map<Long, Receipt> receiptById = new java.util.HashMap<>();
+        receipts.findAllById(pairs.values()).forEach(r -> receiptById.put(r.getId(), r));
+
+        return rows.stream().map(r -> {
+            Long receiptId = pairs.get((long) r.index());
+            if (receiptId == null) {
+                return r;
+            }
+            Receipt receipt = receiptById.get(receiptId);
+            PaymentMatching.Payment p = paymentById.get(receiptId);
+            return r.withReceiptMatch(new ReceiptMatch(receiptId, receipt == null ? null : receipt.getMerchant(),
+                    p.date(), p.amount()));
+        }).toList();
     }
 
     @Transactional
@@ -183,8 +228,7 @@ public class CsvImportService {
             if (code == null && r.type() == TransactionType.EXPENSE) {
                 code = codes[i] != null ? codes[i] : keywordCategory(r.description());
             }
-            out.add(new NormalizedRow(r.index(), r.occurredOn(), r.type(), r.amount(), r.description(), code,
-                    r.duplicate(), r.error()));
+            out.add(r.withCategory(code));
         }
         return new NormalizeResult(out, ai);
     }

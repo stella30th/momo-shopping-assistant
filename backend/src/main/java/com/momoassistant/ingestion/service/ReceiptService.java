@@ -1,5 +1,6 @@
 package com.momoassistant.ingestion.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,10 +24,15 @@ import com.momoassistant.category.service.CategoryService;
 import com.momoassistant.common.time.AppClock;
 import com.momoassistant.common.web.BusinessException;
 import com.momoassistant.common.web.NotFoundException;
+import com.momoassistant.ingestion.domain.PaymentMatching;
 import com.momoassistant.ingestion.domain.Receipt;
+import com.momoassistant.ingestion.domain.ReceiptPriceAdjuster;
 import com.momoassistant.ingestion.dto.PurchaseDtos.PurchaseRequest;
 import com.momoassistant.ingestion.dto.PurchaseDtos.PurchaseResult;
+import com.momoassistant.ingestion.dto.ReceiptDtos.BankMatch;
 import com.momoassistant.ingestion.dto.ReceiptDtos.DraftLine;
+import com.momoassistant.ingestion.dto.ReceiptDtos.DuplicateReceipt;
+import com.momoassistant.ingestion.dto.ReceiptDtos.PriceAdjustment;
 import com.momoassistant.ingestion.dto.ReceiptDtos.ReceiptDraft;
 import com.momoassistant.ingestion.dto.ReceiptDtos.Warning;
 import com.momoassistant.ingestion.repository.ReceiptRepository;
@@ -34,7 +40,9 @@ import com.momoassistant.inventory.domain.LifecycleEstimator;
 import com.momoassistant.inventory.domain.NameNormalizer;
 import com.momoassistant.inventory.domain.Product;
 import com.momoassistant.inventory.repository.ProductRepository;
+import com.momoassistant.transaction.domain.Transaction;
 import com.momoassistant.transaction.domain.TransactionSource;
+import com.momoassistant.transaction.repository.TransactionRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -55,6 +63,7 @@ public class ReceiptService {
     private final CategoryService categories;
     private final ProductRepository products;
     private final PurchaseService purchases;
+    private final TransactionRepository transactions;
     private final AppClock clock;
 
     public ReceiptDraft upload(long userId, MultipartFile file) {
@@ -75,7 +84,7 @@ public class ReceiptService {
             receipt.setStatus(Receipt.Status.FAILED);
             receipts.save(receipt);
             return new ReceiptDraft(receipt.getId(), null, today, null, 0, List.of(),
-                    List.of(Warning.AI_FAILED));
+                    List.of(Warning.AI_FAILED), null, null, null);
         }
 
         receipt.setStatus(Receipt.Status.PARSED);
@@ -85,7 +94,38 @@ public class ReceiptService {
         receipt.setAiRawJson(extracted.rawJson());
         receipts.save(receipt);
 
-        return buildDraft(receipt.getId(), extracted, cats, owned, today);
+        ReceiptDraft draft = buildDraft(receipt.getId(), extracted, cats, owned, today);
+        long paid = draft.total() != null ? draft.total() : draft.linesTotal();
+        if (paid <= 0) {
+            return draft;
+        }
+        return draft.with(findBankMatch(userId, draft.purchasedOn(), paid),
+                findDuplicate(userId, receipt.getId(), draft.purchasedOn(), draft.total()));
+    }
+
+    /** A CSV statement row that is probably this same payment (imported before the receipt was scanned). */
+    private BankMatch findBankMatch(long userId, LocalDate date, long paid) {
+        var rows = transactions.findPaymentCandidates(userId, TransactionSource.CSV,
+                paid - PaymentMatching.AMOUNT_TOLERANCE, paid + PaymentMatching.AMOUNT_TOLERANCE,
+                date.minusDays(PaymentMatching.WINDOW_DAYS), date.plusDays(PaymentMatching.WINDOW_DAYS));
+        Map<Long, Transaction> byId = rows.stream().collect(Collectors.toMap(Transaction::getId, t -> t));
+        return PaymentMatching.best(date, paid,
+                rows.stream().map(t -> new PaymentMatching.Payment(t.getId(), t.getOccurredOn(), t.getAmount())).toList())
+                .map(p -> byId.get(p.id()))
+                .map(t -> new BankMatch(t.getId(), t.getOccurredOn(), t.getAmount(), t.getDescription()))
+                .orElse(null);
+    }
+
+    private DuplicateReceipt findDuplicate(long userId, long receiptId, LocalDate date, Long total) {
+        if (total == null) {
+            return null;
+        }
+        return receipts.findByUserIdAndStatusAndPurchasedOnAndTotalAmount(userId, Receipt.Status.CONFIRMED, date, total)
+                .stream()
+                .filter(r -> r.getId() != receiptId)
+                .findFirst()
+                .map(r -> new DuplicateReceipt(r.getId(), r.getPurchasedOn(), r.getMerchant()))
+                .orElse(null);
     }
 
     /** Turns AI output into a safe draft: valid categories, clamped cycles, matched cupboard products. */
@@ -130,7 +170,24 @@ public class ReceiptService {
                     cycle,
                     match != null ? match.getId() : null,
                     match != null ? match.getName() : null,
-                    match != null ? match.getCycleDays() : null));
+                    match != null ? match.getCycleDays() : null,
+                    null));
+        }
+
+        // Tax / shipping / vouchers: make lines add up to what was actually paid.
+        PriceAdjustment adjustment = null;
+        var adjusted = ReceiptPriceAdjuster.adjust(
+                lines.stream().map(d -> new ReceiptPriceAdjuster.Line(d.quantity(), d.unitPrice())).toList(), ex.total());
+        if (adjusted != null) {
+            List<DraftLine> scaled = new ArrayList<>();
+            for (int i = 0; i < lines.size(); i++) {
+                DraftLine d = lines.get(i);
+                scaled.add(new DraftLine(d.rawName(), d.name(), d.categoryCode(), d.quantity(), adjusted.unitPrices()[i],
+                        d.sizeValue(), d.sizeUnit(), d.expiryDate(), d.suggestedCycleDays(), d.matchedProductId(),
+                        d.matchedProductName(), d.matchedCycleDays(), d.unitPrice()));
+            }
+            lines = scaled;
+            adjustment = new PriceAdjustment(adjusted.linesTotalBefore(), adjusted.difference(), adjusted.vatPercent());
         }
 
         long linesTotal = lines.stream().mapToLong(d -> d.unitPrice() * d.quantity()).sum();
@@ -145,15 +202,26 @@ public class ReceiptService {
             warnings.add(Warning.DATE_MISSING);
         }
         var date = ex.purchasedOn() == null || ex.purchasedOn().isAfter(today) ? today : ex.purchasedOn();
-        return new ReceiptDraft(receiptId, ex.merchant(), date, ex.total(), linesTotal, lines, warnings);
+        return new ReceiptDraft(receiptId, ex.merchant(), date, ex.total(), linesTotal, lines, warnings, adjustment,
+                null, null);
     }
 
+    /**
+     * @param replaceTransactionId CSV statement row for this same payment; it is removed so the payment is
+     *                             counted once (as the itemised receipt lines)
+     */
     @Transactional
-    public PurchaseResult confirm(long userId, long receiptId, PurchaseRequest req) {
+    public PurchaseResult confirm(long userId, long receiptId, PurchaseRequest req, Long replaceTransactionId) {
         Receipt receipt = receipts.findByIdAndUserId(receiptId, userId)
                 .orElseThrow(() -> new NotFoundException("Không tìm thấy hóa đơn"));
         if (receipt.getStatus() == Receipt.Status.CONFIRMED) {
             throw new BusinessException("RECEIPT_CONFIRMED", "Hóa đơn này đã được lưu", HttpStatus.CONFLICT);
+        }
+        if (replaceTransactionId != null) {
+            Transaction row = transactions.findByIdAndUserId(replaceTransactionId, userId)
+                    .filter(t -> t.getSource() == TransactionSource.CSV)
+                    .orElseThrow(() -> new NotFoundException("Không tìm thấy khoản sao kê cần thay"));
+            transactions.delete(row);
         }
         PurchaseResult result = purchases.save(userId, req, TransactionSource.RECEIPT, receipt.getId());
         receipt.setStatus(Receipt.Status.CONFIRMED);
