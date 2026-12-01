@@ -43,9 +43,15 @@ export type DraftLine = {
   matchedProductId: number | null;
   matchedProductName: string | null;
   matchedCycleDays: number | null;
+  /** Price as printed when tax/fees were spread into this line. */
+  originalUnitPrice: number | null;
 };
 
-export type ReceiptWarning = "AI_FAILED" | "TOTAL_MISMATCH" | "DATE_MISSING" | "NO_ITEMS";
+export type ReceiptWarning = "AI_FAILED" | "TOTAL_MISMATCH" | "DATE_MISSING" | "NO_ITEMS" | "POSSIBLE_DUPLICATE";
+
+export type PriceAdjustment = { linesTotalBefore: number; difference: number; vatPercent: number | null };
+export type BankMatch = { transactionId: number; occurredOn: string; amount: number; description: string | null };
+export type DuplicateReceipt = { receiptId: number; purchasedOn: string; merchant: string | null };
 
 export type ReceiptDraft = {
   receiptId: number;
@@ -55,6 +61,9 @@ export type ReceiptDraft = {
   linesTotal: number;
   items: DraftLine[];
   warnings: ReceiptWarning[];
+  adjustment: PriceAdjustment | null;
+  bankMatch: BankMatch | null;
+  duplicateOf: DuplicateReceipt | null;
 };
 
 export type ColumnMapping = {
@@ -77,6 +86,8 @@ export type NormalizedRow = {
   categoryCode: string | null;
   duplicate: boolean;
   error: string | null;
+  /** Saved receipt that is this same payment; importing the row would count it twice. */
+  receiptMatch: { receiptId: number; merchant: string | null; purchasedOn: string; amount: number } | null;
 };
 
 export type ImportRow = { occurredOn: string; type: "INCOME" | "EXPENSE"; amount: number; description: string | null; categoryCode: string };
@@ -92,8 +103,12 @@ export const ingestionApi = {
   savePurchase: (body: PurchaseInput) => api<PurchaseResult>("/purchases", { method: "POST", body: JSON.stringify(body) }),
 
   uploadReceipt: (file: File) => api<ReceiptDraft>("/receipts", { method: "POST", body: upload(file) }),
-  confirmReceipt: (id: number, body: PurchaseInput) =>
-    api<PurchaseResult>(`/receipts/${id}/confirm`, { method: "POST", body: JSON.stringify(body) }),
+  /** replaceTransactionId: CSV statement row of this same payment, removed so it is counted once. */
+  confirmReceipt: (id: number, body: PurchaseInput, replaceTransactionId?: number) =>
+    api<PurchaseResult>(`/receipts/${id}/confirm${replaceTransactionId ? `?replaceTransactionId=${replaceTransactionId}` : ""}`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
 
   csvPreview: (file: File) => api<CsvPreview>("/imports/csv/preview", { method: "POST", body: upload(file) }),
   csvNormalize: (rows: string[][], mapping: ColumnMapping) =>

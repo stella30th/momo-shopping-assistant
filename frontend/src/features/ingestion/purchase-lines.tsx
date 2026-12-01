@@ -20,6 +20,10 @@ export type LineRow = {
   rawName?: string;
   matchedProductName?: string | null;
   matchedCycleDays?: number | null;
+  /** Receipt only: price as printed before tax/fees were spread into the line. */
+  originalUnitPrice?: number | null;
+  /** Receipt only: price including the spread tax/fees, to switch back to. */
+  paidUnitPrice?: number | null;
 };
 
 let nextKey = 1;
@@ -49,6 +53,8 @@ export const rowFromDraft = (d: DraftLine): LineRow => ({
   rawName: d.rawName,
   matchedProductName: d.matchedProductName,
   matchedCycleDays: d.matchedCycleDays,
+  originalUnitPrice: d.originalUnitPrice,
+  paidUnitPrice: d.originalUnitPrice !== null ? d.unitPrice : null,
 });
 
 export const isConsumable = (categories: Category[] | undefined, code: string) =>
@@ -71,7 +77,8 @@ export function toPurchaseItems(rows: LineRow[], categories: Category[] | undefi
   });
 }
 
-export const rowsValid = (rows: LineRow[]) => rows.length > 0 && rows.every((r) => r.name.trim() && r.quantity > 0);
+export const rowsValid = (rows: LineRow[]) =>
+  rows.length > 0 && rows.every((r) => r.name.trim() && r.quantity > 0 && r.unitPrice > 0);
 export const rowsTotal = (rows: LineRow[]) => rows.reduce((s, r) => s + r.unitPrice * r.quantity, 0);
 
 /** Editable list of purchase lines, shared by manual entry and receipt review. */
@@ -128,10 +135,14 @@ export function PurchaseLinesEditor({
                 </Select>
               </Field>
               <Field label="Số lượng">
-                <Input type="number" min={1} value={r.quantity} onChange={(e) => update(r.key, { quantity: Number(e.target.value) })} />
+                <Input type="number" min={1} max={1000} value={r.quantity} onChange={(e) => update(r.key, { quantity: Number(e.target.value) })} />
               </Field>
               <Field label="Đơn giá (đ)" className="sm:col-span-2">
-                <MoneyInput value={r.unitPrice} onChange={(v) => update(r.key, { unitPrice: v })} />
+                <MoneyInput value={r.unitPrice} onChange={(v) => update(r.key, { unitPrice: v })} placeholder="Bắt buộc" />
+                {r.unitPrice <= 0 && <span className="mt-1 block text-xs text-red-600">Nhập đơn giá lớn hơn 0</span>}
+                {r.unitPrice > 0 && r.originalUnitPrice != null && r.originalUnitPrice !== r.unitPrice && (
+                  <span className="mt-1 block text-xs text-zinc-500">Giá in trên hóa đơn: {formatVnd(r.originalUnitPrice)}</span>
+                )}
               </Field>
               {consumable && (
                 <>

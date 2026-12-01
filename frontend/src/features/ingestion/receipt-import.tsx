@@ -4,17 +4,27 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Button, Card, ErrorText, Field, Input } from "@/components/ui";
 import { useCategories } from "@/features/categories/api";
-import { formatVnd } from "@/lib/format";
-import { ingestionApi, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
+import { formatDate, formatVnd } from "@/lib/format";
+import { ingestionApi, type PriceAdjustment, type PurchaseResult, type ReceiptDraft, type ReceiptWarning } from "./api";
 import { SPENDING_QUERIES } from "./manual-purchase-form";
 import { emptyRow, PurchaseLinesEditor, PurchaseResultCard, rowFromDraft, rowsTotal, rowsValid, toPurchaseItems, type LineRow } from "./purchase-lines";
 
 const WARNING_TEXT: Record<ReceiptWarning, string> = {
   AI_FAILED: "AI chưa đọc được ảnh này. Bạn có thể nhập tay các món bên dưới.",
-  TOTAL_MISMATCH: "Tổng các món khác tổng trên hóa đơn (có thể do giảm giá, phí ship hoặc sót món). Hãy kiểm tra lại.",
+  TOTAL_MISMATCH: "Tổng các món chênh nhiều so với tổng trên hóa đơn (có thể sót món hoặc đọc sai). Hãy kiểm tra lại.",
   DATE_MISSING: "Không thấy ngày mua trên ảnh, đang dùng ngày hôm nay.",
   NO_ITEMS: "Không tìm thấy món hàng nào trên ảnh.",
+  POSSIBLE_DUPLICATE: "Hóa đơn này có vẻ đã được lưu trước đó.",
 };
+
+const signedVnd = (n: number) => (n >= 0 ? "+" : "−") + formatVnd(Math.abs(n));
+
+function adjustmentText(a: PriceAdjustment, total: number | null) {
+  const paid = total !== null ? ` để tổng khớp số tiền đã trả ${formatVnd(total)}` : "";
+  return a.vatPercent !== null
+    ? `Giá trên hóa đơn chưa gồm thuế. Đã cộng VAT ${a.vatPercent}% (${signedVnd(a.difference)}) vào giá từng món${paid}.`
+    : `Đã phân bổ chênh lệch ${signedVnd(a.difference)} (thuế, phí ship hoặc giảm giá) vào giá từng món theo tỷ lệ${paid}.`;
+}
 
 export function ReceiptImport() {
   const qc = useQueryClient();
@@ -26,6 +36,21 @@ export function ReceiptImport() {
   const [purchasedOn, setPurchasedOn] = useState("");
   const [merchant, setMerchant] = useState("");
   const [result, setResult] = useState<PurchaseResult | null>(null);
+  const [replaceBankRow, setReplaceBankRow] = useState(true);
+  const [usePrinted, setUsePrinted] = useState(false);
+
+  /** Switch every adjusted line between the price paid (incl. tax/fees) and the price as printed. */
+  const togglePrinted = () => {
+    const printed = !usePrinted;
+    setRows(
+      rows.map((r) =>
+        r.originalUnitPrice != null && r.paidUnitPrice != null
+          ? { ...r, unitPrice: printed ? r.originalUnitPrice : r.paidUnitPrice }
+          : r,
+      ),
+    );
+    setUsePrinted(printed);
+  };
 
   useEffect(() => {
     if (!file) return;
@@ -41,16 +66,22 @@ export function ReceiptImport() {
       setRows(d.items.length ? d.items.map(rowFromDraft) : [emptyRow()]);
       setPurchasedOn(d.purchasedOn);
       setMerchant(d.merchant ?? "");
+      setReplaceBankRow(true);
+      setUsePrinted(false);
     },
   });
 
   const confirm = useMutation({
     mutationFn: () =>
-      ingestionApi.confirmReceipt(draft!.receiptId, {
-        purchasedOn,
-        merchant: merchant || undefined,
-        items: toPurchaseItems(rows, categories.data),
-      }),
+      ingestionApi.confirmReceipt(
+        draft!.receiptId,
+        {
+          purchasedOn,
+          merchant: merchant || undefined,
+          items: toPurchaseItems(rows, categories.data),
+        },
+        draft!.bankMatch && replaceBankRow ? draft!.bankMatch.transactionId : undefined,
+      ),
     onSuccess: (res) => {
       setResult(res);
       setDraft(null);
@@ -104,8 +135,33 @@ export function ReceiptImport() {
             {draft.warnings.map((w) => (
               <p key={w} className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
                 {WARNING_TEXT[w]}
+                {w === "POSSIBLE_DUPLICATE" && draft.duplicateOf && (
+                  <>
+                    {" "}
+                    Đã có hóa đơn {draft.duplicateOf.merchant ?? ""} ngày {formatDate(draft.duplicateOf.purchasedOn)} cùng tổng tiền. Nếu
+                    đây là lần mua khác, bạn vẫn có thể lưu.
+                  </>
+                )}
               </p>
             ))}
+            {draft.adjustment && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900">
+                <span>{usePrinted ? "Đang dùng giá in trên hóa đơn (chưa gồm thuế/phí)." : adjustmentText(draft.adjustment, draft.total)}</span>
+                <Button variant="ghost" className="px-2 py-1 text-sky-900" onClick={togglePrinted}>
+                  {usePrinted ? "Cộng lại thuế/phí" : "Dùng giá in trên hóa đơn"}
+                </Button>
+              </div>
+            )}
+            {draft.bankMatch && (
+              <label className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                <input type="checkbox" className="mt-1" checked={replaceBankRow} onChange={(e) => setReplaceBankRow(e.target.checked)} />
+                <span>
+                  Sao kê đã có khoản <b>{draft.bankMatch.description ?? "thanh toán"}</b> −{formatVnd(draft.bankMatch.amount)} ngày{" "}
+                  {formatDate(draft.bankMatch.occurredOn)}, có vẻ chính là lần thanh toán này. Thay khoản đó bằng các món trong hóa đơn
+                  để không bị tính 2 lần.
+                </span>
+              </label>
+            )}
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Ngày mua">
                 <Input type="date" value={purchasedOn} onChange={(e) => setPurchasedOn(e.target.value)} />
