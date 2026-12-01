@@ -1,0 +1,124 @@
+﻿STT,Thời gian,Mã giao dịch,Loại giao dịch,Nội dung,Số tiền,Số dư sau giao dịch,Trạng thái
+1,01/08/2026 08:25:00,MM260801TOP,Nạp tiền vào ví,Nạp tiền vào Ví MoMo từ Vietcombank tháng 08/2026,+5.000.000,6.500.000,Thành công
+2,01/08/2026 18:00:00,MM260801002,Thanh toán dịch vụ,Thanh toán thẻ tập CitiGym định kỳ tháng 08/2026,-400.000,6.100.000,Thành công
+3,02/08/2026 12:15:00,MM260802003,Thanh toán dịch vụ,Bún đậu mắm tôm Mạc Văn Khoa cuối tuần,-130.000,5.970.000,Thành công
+4,03/08/2026 15:20:00,MM260803004,Thanh toán dịch vụ,Trà sữa Phúc Long Nguyễn Thị Minh Khai,-65.000,5.905.000,Thành công
+5,04/08/2026 07:50:00,MM260804005,Thanh toán dịch vụ,Đổ xăng Petrolimex RON95 Quận 3,-85.000,5.820.000,Thành công
+6,04/08/2026 12:05:00,MM260804006,Thanh toán dịch vụ,GrabFood Cơm tấm Phúc Lộc Thọ bữa trưa,-65.000,5.755.000,Thành công
+7,06/08/2026 16:10:00,MM260806007,Thanh toán dịch vụ,Highlands Coffee Freeze trà xanh,-60.000,5.695.000,Thành công
+8,07/08/2026 19:15:00,MM260807008,Thanh toán dịch vụ,Phở Hòa Pasteur bữa tối,-95.000,5.600.000,Thành công
+9,08/08/2026 10:15:00,MM260808009,Thanh toán dịch vụ,Nước giặt Ariel Matic Cửa Trước 3.6kg · Co.opmart Cống Quỳnh,-195.000,5.405.000,Thành công
+10,08/08/2026 16:40:22,MM260808010,Thanh toán dịch vụ,Vitamin tổng hợp Blackmores Multivitamins 60 viên · Nhà thuốc Long Châu,-350.000,5.055.000,Thành công
+11,09/08/2026 15:20:05,MM260809011,Thanh toán dịch vụ,Kem chống nắng La Roche-Posay Anthelios 50ml · Hasaki Quận 3,-450.000,4.605.000,Thành công
+12,10/08/2026 10:05:00,MM260810012,Thanh toán dịch vụ,Thanh toán hóa đơn điện nước EVN HCMC & SAWACO tháng 08/2026,-600.000,4.005.000,Thành công
+13,11/08/2026 15:45:00,MM260811013,Thanh toán dịch vụ,Bánh ngọt Tous Les Jours & trà đào,-85.000,3.920.000,Thành công
+14,11/08/2026 19:30:00,MM260811014,Thanh toán dịch vụ,Mua thịt cá rau củ WinMart nấu cơm hộp,-150.000,3.770.000,Thành công
+15,12/08/2026 21:10:00,MM260812015,Thanh toán dịch vụ,Thanh toán Áo sơ mi lụa công sở nữ (Shopee VN),-320.000,3.450.000,Thành công
+16,14/08/2026 12:20:00,MM260814016,Thanh toán dịch vụ,ShopeeFood Bún bò Huế Đông Ba,-75.000,3.375.000,Thành công
+17,14/08/2026 16:05:00,MM260814017,Thanh toán dịch vụ,Trà sữa KOI Thé chung đơn văn phòng,-80.000,3.295.000,Thành công
+18,15/08/2026 08:30:00,MM260815018,Thanh toán dịch vụ,Thanh toán cước di động trả sau Viettel 5G tháng 08/2026,-150.000,3.145.000,Thành công
+19,16/08/2026 19:45:00,MM260816019,Thanh toán dịch vụ,Ăn tối lẩu băng chuyền Kichi-Kichi cùng bạn,-220.000,2.925.000,Thành công
+20,16/08/2026 21:30:00,MM260816020,Thanh toán dịch vụ,Xanh SM Bike đi về trời mưa,-55.000,2.870.000,Thành công
+21,17/08/2026 09:12:30,MM260817021,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,2.725.000,Thành công
+22,18/08/2026 20:00:00,MM260818022,Thanh toán dịch vụ,Gia hạn Spotify Premium & Netflix chia nhóm,-130.000,2.595.000,Thành công
+23,19/08/2026 15:30:00,MM260819023,Thanh toán dịch vụ,Ăn vặt bánh tráng trộn & chè khúc bạch,-95.000,2.500.000,Thành công
+24,20/08/2026 18:50:00,MM260820024,Thanh toán dịch vụ,Mua trứng sữa rau sạch Bách Hóa Xanh nấu ăn,-140.000,2.360.000,Thành công
+25,21/08/2026 07:55:00,MM260821025,Thanh toán dịch vụ,Đổ xăng Petrolimex & phí gửi xe tòa nhà,-80.000,2.280.000,Thành công
+26,22/08/2026 14:15:20,MM260822026,Thanh toán dịch vụ,Serum Vichy Mineral 89 Booster 50ml · Watsons Bitexco,-900.000,1.380.000,Thành công
+27,23/08/2026 14:50:00,MM260823027,Thanh toán dịch vụ,Bánh croissant & trà sữa The Coffee House,-115.000,1.265.000,Thành công
+28,24/08/2026 20:35:00,MM260824028,Thanh toán dịch vụ,Thanh toán Ô dù gấp gọn chống UV và bình giữ nhiệt (TikTok Shop),-250.000,1.015.000,Thành công
+29,25/08/2026 12:10:00,MM260825029,Thanh toán dịch vụ,GrabFood Cơm gà xối mỡ Su Su,-70.000,945.000,Thành công
+30,27/08/2026 16:15:00,MM260827030,Thanh toán dịch vụ,Trà sữa Gong Cha ưu đãi chiều thứ Năm,-75.000,870.000,Thành công
+31,28/08/2026 19:20:00,MM260828031,Thanh toán dịch vụ,Mì Ý Jollibee & salad bữa tối thứ Sáu,-115.000,755.000,Thành công
+32,29/08/2026 18:35:10,MM260829032,Thanh toán dịch vụ,Dầu gội TRESemmé Keratin Smooth 650ml · Guardian Nguyễn Thị Minh Khai,-175.000,580.000,Thành công
+33,30/08/2026 20:10:00,MM260830033,Thanh toán dịch vụ,Kem bơ & bánh flan ăn vặt cuối tuần,-65.000,515.000,Thành công
+34,31/08/2026 08:05:00,MM260831034,Thanh toán dịch vụ,Bánh mì Huỳnh Hoa & sữa hạt buổi sáng,-80.000,435.000,Thành công
+35,01/09/2026 08:25:00,MM260901TOP,Nạp tiền vào ví,Nạp tiền vào Ví MoMo từ Vietcombank tháng 09/2026,+5.000.000,5.435.000,Thành công
+36,01/09/2026 18:00:00,MM260901036,Thanh toán dịch vụ,Thanh toán thẻ tập CitiGym định kỳ tháng 09/2026,-400.000,5.035.000,Thành công
+37,02/09/2026 15:10:00,MM260902037,Thanh toán dịch vụ,Highlands Coffee & bánh phô mai nghỉ lễ 2/9,-85.000,4.950.000,Thành công
+38,02/09/2026 19:15:00,MM260902038,Thanh toán dịch vụ,Liên hoan nướng BBQ nghỉ lễ 2/9 chia bill,-215.000,4.735.000,Thành công
+39,03/09/2026 08:00:00,MM260903039,Thanh toán dịch vụ,Đổ xăng Petrolimex RON95 Võ Thị Sáu,-85.000,4.650.000,Thành công
+40,04/09/2026 12:10:00,MM260904040,Thanh toán dịch vụ,GrabFood Cơm tấm Cali bữa trưa,-65.000,4.585.000,Thành công
+41,05/09/2026 10:05:14,MM260905041,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,4.440.000,Thành công
+42,07/09/2026 15:50:00,MM260907042,Thanh toán dịch vụ,Trà sữa Phúc Long ô long sữa,-65.000,4.375.000,Thành công
+43,08/09/2026 18:45:00,MM260908043,Thanh toán dịch vụ,Mua thực phẩm tươi sống Co.opmart nấu cơm,-150.000,4.225.000,Thành công
+44,09/09/2026 00:15:30,MM260909044,Thanh toán dịch vụ,Thanh toán Chân váy chữ A công sở săn sale 9.9 (Shopee VN),-275.000,3.950.000,Thành công
+45,10/09/2026 10:05:00,MM260910045,Thanh toán dịch vụ,Thanh toán hóa đơn điện nước EVN HCMC & SAWACO tháng 09/2026,-600.000,3.350.000,Thành công
+46,11/09/2026 19:30:12,MM260911046,Thanh toán dịch vụ,Nước giặt Ariel Matic Cửa Trước 3.6kg · Co.opmart Cống Quỳnh,-195.000,3.155.000,Thành công
+47,12/09/2026 12:30:00,MM260912047,Thanh toán dịch vụ,Phở Việt Nam Quận 1 cuối tuần,-90.000,3.065.000,Thành công
+48,12/09/2026 16:20:00,MM260912048,Thanh toán dịch vụ,Chè bưởi & bánh su kem Beard Papa's,-75.000,2.990.000,Thành công
+49,14/09/2026 12:40:18,MM260914049,Thanh toán dịch vụ,Sữa rửa mặt Simple Refreshing Facial Wash 150ml · Hasaki Quận 3,-155.000,2.835.000,Thành công
+50,14/09/2026 21:55:00,MM260914050,Thanh toán dịch vụ,GrabBike từ Takashimaya Quận 1 về nhà,-70.000,2.765.000,Thành công
+51,15/09/2026 08:30:00,MM260915051,Thanh toán dịch vụ,Thanh toán cước di động trả sau Viettel 5G tháng 09/2026,-150.000,2.615.000,Thành công
+52,16/09/2026 12:05:00,MM260916052,Thanh toán dịch vụ,ShopeeFood Bún thịt nướng Kiều Bảo,-70.000,2.545.000,Thành công
+53,17/09/2026 15:35:00,MM260917053,Thanh toán dịch vụ,Ăn vặt cá viên chiên & trà tắc cùng team,-90.000,2.455.000,Thành công
+54,19/09/2026 19:00:00,MM260919054,Thanh toán dịch vụ,Ăn tối Pizza 4P's chia bill cùng bạn đại học,-185.000,2.270.000,Thành công
+55,20/09/2026 19:30:00,MM260920055,Thanh toán dịch vụ,Vé xem phim CGV Vincom Đồng Khởi,-170.000,2.100.000,Thành công
+56,21/09/2026 18:50:33,MM260921056,Thanh toán dịch vụ,Kem chống nắng La Roche-Posay Anthelios 50ml · Guardian Nguyễn Thị Minh Khai,-450.000,1.650.000,Thành công
+57,22/09/2026 16:00:00,MM260922057,Thanh toán dịch vụ,Trà đào cam sả The Coffee House,-65.000,1.585.000,Thành công
+58,23/09/2026 18:30:00,MM260923058,Thanh toán dịch vụ,Mua ức gà rau củ WinMart nấu cơm trưa,-140.000,1.445.000,Thành công
+59,23/09/2026 21:40:12,MM260923059,Thanh toán dịch vụ,Thanh toán Ốp lưng điện thoại và cáp sạc nhanh Anker (TikTok Shop),-135.000,1.310.000,Thành công
+60,24/09/2026 07:50:00,MM260924060,Thanh toán dịch vụ,Đổ xăng Petrolimex & gửi xe tháng,-85.000,1.225.000,Thành công
+61,25/09/2026 15:15:00,MM260925061,Thanh toán dịch vụ,Bánh ngọt ABC Bakery & sữa chua uống,-95.000,1.130.000,Thành công
+62,26/09/2026 11:20:45,MM260926062,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,985.000,Thành công
+63,27/09/2026 11:50:00,MM260927063,Thanh toán dịch vụ,Cơm niêu Sài Gòn cuối tuần,-145.000,840.000,Thành công
+64,29/09/2026 16:10:00,MM260929064,Thanh toán dịch vụ,Trà sữa Katinat Saigon Kafe,-80.000,760.000,Thành công
+65,30/09/2026 12:15:00,MM260930065,Thanh toán dịch vụ,GrabFood Hủ tiếu Nam Vang Thành Đạt,-85.000,675.000,Thành công
+66,01/10/2026 08:25:00,MM261001TOP,Nạp tiền vào ví,Nạp tiền vào Ví MoMo từ Vietcombank tháng 10/2026,+5.000.000,5.675.000,Thành công
+67,01/10/2026 18:00:00,MM261001067,Thanh toán dịch vụ,Thanh toán thẻ tập CitiGym định kỳ tháng 10/2026,-400.000,5.275.000,Thành công
+68,02/10/2026 15:30:00,MM261002068,Thanh toán dịch vụ,Bánh Trung Thu Kinh Đô & trà ô long,-135.000,5.140.000,Thành công
+69,03/10/2026 18:30:00,MM261003069,Thanh toán dịch vụ,Mua thịt heo rau củ Co.opmart nấu ăn tuần,-165.000,4.975.000,Thành công
+70,04/10/2026 08:10:00,MM261004070,Thanh toán dịch vụ,Đổ xăng Petrolimex RON95 Quận 3,-85.000,4.890.000,Thành công
+71,05/10/2026 15:45:00,MM261005071,Thanh toán dịch vụ,Trà sữa Phúc Long chiều thứ Hai,-75.000,4.815.000,Thành công
+72,06/10/2026 18:15:09,MM261006072,Thanh toán dịch vụ,Vitamin tổng hợp Blackmores Multivitamins 60 viên · Pharmacity Nguyễn Đình Chiểu,-350.000,4.465.000,Thành công
+73,07/10/2026 12:15:00,MM261007073,Thanh toán dịch vụ,GrabFood Cơm tấm Bùi Viện bữa trưa,-65.000,4.400.000,Thành công
+74,09/10/2026 16:10:00,MM261009074,Thanh toán dịch vụ,Bánh ngọt Starbucks & Cold Brew,-95.000,4.305.000,Thành công
+75,10/10/2026 10:05:00,MM261010075,Thanh toán dịch vụ,Thanh toán hóa đơn điện nước EVN HCMC & SAWACO tháng 10/2026,-600.000,3.705.000,Thành công
+76,10/10/2026 12:10:45,MM261010076,Thanh toán dịch vụ,Thanh toán Giày búp bê da mềm đi làm sale 10.10 (Shopee Mall Juno),-370.000,3.335.000,Thành công
+77,11/10/2026 19:00:00,MM261011077,Thanh toán dịch vụ,Ăn tối Marukame Udon Vincom,-185.000,3.150.000,Thành công
+78,13/10/2026 15:20:00,MM261013078,Thanh toán dịch vụ,Ăn vặt bánh tráng cuốn bơ & trà mãng cầu,-85.000,3.065.000,Thành công
+79,14/10/2026 12:10:00,MM261014079,Thanh toán dịch vụ,ShopeeFood Bún cá Nha Trang,-70.000,2.995.000,Thành công
+80,15/10/2026 08:30:00,MM261015080,Thanh toán dịch vụ,Thanh toán cước di động trả sau Viettel 5G tháng 10/2026,-150.000,2.845.000,Thành công
+81,15/10/2026 08:55:19,MM261015081,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,2.700.000,Thành công
+82,16/10/2026 19:15:42,MM261016082,Thanh toán dịch vụ,Dầu gội TRESemmé Keratin Smooth 650ml · Co.opmart Cống Quỳnh,-175.000,2.525.000,Thành công
+83,17/10/2026 09:45:50,MM261017083,Thanh toán dịch vụ,Nước giặt Ariel Matic Cửa Trước 3.6kg · Bách Hóa Xanh Quận 3,-195.000,2.330.000,Thành công
+84,17/10/2026 16:00:00,MM261017084,Thanh toán dịch vụ,Trà sữa KOI Thé & bánh tiramisu cuối tuần,-110.000,2.220.000,Thành công
+85,18/10/2026 18:40:00,MM261018085,Thanh toán dịch vụ,Mua cá hồi trứng sữa WinMart nấu cơm hộp,-160.000,2.060.000,Thành công
+86,18/10/2026 21:00:00,MM261018086,Thanh toán dịch vụ,Thanh toán Netflix & Spotify Premium chia gói,-110.000,1.950.000,Thành công
+87,19/10/2026 18:45:00,MM261019087,Thanh toán dịch vụ,Xanh SM Bike về nhà mưa ngập,-55.000,1.895.000,Thành công
+88,20/10/2026 15:00:00,MM261020088,Thanh toán dịch vụ,Góp tiền bánh kem & trà sữa liên hoan 20/10,-145.000,1.750.000,Thành công
+89,20/10/2026 20:05:18,MM261020089,Thanh toán dịch vụ,Thanh toán Khăn lụa phụ kiện công sở 20/10 (Shopee VN),-170.000,1.580.000,Thành công
+90,22/10/2026 12:05:00,MM261022090,Thanh toán dịch vụ,GrabFood Phở bò Phú Vương,-75.000,1.505.000,Thành công
+91,24/10/2026 07:55:00,MM261024091,Thanh toán dịch vụ,Đổ xăng Petrolimex & phí gửi xe,-80.000,1.425.000,Thành công
+92,25/10/2026 15:50:00,MM261025092,Thanh toán dịch vụ,Cà phê muối & bánh sừng bò Katinat,-90.000,1.335.000,Thành công
+93,26/10/2026 19:15:00,MM261026093,Thanh toán dịch vụ,Cơm gà Hải Nam & canh rong biển bữa tối,-175.000,1.160.000,Thành công
+94,29/10/2026 12:20:00,MM261029094,Thanh toán dịch vụ,ShopeeFood Mì Quảng Mỹ Sơn,-80.000,1.080.000,Thành công
+95,31/10/2026 20:15:00,MM261031095,Thanh toán dịch vụ,Set bánh kẹo & nước ăn vặt Halloween,-110.000,970.000,Thành công
+96,01/11/2026 08:25:00,MM261101TOP,Nạp tiền vào ví,Nạp tiền vào Ví MoMo từ Vietcombank tháng 11/2026,+5.000.000,5.970.000,Thành công
+97,01/11/2026 18:00:00,MM261101097,Thanh toán dịch vụ,Thanh toán thẻ tập CitiGym định kỳ tháng 11/2026,-400.000,5.570.000,Thành công
+98,02/11/2026 18:45:00,MM261102098,Thanh toán dịch vụ,Mua thịt bò rau củ Co.opmart nấu cơm hộp,-140.000,5.430.000,Thành công
+99,03/11/2026 09:30:02,MM261103099,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,5.285.000,Thành công
+100,04/11/2026 15:30:00,MM261104100,Thanh toán dịch vụ,Trà sữa Phúc Long chiều thứ Tư,-65.000,5.220.000,Thành công
+101,06/11/2026 07:50:00,MM261106101,Thanh toán dịch vụ,Đổ xăng Petrolimex RON95 Quận 3,-85.000,5.135.000,Thành công
+102,06/11/2026 19:10:27,MM261106102,Thanh toán dịch vụ,Kem chống nắng La Roche-Posay Anthelios 50ml · Hasaki Quận 3,-450.000,4.685.000,Thành công
+103,07/11/2026 12:20:00,MM261107103,Thanh toán dịch vụ,Bún chả Hà Nội Quận 3 cuối tuần,-90.000,4.595.000,Thành công
+104,08/11/2026 16:00:00,MM261108104,Thanh toán dịch vụ,Bánh su kem & trà đào Highlands Coffee,-80.000,4.515.000,Thành công
+105,10/11/2026 10:05:00,MM261110105,Thanh toán dịch vụ,Thanh toán hóa đơn điện nước EVN HCMC & SAWACO tháng 11/2026,-600.000,3.915.000,Thành công
+106,11/11/2026 00:25:11,MM261111106,Thanh toán dịch vụ,Sữa rửa mặt Simple Refreshing Facial Wash 150ml · Shopee Mall Unilever Beauty,-155.000,3.760.000,Thành công
+107,11/11/2026 00:42:19,MM261111107,Thanh toán dịch vụ,Thanh toán Áo khoác Blazer công sở Hàn Quốc sale 11.11 (Shopee Mall),-680.000,3.080.000,Thành công
+108,12/11/2026 12:10:00,MM261112108,Thanh toán dịch vụ,GrabFood Cơm tấm sườn bì chả,-65.000,3.015.000,Thành công
+109,13/11/2026 15:40:00,MM261113109,Thanh toán dịch vụ,Ăn vặt xoài lắc & trà tắc văn phòng,-70.000,2.945.000,Thành công
+110,15/11/2026 08:30:00,MM261115110,Thanh toán dịch vụ,Thanh toán cước di động trả sau Viettel 5G tháng 11/2026,-150.000,2.795.000,Thành công
+111,16/11/2026 18:30:00,MM261116111,Thanh toán dịch vụ,Mua thực phẩm Bách Hóa Xanh nấu bữa tối,-145.000,2.650.000,Thành công
+112,18/11/2026 15:15:00,MM261118112,Thanh toán dịch vụ,Trà sữa Gong Cha chung đơn đồng nghiệp,-85.000,2.565.000,Thành công
+113,18/11/2026 19:45:00,MM261118113,Thanh toán dịch vụ,Vé xem phim CGV thứ Tư vui vẻ,-120.000,2.445.000,Thành công
+114,19/11/2026 18:20:00,MM261119114,Thanh toán dịch vụ,Phí gửi xe Vincom & trung tâm thương mại,-25.000,2.420.000,Thành công
+115,20/11/2026 12:50:15,MM261120115,Thanh toán dịch vụ,Serum Vichy Mineral 89 Booster 50ml · Watsons Bitexco,-900.000,1.520.000,Thành công
+116,20/11/2026 19:05:40,MM261120116,Thanh toán dịch vụ,Nước giặt Ariel Matic Cửa Trước 3.6kg · Co.opmart Cống Quỳnh,-195.000,1.325.000,Thành công
+117,22/11/2026 19:10:00,MM261122117,Thanh toán dịch vụ,Ăn tối lẩu tokbokki Dookki Vincom cùng bạn thân,-180.000,1.145.000,Thành công
+118,23/11/2026 08:48:37,MM261123118,Thanh toán dịch vụ,Cà phê hạt Arabica Cầu Đất 500g · The Married Beans Coffee,-145.000,1.000.000,Thành công
+119,24/11/2026 16:10:00,MM261124119,Thanh toán dịch vụ,Bánh bông lan trứng muối & sữa đậu nành,-75.000,925.000,Thành công
+120,25/11/2026 07:55:00,MM261125120,Thanh toán dịch vụ,Đổ xăng Petrolimex RON95 cuối tháng,-80.000,845.000,Thành công
+121,26/11/2026 12:05:00,MM261126121,Thanh toán dịch vụ,ShopeeFood Phở gà ta Hương Việt,-80.000,765.000,Thành công
+122,27/11/2026 21:18:55,MM261127122,Thanh toán dịch vụ,Thanh toán Túi đeo vai công sở Black Friday (TikTok Shop),-440.000,325.000,Thành công
+123,29/11/2026 15:50:00,MM261129123,Thanh toán dịch vụ,Chè khúc bạch & bánh flan cuối tuần,-85.000,240.000,Thành công
