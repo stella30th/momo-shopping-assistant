@@ -79,6 +79,28 @@ export function MoneyInput({
   );
 }
 
+/**
+ * Like MoneyInput, but 0 is a real value and an empty box is null. For prices that can be free
+ * (buy-one-get-one: the gift line is printed at 0đ), where "not filled in yet" must differ from "0".
+ */
+export function OptionalMoneyInput({
+  value,
+  onChange,
+  ...props
+}: { value: number | null; onChange: (v: number | null) => void } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange">) {
+  return (
+    <Input
+      inputMode="numeric"
+      value={value === null ? "" : value.toLocaleString("vi-VN")}
+      onChange={(e) => {
+        const digits = e.target.value.replace(/D/g, "").slice(0, 11);
+        onChange(digits === "" ? null : Math.min(Number(digits), MAX_AMOUNT));
+      }}
+      {...props}
+    />
+  );
+}
+
 const BADGE = {
   gray: "bg-zinc-100 text-zinc-700",
   red: "bg-red-100 text-red-700",

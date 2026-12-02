@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Badge, Button, Card, Field, Input, MoneyInput, Select } from "@/components/ui";
+import { Badge, Button, Card, Field, Input, OptionalMoneyInput, Select } from "@/components/ui";
 import type { Category } from "@/features/categories/api";
 import { formatDate, formatVnd } from "@/lib/format";
 import type { DraftLine, PurchaseLineInput, PurchaseResult } from "./api";
@@ -11,7 +11,8 @@ export type LineRow = {
   name: string;
   categoryCode: string;
   quantity: number;
-  unitPrice: number;
+  /** null = not filled in yet; 0 is valid (a free gift line, e.g. buy one get one). */
+  unitPrice: number | null;
   sizeValue: string;
   sizeUnit: string;
   expiryDate: string;
@@ -33,7 +34,7 @@ export const emptyRow = (): LineRow => ({
   name: "",
   categoryCode: "PERSONAL_CARE",
   quantity: 1,
-  unitPrice: 0,
+  unitPrice: null,
   sizeValue: "",
   sizeUnit: "ml",
   expiryDate: "",
@@ -68,7 +69,7 @@ export function toPurchaseItems(rows: LineRow[], categories: Category[] | undefi
       name: r.name.trim(),
       categoryCode: r.categoryCode,
       quantity: r.quantity,
-      unitPrice: r.unitPrice,
+      unitPrice: r.unitPrice ?? 0,
       sizeValue: withSize ? Number(r.sizeValue) : null,
       sizeUnit: withSize ? r.sizeUnit : null,
       expiryDate: consumable && r.expiryDate ? r.expiryDate : null,
@@ -78,8 +79,8 @@ export function toPurchaseItems(rows: LineRow[], categories: Category[] | undefi
 }
 
 export const rowsValid = (rows: LineRow[]) =>
-  rows.length > 0 && rows.every((r) => r.name.trim() && r.quantity > 0 && r.unitPrice > 0);
-export const rowsTotal = (rows: LineRow[]) => rows.reduce((s, r) => s + r.unitPrice * r.quantity, 0);
+  rows.length > 0 && rows.every((r) => r.name.trim() && r.quantity > 0 && r.unitPrice !== null);
+export const rowsTotal = (rows: LineRow[]) => rows.reduce((s, r) => s + (r.unitPrice ?? 0) * r.quantity, 0);
 
 /** Editable list of purchase lines, shared by manual entry and receipt review. */
 export function PurchaseLinesEditor({
@@ -138,9 +139,14 @@ export function PurchaseLinesEditor({
                 <Input type="number" min={1} max={1000} value={r.quantity} onChange={(e) => update(r.key, { quantity: Number(e.target.value) })} />
               </Field>
               <Field label="Đơn giá (đ)" className="sm:col-span-2">
-                <MoneyInput value={r.unitPrice} onChange={(v) => update(r.key, { unitPrice: v })} placeholder="Bắt buộc" />
-                {r.unitPrice <= 0 && <span className="mt-1 block text-xs text-red-600">Nhập đơn giá lớn hơn 0</span>}
-                {r.unitPrice > 0 && r.originalUnitPrice != null && r.originalUnitPrice !== r.unitPrice && (
+                <OptionalMoneyInput value={r.unitPrice} onChange={(v) => update(r.key, { unitPrice: v })} placeholder="Bắt buộc (nhập 0 nếu là hàng tặng)" />
+                {r.unitPrice === null && <span className="mt-1 block text-xs text-red-600">Nhập đơn giá, hàng tặng thì nhập 0</span>}
+                {r.unitPrice === 0 && (
+                  <span className="mt-1 block text-xs text-zinc-500">
+                    Hàng tặng / khuyến mãi: không tính vào chi tiêu{consumable ? ", vẫn được thêm vào tủ đồ" : ""}.
+                  </span>
+                )}
+                {r.unitPrice !== null && r.unitPrice > 0 && r.originalUnitPrice != null && r.originalUnitPrice !== r.unitPrice && (
                   <span className="mt-1 block text-xs text-zinc-500">Giá in trên hóa đơn: {formatVnd(r.originalUnitPrice)}</span>
                 )}
               </Field>
@@ -176,12 +182,15 @@ export function PurchaseResultCard({ result }: { result: PurchaseResult }) {
   return (
     <Card className="border-emerald-200 bg-emerald-50/50">
       <h3 className="font-semibold">
-        Đã lưu {result.transactionCount} khoản · {formatVnd(result.totalAmount)}
+        {result.transactionCount > 0
+          ? `Đã lưu ${result.transactionCount} khoản · ${formatVnd(result.totalAmount)}`
+          : "Đã ghi nhận hàng tặng, không có khoản chi nào"}
       </h3>
       <ul className="mt-3 space-y-2 text-sm">
-        {result.lines.map((l) => (
-          <li key={l.transactionId} className="flex flex-wrap items-center gap-2">
+        {result.lines.map((l, i) => (
+          <li key={`${l.name}-${i}`} className="flex flex-wrap items-center gap-2">
             <span className="font-medium">{l.name}</span>
+            {l.amount === 0 && <Badge>Hàng tặng · 0đ</Badge>}
             {l.inventoryItemId === null ? (
               <Badge>Không vào tủ đồ</Badge>
             ) : (

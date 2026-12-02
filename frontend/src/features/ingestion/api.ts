@@ -17,7 +17,8 @@ export type PurchaseInput = { purchasedOn: string; merchant?: string; items: Pur
 export type LineResult = {
   name: string;
   amount: number;
-  transactionId: number;
+  /** null for a free (0đ) line: no money moved, so there is no transaction. */
+  transactionId: number | null;
   inventoryItemId: number | null;
   productId: number | null;
   newProduct: boolean;
