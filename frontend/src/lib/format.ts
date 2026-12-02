@@ -22,3 +22,6 @@ export const addMonths = (ym: string, n: number) => {
   const d = new Date(Date.UTC(y, m - 1 + n, 1));
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 };
+
+/** Days until something runs out: "Còn khoảng 3 ngày" / "Quá 2 ngày". Words, not "~", which many fonts draw like a dash. */
+export const formatDaysLeft = (days: number) => (days >= 0 ? `Còn khoảng ${days} ngày` : `Quá ${-days} ngày`);
