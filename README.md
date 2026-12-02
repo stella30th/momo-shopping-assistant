@@ -12,7 +12,7 @@ Vấn đề: lương và chi tiêu hằng ngày thì ổn định, nhưng mỹ p
 
 | Mục | Giá trị |
 |---|---|
-| Link sản phẩm | https://momo-assistant-system.vercel.app/dashboard |
+| Link sản phẩm | https://momo-assistant-system.vercel.app |
 | Tài khoản dùng thử | Bấm nút **"Vào tài khoản demo"** ở màn hình đăng nhập, không cần mật khẩu. Hệ thống tự nạp nhân vật mẫu *Linh* (dữ liệu 08–11/2026, ngày ứng dụng đặt ở 02/12/2026). |
 | Nếu muốn đăng nhập tay | Điền email/mật khẩu  |
 | Thời hạn duy trì | Sản phẩm sẽ được giữ hoạt động đến hết ngày Techday (11/12/2026).|
