@@ -31,8 +31,20 @@ public final class DemoDayPlan {
     /** A transaction the account already has this month. */
     public record Existing(LocalDate date, TransactionType type, long amount, String categoryCode, String description) {}
 
-    /** An active recurring bill and its due date in the month being processed. */
-    public record BillDue(String name, String categoryCode, long amount, LocalDate dueOn) {}
+    /**
+     * An active recurring bill and its due date in the month being processed.
+     *
+     * @param settledMonth 1st of the latest month already accounted for (null: none); that month and earlier are
+     *                     never recorded, however the bill was edited since
+     */
+    public record BillDue(long id, String name, String categoryCode, long amount, LocalDate dueOn, LocalDate settledMonth) {}
+
+    /**
+     * @param missing      transactions to add
+     * @param settledBills bills whose payment for the day's month is now accounted for, to be marked so
+     *                     (recorded just now, or found already paid by other means)
+     */
+    public record Plan(List<Money> missing, List<Long> settledBills) {}
 
     /**
      * @param day       the simulated day being passed
@@ -41,10 +53,11 @@ public final class DemoDayPlan {
      * @param monthRows everything the account already has in {@code day}'s month, past or future of {@code day}
      *                  (an earlier trip may have gone beyond it and come back)
      */
-    public static List<Money> missing(LocalDate day, long salary, List<BillDue> bills, DemoSpendingPattern pattern,
+    public static Plan plan(LocalDate day, long salary, List<BillDue> bills, DemoSpendingPattern pattern,
             List<Existing> monthRows) {
         YearMonth month = YearMonth.from(day);
         List<Money> missing = new ArrayList<>();
+        List<Long> settledBills = new ArrayList<>();
         List<Existing> expenses = new ArrayList<>(monthRows.stream().filter(e -> e.type() == TransactionType.EXPENSE).toList());
 
         // Pay: due on the 1st. Entered by hand counts too (the demo script suggests it), as long as it is a full pay.
@@ -54,12 +67,16 @@ public final class DemoDayPlan {
                     + month.minusMonths(1).format(MONTH), salary, true, "INCOME", TransactionSource.MANUAL));
         }
 
-        // Bills: a bill counts as paid when the month has an expense of its category and amount, however it got there
-        // (a statement import, a manual entry). Each such expense settles one bill only.
+        // Bills: one payment per bill per month, on its due date once the day has reached it. The bill remembers the
+        // month, so editing it (amount, day) or running the same days again records nothing more, and a bill that was
+        // added after this month's due date waits for the next one. A bill with no memory of the month counts as paid
+        // when the month has an expense of its category and amount, however it got there (a statement import, a
+        // manual entry); each such expense settles one bill only.
         for (BillDue b : bills) {
-            if (b.dueOn().isAfter(day)) {
+            if (b.dueOn().isAfter(day) || (b.settledMonth() != null && !b.settledMonth().isBefore(month.atDay(1)))) {
                 continue;
             }
+            settledBills.add(b.id());
             Existing settled = expenses.stream()
                     .filter(e -> e.amount() == b.amount() && Objects.equals(e.categoryCode(), b.categoryCode()))
                     .findFirst().orElse(null);
@@ -84,6 +101,6 @@ public final class DemoDayPlan {
                 missing.add(m);
             }
         }
-        return missing;
+        return new Plan(missing, settledBills);
     }
 }

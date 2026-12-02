@@ -1,6 +1,7 @@
 package com.momoassistant.demo;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -75,8 +76,11 @@ public class DemoDataSeeder {
         demo.setOpeningBalance(persona.openingBalance());
         demo.setSimulatedToday(PersonaData.TODAY);
 
+        // Linh's bills predate the statement (08–11/2026): this month's, whose due date may already be behind
+        // PersonaData.TODAY, are still to be recorded when the clock moves on.
         persona.bills().forEach(b -> bills.create(userId,
-                new BillRequest(b.name(), b.amount(), b.dayOfMonth(), b.categoryCode(), b.active())));
+                new BillRequest(b.name(), b.amount(), b.dayOfMonth(), b.categoryCode(), b.active()),
+                YearMonth.from(PersonaData.TODAY)));
         persona.budgets().forEach(b -> budgets.upsert(userId, b.month(), b.categoryCode(), b.limit()));
         persona.money().forEach(m -> record(userId, m));
         persona.purchases().forEach(p -> buy(userId, p));

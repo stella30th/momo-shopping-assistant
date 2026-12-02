@@ -22,7 +22,8 @@ export function TimeTravelBar() {
     // Every screen depends on "today": refetch everything.
     qc.invalidateQueries();
   };
-  const travel = useMutation({ mutationFn: demoApi.timeTravel, onSuccess: onDone });
+  // A trip that fails midway leaves the clock on the last day that was completed: show that date, not the old one.
+  const travel = useMutation({ mutationFn: demoApi.timeTravel, onSuccess: onDone, onError: () => qc.invalidateQueries() });
   const reset = useMutation({ mutationFn: demoApi.resetTime, onSuccess: onDone });
   const reload = useMutation({
     mutationFn: demoApi.reloadSampleData,

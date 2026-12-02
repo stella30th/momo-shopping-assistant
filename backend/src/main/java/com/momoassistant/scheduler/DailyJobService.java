@@ -5,12 +5,10 @@ import java.time.YearMonth;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Consumer;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import com.momoassistant.bill.service.BillService;
 import com.momoassistant.budget.service.BudgetService;
@@ -36,7 +34,6 @@ public class DailyJobService {
     private final BudgetService budgets;
     private final NotificationService notifications;
     private final ApplicationEventPublisher events;
-    private final TransactionTemplate tx;
 
     /**
      * Published after each processed day. Modules that act on calendar milestones
@@ -69,25 +66,6 @@ public class DailyJobService {
         }
         events.publishEvent(new DayProcessedEvent(userId, day));
         log.debug("Daily job user={} day={} new notifications={}", userId, day, created);
-        return created;
-    }
-
-    /**
-     * Runs every day in {@code (from, to]} in order — used by time travel. Each day commits on its own.
-     * Self-invocation bypasses the @Transactional proxy, hence the explicit template.
-     *
-     * @param beforeEachDay called with the day, inside that day's transaction, before its job runs: whatever
-     *                      the day should contain (the demo account's generated spending) is then seen by the job
-     */
-    public int runRange(long userId, LocalDate fromExclusive, LocalDate toInclusive, Consumer<LocalDate> beforeEachDay) {
-        int created = 0;
-        for (LocalDate d = fromExclusive.plusDays(1); !d.isAfter(toInclusive); d = d.plusDays(1)) {
-            LocalDate day = d;
-            created += tx.execute(s -> {
-                beforeEachDay.accept(day);
-                return runDay(userId, day);
-            });
-        }
         return created;
     }
 }

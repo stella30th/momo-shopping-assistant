@@ -7,10 +7,12 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.momoassistant.bill.domain.RecurringBill;
 import com.momoassistant.bill.service.BillService;
 import com.momoassistant.category.service.CategoryService;
 import com.momoassistant.demo.DemoDayPlan.BillDue;
 import com.momoassistant.demo.DemoDayPlan.Existing;
+import com.momoassistant.demo.DemoDayPlan.Plan;
 import com.momoassistant.demo.persona.DemoSpendingPattern;
 import com.momoassistant.demo.persona.PersonaData;
 import com.momoassistant.demo.persona.PersonaData.Money;
@@ -55,16 +57,21 @@ public class DemoDayGenerator {
                 .stream()
                 .map(t -> new Existing(t.getOccurredOn(), t.getType(), t.getAmount(), t.getCategory().getCode(), t.getDescription()))
                 .toList();
-        List<BillDue> due = bills.active(userId).stream()
-                .map(b -> new BillDue(b.getName(), b.getCategory().getCode(), b.getAmount(), BillService.dueDateIn(b, month)))
+        List<RecurringBill> active = bills.active(userId);
+        List<BillDue> due = active.stream()
+                .map(b -> new BillDue(b.getId(), b.getName(), b.getCategory().getCode(), b.getAmount(),
+                        BillService.dueDateIn(b, month), b.getLastSettledMonth()))
                 .toList();
 
-        List<Money> missing = DemoDayPlan.missing(day, p.salary(), due, p.pattern(), existing);
-        for (Money m : missing) {
+        Plan plan = DemoDayPlan.plan(day, p.salary(), due, p.pattern(), existing);
+        for (Money m : plan.missing()) {
             transactions.record(userId, m.income() ? TransactionType.INCOME : TransactionType.EXPENSE, m.amount(), m.date(),
                     categories.getByCode(m.categoryCode()), m.description(), m.source(), null);
         }
-        return missing.size();
+        // Same transaction as the rows above: a bill is marked paid for the month exactly when its payment exists.
+        active.stream().filter(b -> plan.settledBills().contains(b.getId()))
+                .forEach(b -> b.setLastSettledMonth(month.atDay(1)));
+        return plan.missing().size();
     }
 
     private Profile profile() {
