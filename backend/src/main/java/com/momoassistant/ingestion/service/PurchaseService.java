@@ -43,26 +43,30 @@ public class PurchaseService {
             Category category = categories.getByCode(line.categoryCode());
             long amount = Math.multiplyExact(line.unitPrice(), line.quantity());
             total = Math.addExact(total, amount);
-            if (amount == 0) {
-                continue;
+            // A free line (buy one get one, a gift) moves no money: no spending is recorded for it,
+            // but it still goes to the cupboard when it is a consumable.
+            Long txId = null;
+            if (amount > 0) {
+                Transaction tx = transactions.record(userId, TransactionType.EXPENSE, amount, req.purchasedOn(), category,
+                        describe(line, req.merchant()), source, receiptId);
+                txId = tx.getId();
             }
-            Transaction tx = transactions.record(userId, TransactionType.EXPENSE, amount, req.purchasedOn(), category,
-                    describe(line, req.merchant()), source, receiptId);
 
             if (!category.isConsumable()) {
-                lines.add(new LineResult(line.name(), amount, tx.getId(), null, null, false, null, null, null, null, null));
+                lines.add(new LineResult(line.name(), amount, txId, null, null, false, null, null, null, null, null));
                 continue;
             }
             String unit = line.sizeUnit() == null ? null : line.sizeUnit().toLowerCase(Locale.ROOT);
             RecordResult r = inventory.recordPurchase(userId,
                     new PurchaseLine(line.name(), category, line.quantity(), line.unitPrice(), line.sizeValue(), unit,
                             line.expiryDate(), line.suggestedCycleDays()),
-                    req.purchasedOn(), tx.getId());
-            lines.add(new LineResult(line.name(), amount, tx.getId(), r.item().getId(), r.product().getId(),
+                    req.purchasedOn(), txId);
+            lines.add(new LineResult(line.name(), amount, txId, r.item().getId(), r.product().getId(),
                     r.newProduct(), r.previousCycle(), r.product().getCycleDays(), r.product().getCycleSource(),
                     r.learning(), r.item().getPredictedRunoutOn()));
         }
-        return new PurchaseResult(total, lines.size(), lines);
+        int transactionCount = (int) lines.stream().filter(l -> l.transactionId() != null).count();
+        return new PurchaseResult(total, transactionCount, lines);
     }
 
     private static String describe(PurchaseLineRequest line, String merchant) {

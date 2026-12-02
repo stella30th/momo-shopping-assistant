@@ -78,7 +78,10 @@ public class InventoryService {
                 }
             }
         }
-        product.setLastUnitPrice(line.unitPrice());
+        if (line.unitPrice() > 0) {
+            // A free gift line must not become "the price of this product" for forecasts and the price check.
+            product.setLastUnitPrice(line.unitPrice());
+        }
 
         InventoryItem item = items.save(InventoryItem.builder()
                 .userId(userId)

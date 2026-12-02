@@ -60,8 +60,9 @@ public final class InventoryDtos {
             List<ItemDto> history) {
 
         public static ProductDetailDto of(Product p, List<InventoryItem> history, LocalDate today) {
-            long avg = history.isEmpty() ? 0
-                    : Math.round(history.stream().mapToLong(InventoryItem::getUnitPrice).average().orElse(0));
+            // Average of what was actually paid: free gift units would drag it down.
+            long avg = Math.round(history.stream().mapToLong(InventoryItem::getUnitPrice).filter(price -> price > 0)
+                    .average().orElse(0));
             LocalDate next = history.stream().filter(InventoryItem::isActive)
                     .map(InventoryItem::effectiveEndDate).max(LocalDate::compareTo).orElse(null);
             return new ProductDetailDto(p.getId(), p.getName(), p.getCategory().getCode(), p.getCategory().getName(),
