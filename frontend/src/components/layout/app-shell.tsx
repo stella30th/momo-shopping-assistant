@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
+import { Button } from "@/components/ui";
+import { useToast } from "@/components/toast";
 import { authApi } from "@/features/auth/api";
 import { TimeTravelBar } from "@/features/demo/time-travel-bar";
 import { notificationsApi } from "@/features/notifications/api";
 import { loginUrl } from "@/lib/auth-redirect";
-import { getToken } from "@/lib/auth-storage";
+import { clearToken, getToken } from "@/lib/auth-storage";
 
 const NAV = [
   { href: "/dashboard", label: "Tổng quan" },
@@ -24,11 +26,15 @@ const NAV = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const qc = useQueryClient();
+  const toast = useToast();
 
   // Signed-out visitors are sent to the login page (remembering this page) without ever seeing the app:
   // nothing below renders and no API call is made until a token exists.
   const [signedIn, setSignedIn] = useState(false);
+  const signedOut = useRef(false); // set by the button below, so the guard does not send a second redirect with ?next=
   useEffect(() => {
+    if (signedOut.current) return;
     if (getToken()) setSignedIn(true);
     else router.replace(loginUrl(pathname));
   }, [router, pathname]);
@@ -40,6 +46,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     refetchInterval: 60_000,
     enabled: signedIn,
   });
+
+  // The token is a JWT kept in the browser (there is no server session), so signing out means forgetting it.
+  // Cached data is dropped too, so the next person on this browser never sees the previous account.
+  const signOut = () => {
+    signedOut.current = true;
+    clearToken();
+    qc.clear();
+    setSignedIn(false);
+    router.replace("/login");
+    toast("Đã đăng xuất");
+  };
 
   if (!signedIn) return null;
 
@@ -70,7 +87,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex-1">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-white px-4 py-3">
-          <span className="text-sm text-zinc-600">{me.data?.displayName}</span>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-zinc-600">{me.data?.displayName}</span>
+            <Button variant="ghost" className="px-2 py-1" onClick={signOut}>
+              Đăng xuất
+            </Button>
+          </div>
           <TimeTravelBar />
         </header>
         <main className="p-4 md:p-6">{children}</main>

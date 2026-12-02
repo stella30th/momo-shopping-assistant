@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/app/providers";
 import { AppShell } from "./app-shell";
@@ -56,6 +56,18 @@ describe("AppShell guard", () => {
     expect(screen.queryByText("Tổng quan")).toBeNull();
     expect(me).not.toHaveBeenCalled();
     expect(unreadCount).not.toHaveBeenCalled();
+  });
+
+  it("signing out forgets the token, empties the app and goes to the login page without a next page", async () => {
+    window.localStorage.setItem("access_token", "token");
+    renderShell();
+    fireEvent.click(await screen.findByRole("button", { name: "Đăng xuất" }));
+
+    expect(window.localStorage.getItem("access_token")).toBeNull();
+    expect(replace).toHaveBeenCalledWith("/login");
+    expect(replace).not.toHaveBeenCalledWith(expect.stringContaining("next="));
+    await waitFor(() => expect(screen.queryByText("Nội dung riêng tư")).toBeNull());
+    expect(await screen.findByText("Đã đăng xuất")).toBeTruthy();
   });
 
   it("shows the app and loads the user for a signed-in visitor", async () => {
