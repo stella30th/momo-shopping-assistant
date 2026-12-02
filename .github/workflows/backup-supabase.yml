@@ -1,9 +1,10 @@
 name: Backup Supabase to S3
 
 on:
-  schedule:
-    - cron: '15 23,3,5 * * *' # 06:15, 10:15, 12:15 giờ Việt Nam (UTC+7)
   workflow_dispatch:
+  schedule:
+    - cron: '37 1-23/1 * * *'
+      timezone: 'Asia/Ho_Chi_Minh'
 
 permissions:
   contents: read
