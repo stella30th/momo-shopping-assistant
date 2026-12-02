@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Loading, SkeletonCard, SkeletonStats } from "@/components/skeleton";
 import { Badge, Card, ErrorText } from "@/components/ui";
 import { dashboardApi, relativeDays, type Dashboard } from "@/features/dashboard/api";
+import { GoalCard } from "@/features/dashboard/goal-card";
 import { TYPE_LABEL } from "@/features/notifications/api";
 import { formatDate, formatVnd } from "@/lib/format";
 
@@ -114,53 +115,6 @@ function DashboardView({ d }: { d: Dashboard }) {
         <span className="font-medium text-brand">Sắp mua gì đó?</span> Kiểm tra trùng đồ, ngân sách và tác động tới mục tiêu trước khi chi →
       </Link>
     </div>
-  );
-}
-
-function GoalCard({ goal }: { goal: Dashboard["goal"] }) {
-  if (!goal) {
-    return (
-      <Card className="space-y-1">
-        <h2 className="font-semibold">Mục tiêu tiết kiệm</h2>
-        <p className="text-sm text-zinc-500">
-          Bạn chưa có mục tiêu nào.{" "}
-          <Link href="/savings" className="text-brand underline">
-            Tạo kế hoạch
-          </Link>
-        </p>
-      </Card>
-    );
-  }
-  const total = Math.min(100, Math.round((goal.savedSoFar / goal.targetAmount) * 100));
-  const monthPct = goal.monthPlanned > 0 ? Math.min(100, Math.round((goal.monthSoFar / goal.monthPlanned) * 100)) : 0;
-  return (
-    <Card className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">
-          {goal.name} <span className="text-sm font-normal text-zinc-500">· kế hoạch v{goal.version}</span>
-        </h2>
-        <Link href="/savings" className="inline-block py-2 text-sm text-brand underline">
-          Xem kế hoạch
-        </Link>
-      </div>
-      <div className="space-y-1">
-        <div className="h-2 overflow-hidden rounded-full bg-zinc-100">
-          <div className="h-full bg-brand" style={{ width: `${total}%` }} />
-        </div>
-        <p className="text-sm text-zinc-600">
-          Đã để dành {formatVnd(goal.savedSoFar)} / {formatVnd(goal.targetAmount)} (các tháng đã chốt)
-        </p>
-      </div>
-      <div className="space-y-1">
-        <div className="h-2 overflow-hidden rounded-full bg-zinc-100">
-          <div className="h-full bg-emerald-500" style={{ width: `${monthPct}%` }} />
-        </div>
-        <p className="text-sm text-zinc-600">
-          Tháng này dư {formatVnd(goal.monthSoFar)} (thu − chi) · kế hoạch để dành {formatVnd(goal.monthPlanned)}
-        </p>
-      </div>
-      {!goal.feasible && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Kế hoạch đang thiếu so với mục tiêu, hãy xem lại ở trang kế hoạch.</p>}
-    </Card>
   );
 }
 
