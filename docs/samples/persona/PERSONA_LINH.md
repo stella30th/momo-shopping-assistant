@@ -119,6 +119,7 @@ Nhờ theo dõi vòng đời từng món trong tủ đồ, hệ thống phát hi
    - Đúng **2 món sắp hết** (`predicted_runout_on = 05/12/2026`, còn **3 ngày** ≤ 5 ngày → `RUNOUT_SOON`): **Dầu gội TRESemmé 650ml** & **Vitamin tổng hợp Blackmores**.
    - **Khoản cố định sắp đến hạn**: **Tiền thuê nhà ngày 05** (`3.500.000đ`, còn **3 ngày** ≤ 3 ngày → `BILL_DUE`).
 2. **Upload hóa đơn siêu thị (ngày hóa đơn `29/11/2026`)**:
+   - File ảnh dùng cho bước này: [synthetic_coopmart_persona_linh.jpg](../receipts/Supermarket%26Convenient_Store/synthetic_coopmart_persona_linh.jpg) (6 món, tổng `493.000đ`, dòng đầu là dầu gội TRESemmé 650ml).
    - Có dòng `Dầu gội TRESemmé Keratin Smooth 650ml` → khớp `PROD-01` (cách lần mua `16/10/2026` đúng `44 ngày`) → EWMA cập nhật chu kỳ từ **`50 → 47 ngày`** (`round(0.5 × 44 + 0.5 × 50) = 47`, đã học từ 3 lần mua)!
 3. **Màn hình Tủ đồ → Nước hoa Chanel 100ml**:
    - Hiển thị timeline mua (`18/04/2026` → `14/09/2026`), chu kỳ học được `150 ngày`, dự kiến hết **`11/02/2027`**.

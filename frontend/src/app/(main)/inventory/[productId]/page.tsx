@@ -37,7 +37,7 @@ export default function ProductDetailPage() {
           <p className="mt-1 text-xl font-semibold">{p.cycleDays} ngày</p>
           <p className="mt-1 text-xs text-zinc-500">
             {p.cycleSource === "LEARNED"
-              ? `Đã học từ ${p.observationCount} lần quan sát ·mặc định danh mục ${p.defaultCycleDays} ngày`
+              ? `Đã học từ ${p.observationCount} lần quan sát · mặc định danh mục ${p.defaultCycleDays} ngày`
               : `Ước lượng theo danh mục (${p.defaultCycleDays} ngày) · sẽ cá nhân hóa từ lần mua thứ 2`}
           </p>
         </Card>

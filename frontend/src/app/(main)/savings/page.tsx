@@ -247,7 +247,7 @@ function GoalPlan({ goalId }: { goalId: number }) {
         <Card className="min-w-0">
           <MonthTable plan={p} selected={selectedMonth?.month} onSelect={setSelected} />
         </Card>
-        {selectedMonth && <MonthDetail month={selectedMonth} all={p.months} />}
+        {selectedMonth && <MonthDetail month={selectedMonth} all={p.months} goalId={goalId} current={isCurrent} />}
       </div>
 
       {g.status === "ACTIVE" && isCurrent && <CutSuggestionsCard goalId={goalId} />}

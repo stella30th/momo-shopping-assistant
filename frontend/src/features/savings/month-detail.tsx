@@ -1,6 +1,8 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui";
+import { advisorApi } from "@/features/advisor/api";
 import { formatDate, formatMonth, formatVnd, monthOf } from "@/lib/format";
 import { savedOf, type PlanMonth } from "./api";
 
@@ -33,7 +35,20 @@ export function explainMonth(m: PlanMonth, all: PlanMonth[]) {
   return `${label} chi tái mua ở mức bình thường (${formatVnd(m.reorderFc)}), để dành ${formatVnd(m.planned)}.${slackText}`;
 }
 
-export function MonthDetail({ month, all }: { month: PlanMonth; all: PlanMonth[] }) {
+/**
+ * @param goalId    the goal the plan belongs to
+ * @param current   true when the page shows the current plan version: only then can the backend explain the month
+ */
+export function MonthDetail({ month, all, goalId, current }: { month: PlanMonth; all: PlanMonth[]; goalId: number; current: boolean }) {
+  const monthKey = monthOf(month.month);
+  // Under "savings-plan" so a rebalance or time travel refreshes the wording too.
+  const ai = useQuery({
+    queryKey: ["savings-plan", goalId, "explain", monthKey],
+    queryFn: () => advisorApi.explainMonth(goalId, monthKey),
+    enabled: current && month.actual == null,
+    retry: false,
+  });
+  const aiText = current ? ai.data?.text : null;
   const rows: [string, number][] = [
     ["Thu nhập dự kiến", month.incomeFc],
     ["Chi cố định", -month.fixedFc],
@@ -46,7 +61,10 @@ export function MonthDetail({ month, all }: { month: PlanMonth; all: PlanMonth[]
   return (
     <Card className="space-y-3">
       <h3 className="font-semibold">Tháng {formatMonth(monthOf(month.month))}</h3>
-      <p className="rounded-lg bg-brand/5 px-3 py-2 text-sm text-zinc-800">{explainMonth(month, all)}</p>
+      <div className="space-y-1 rounded-lg bg-brand/5 px-3 py-2">
+        <p className="text-sm text-zinc-800">{aiText ?? explainMonth(month, all)}</p>
+        {aiText && <p className="text-xs text-zinc-400">Lời giải thích do AI viết từ các con số của kế hoạch.</p>}
+      </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">

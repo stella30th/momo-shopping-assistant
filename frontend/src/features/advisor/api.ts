@@ -61,6 +61,9 @@ export type CutSuggestions = {
 export const advisorApi = {
   check: (body: { name: string; price: number; categoryCode?: string }) =>
     api<PurchaseCheck>("/purchase-check", { method: "POST", body: JSON.stringify(body) }),
+  /** AI wording for a month of the current plan (month = yyyy-MM); text is null when the AI is unavailable. */
+  explainMonth: (goalId: number, month: string) =>
+    api<{ text: string | null }>(`/savings-goals/${goalId}/months/${month}/explanation`),
   cutSuggestions: (goalId: number) => api<CutSuggestions>(`/savings-goals/${goalId}/cut-suggestions`),
 };
 
