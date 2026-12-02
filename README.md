@@ -101,7 +101,9 @@ Bấm **"Vào tài khoản demo"**: backend xóa dữ liệu của tài khoản 
 
 ---
 
-## 6. Khai báo dữ liệu (theo Điều 12.4 Thể lệ)
+## 6. Khai báo dữ liệu (theo Điều 12 Thể lệ)
+
+Bản chạy tại link sản phẩm lưu dữ liệu ứng dụng trong PostgreSQL do Supabase cung cấp; bản Docker local dùng PostgreSQL riêng. Supabase là hạ tầng lưu trữ, không phải nguồn của bộ dữ liệu demo. Bộ dữ liệu demo được tạo từ các file CSV của đội và nạp qua backend vào tài khoản demo trên từng môi trường.
 
 | Dữ liệu | Nguồn | Phạm vi sử dụng | Căn cứ được phép dùng |
 |---|---|---|---|
@@ -112,13 +114,13 @@ Bấm **"Vào tài khoản demo"**: backend xóa dữ liệu của tài khoản 
 | Ảnh hóa đơn/sao kê do người dùng tải lên khi chạy | Người dùng cuối | Gửi tới Gemini API để bóc tách, lưu trong DB và thư mục upload của backend | Do chính người dùng chủ động tải lên.|
 | Bảng chu kỳ dùng mặc định của danh mục sản phẩm (Flyway seed `db/migration/`) | Do đội tự ước lượng | Khởi tạo chu kỳ trước khi học được từ dữ liệu | Số liệu ước lượng của đội, không lấy từ dữ liệu cá nhân |
 
-Không có dữ liệu của MoMo hay doanh nghiệp nào khác được dùng trong sản phẩm.
+Không sử dụng dữ liệu nội bộ do MoMo hay doanh nghiệp khác cung cấp. Các sao kê và hóa đơn mẫu của thành viên được khai báo riêng ở bảng trên.
 
 ---
 
 ## 7. Tài sản có sẵn, thư viện mã nguồn mở và công cụ AI
 
-### 7.1 Tài sản có sẵn (Điều 12.5)
+### 7.1 Tài sản có sẵn (Điều 12 và Điều 28 Thể lệ)
 Repo bắt đầu từ commit đầu tiên ngày **25/11/2026**, sau khi đề thi công bố (20/11/2026). Không có sản phẩm nào được phát triển trước cuộc thi cho chính bài toán này.
 
 - Khung dự án sinh từ **Spring Initializr** (backend) và **create-next-app** (frontend).
