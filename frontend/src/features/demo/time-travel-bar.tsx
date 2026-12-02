@@ -22,7 +22,16 @@ export function TimeTravelBar() {
   };
   const travel = useMutation({ mutationFn: demoApi.timeTravel, onSuccess: onDone });
   const reset = useMutation({ mutationFn: demoApi.resetTime, onSuccess: onDone });
-  const busy = travel.isPending || reset.isPending;
+  const reload = useMutation({
+    mutationFn: demoApi.reloadSampleData,
+    meta: { successMessage: "Đã nạp lại dữ liệu mẫu" },
+    onSuccess: () => {
+      setMessage(null);
+      qc.invalidateQueries();
+    },
+  });
+  const busy = travel.isPending || reset.isPending || reload.isPending;
+  const demo = me.data?.demo ?? false;
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -37,12 +46,30 @@ export function TimeTravelBar() {
       ))}
       {me.data?.simulated && (
         <Button variant="ghost" className="px-2 py-1" disabled={busy} onClick={() => reset.mutate()}>
-          Về hôm nay
+          {demo ? "Về ngày gốc" : "Về hôm nay"}
         </Button>
       )}
-      {busy && <span className="text-zinc-500">Đang tua…</span>}
+      {demo && (
+        <>
+          <span className="rounded bg-brand/10 px-2 py-1 text-brand" title="Tài khoản demo dùng dữ liệu mẫu của nhân vật Linh">
+            Dữ liệu mẫu
+          </span>
+          <Button
+            variant="ghost"
+            className="px-2 py-1"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm("Xóa mọi thay đổi và nạp lại dữ liệu mẫu ban đầu?")) reload.mutate();
+            }}
+          >
+            Nạp lại dữ liệu mẫu
+          </Button>
+        </>
+      )}
+      {busy && <span className="text-zinc-500">{reload.isPending ? "Đang nạp…" : "Đang tua…"}</span>}
       {!busy && message && <span className="text-zinc-500">{message}</span>}
       {(travel.error || reset.error) && <span className="text-red-600">Tua thời gian thất bại</span>}
+      {reload.error && <span className="text-red-600">Nạp lại dữ liệu thất bại</span>}
     </div>
   );
 }
