@@ -23,6 +23,7 @@ import com.momoassistant.advisor.domain.PurchaseChecker.Facts;
 import com.momoassistant.advisor.domain.PurchaseChecker.GoalMonth;
 import com.momoassistant.advisor.domain.PurchaseChecker.StockFact;
 import com.momoassistant.advisor.dto.AdvisorDtos.CutSuggestionsDto;
+import com.momoassistant.advisor.dto.AdvisorDtos.MonthExplanationDto;
 import com.momoassistant.advisor.dto.AdvisorDtos.PurchaseCheckRequest;
 import com.momoassistant.advisor.dto.AdvisorDtos.PurchaseCheckResponse;
 import com.momoassistant.advisor.dto.AdvisorDtos.SuggestionDto;
@@ -32,6 +33,7 @@ import com.momoassistant.budget.service.BudgetService;
 import com.momoassistant.category.domain.Category;
 import com.momoassistant.category.service.CategoryService;
 import com.momoassistant.common.time.AppClock;
+import com.momoassistant.common.web.NotFoundException;
 import com.momoassistant.inventory.domain.InventoryItem;
 import com.momoassistant.inventory.domain.NameNormalizer;
 import com.momoassistant.inventory.dto.InventoryDtos.ItemDto;
@@ -144,6 +146,51 @@ public class AdvisorService {
             }
         }
         return null;
+    }
+
+    // ---------------------------------------------------------------- plan month explanation (spec S5, §7)
+
+    /**
+     * Why a month of the current plan saves more or less. The amounts come from the plan; the AI only words them,
+     * and an answer with a number that is not in these facts is dropped.
+     */
+    @Transactional(readOnly = true)
+    public MonthExplanationDto explainMonth(long userId, long goalId, YearMonth month) {
+        PlanDto plan = savings.plan(userId, goalId, null);
+        MonthDto row = plan.months().stream().filter(m -> YearMonth.from(m.month()).equals(month)).findFirst()
+                .orElseThrow(() -> new NotFoundException("Tháng này không nằm trong kế hoạch"));
+        if (row.actual() != null) {
+            return new MonthExplanationDto(null); // closed month: the page states the result itself
+        }
+        long open = plan.months().stream().filter(m -> m.actual() == null).count();
+        long averageReorder = plan.months().stream().filter(m -> m.actual() == null).mapToLong(MonthDto::reorderFc).sum()
+                / Math.max(1, open);
+
+        // The conclusion is decided here, so the AI cannot get the direction wrong (a light month saves MORE).
+        String type = row.reorderFc() > averageReorder * 13 / 10 ? "HEAVY_MONTH_SAVES_LESS"
+                : row.reorderFc() < averageReorder * 7 / 10 ? "LIGHT_MONTH_SAVES_MORE" : "NORMAL_MONTH";
+        long averagePlanned = plan.months().stream().filter(m -> m.actual() == null).mapToLong(MonthDto::planned).sum()
+                / Math.max(1, open);
+
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("month", month.getMonthValue() + "/" + month.getYear());
+        facts.put("goal", plan.goal().name());
+        facts.put("monthType", type);
+        facts.put("averagePlannedSavingOfOtherMonths", averagePlanned);
+        facts.put("plannedSaving", row.planned());
+        facts.put("reorderCost", row.reorderFc());
+        facts.put("averageReorderCostOfOtherMonths", averageReorder);
+        facts.put("capacity", row.capacity());
+        facts.put("roomLeftAfterSaving", Math.max(0, row.capacity() - row.planned()));
+        facts.put("itemsToRebuy", row.reorderItems().stream()
+                .sorted(Comparator.comparingLong(i -> -i.price())).limit(4)
+                .map(i -> Map.of("name", i.name(), "price", i.price())).toList());
+        return new MonthExplanationDto(writer.write(
+                "Giải thích kế hoạch tiết kiệm của tháng này theo monthType: HEAVY_MONTH_SAVES_LESS nghĩa là tháng nhiều đồ "
+                        + "cần mua lại nên để dành ÍT hơn các tháng khác; LIGHT_MONTH_SAVES_MORE nghĩa là tháng ít đồ cần mua lại "
+                        + "nên để dành NHIỀU hơn; NORMAL_MONTH là mức bình thường. Không in nguyên văn các mã monthType, hãy diễn đạt bằng lời. Nêu tên các món chính phải mua lại và nói "
+                        + "tháng nào cũng còn lại cùng một khoản dư (roomLeftAfterSaving).",
+                json.writeValueAsString(facts)).orElse(null));
     }
 
     // ---------------------------------------------------------------- 6.7

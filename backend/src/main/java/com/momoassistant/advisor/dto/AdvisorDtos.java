@@ -31,6 +31,9 @@ public final class AdvisorDtos {
     public record PurchaseCheckResponse(String categoryCode, String categoryName, Facts facts, String advice,
             boolean aiGenerated) {}
 
+    /** @param text AI wording, or null when the AI is off or failed (the page then shows its own sentence) */
+    public record MonthExplanationDto(String text) {}
+
     public record SuggestionDto(Kind kind, Long refId, String label, Elasticity elasticity, long current,
             long monthlySave, long periodSave, int percent, String message) {}
 
