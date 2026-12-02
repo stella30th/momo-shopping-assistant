@@ -1,3 +1,4 @@
+import { loginUrl } from "./auth-redirect";
 import { getToken, clearToken } from "./auth-storage";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
@@ -29,7 +30,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (res.status === 401 && token && getToken() === token && !path.startsWith("/auth/")) {
     clearToken();
     if (typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
-      window.location.href = "/login";
+      window.location.href = loginUrl(window.location.pathname);
     }
   }
   if (!res.ok) {

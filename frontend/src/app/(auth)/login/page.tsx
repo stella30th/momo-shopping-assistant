@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authApi, type AuthResponse } from "@/features/auth/api";
+import { safeNext } from "@/lib/auth-redirect";
 import { setToken } from "@/lib/auth-storage";
 
 export default function LoginPage() {
@@ -18,7 +19,8 @@ export default function LoginPage() {
     try {
       const res = await fn();
       setToken(res.accessToken);
-      router.replace("/dashboard");
+      // Back to the page the visitor first asked for (set by the guard in AppShell), else the dashboard.
+      router.replace(safeNext(new URLSearchParams(window.location.search).get("next")));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Đã có lỗi xảy ra");
     } finally {

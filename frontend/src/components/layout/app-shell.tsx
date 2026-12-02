@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import { authApi } from "@/features/auth/api";
 import { TimeTravelBar } from "@/features/demo/time-travel-bar";
 import { notificationsApi } from "@/features/notifications/api";
+import { loginUrl } from "@/lib/auth-redirect";
 import { getToken } from "@/lib/auth-storage";
 
 const NAV = [
@@ -24,16 +25,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
+  // Signed-out visitors are sent to the login page (remembering this page) without ever seeing the app:
+  // nothing below renders and no API call is made until a token exists.
+  const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    if (!getToken()) router.replace("/login");
-  }, [router]);
+    if (getToken()) setSignedIn(true);
+    else router.replace(loginUrl(pathname));
+  }, [router, pathname]);
 
-  const me = useQuery({ queryKey: ["me"], queryFn: authApi.me });
+  const me = useQuery({ queryKey: ["me"], queryFn: authApi.me, enabled: signedIn });
   const unread = useQuery({
     queryKey: ["notifications", "unread-count"],
     queryFn: notificationsApi.unreadCount,
     refetchInterval: 60_000,
+    enabled: signedIn,
   });
+
+  if (!signedIn) return null;
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
