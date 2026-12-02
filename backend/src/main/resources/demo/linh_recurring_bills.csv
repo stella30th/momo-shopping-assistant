@@ -1,0 +1,5 @@
+﻿Mã khoản thanh toán,Tên khoản thanh toán,Mã danh mục,Số tiền (VND),Ngày thanh toán trong tháng,Đang áp dụng,Số ngày đến hạn kể từ 02/12/2026,Ghi chú
+BILL-01,Tập Gym (CitiGym),HEALTH,400000,1,TRUE,30,Đến hạn ngày 01 hàng tháng (kỳ kế tiếp 01/01/2027)
+BILL-02,Tiền thuê nhà,HOUSING,3500000,5,TRUE,3,Đến hạn ngày 05 hàng tháng (kích hoạt cảnh báo BILL_DUE ≤ 3 ngày)
+BILL-03,Tiền điện nước,BILLS,600000,10,TRUE,8,EVN HCMC & SAWACO ngày 10 hàng tháng
+BILL-04,Cước điện thoại 5G,BILLS,150000,15,TRUE,13,Gói Viettel 5G ngày 15 hàng tháng

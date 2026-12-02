@@ -1,0 +1,21 @@
+﻿Tháng,Mã danh mục,Tên danh mục,Hạn mức (VND),Thực chi (VND),Chênh lệch (VND),Mã trạng thái,Ghi chú
+2026-08-01,SNACK,Đồ ăn vặt,800000,640000,160000,NEAR_LIMIT,Trong hạn mức
+2026-08-01,SHOPPING,Mua sắm,1500000,570000,930000,OK,Trong hạn mức
+2026-09-01,SNACK,Đồ ăn vặt,800000,555000,245000,OK,Trong hạn mức
+2026-09-01,SHOPPING,Mua sắm,1500000,410000,1090000,OK,Trong hạn mức
+2026-10-01,SNACK,Đồ ăn vặt,800000,845000,-45000,OVER_BUDGET,Vượt ngân sách +45.000đ dịp Trung Thu & 20/10
+2026-10-01,SHOPPING,Mua sắm,1500000,540000,960000,OK,Trong hạn mức
+2026-11-01,SNACK,Đồ ăn vặt,800000,460000,340000,OK,Trong hạn mức
+2026-11-01,SHOPPING,Mua sắm,1500000,1120000,380000,NEAR_LIMIT,Săn sale 11.11 & Black Friday (còn dư 380.000đ)
+2026-12-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2026-12-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-01-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-01-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-02-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Cận Tết Nguyên Đán - cần kiểm soát chặt mua sắm
+2027-02-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Cận Tết Nguyên Đán - cần kiểm soát chặt mua sắm
+2027-03-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-03-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-04-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-04-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-05-01,SNACK,Đồ ăn vặt,800000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm
+2027-05-01,SHOPPING,Mua sắm,1500000,,,PLANNED,Hạn mức kế hoạch kỳ tiết kiệm

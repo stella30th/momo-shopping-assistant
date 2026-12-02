@@ -7,6 +7,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import com.momoassistant.common.time.AppClock;
 import com.momoassistant.common.web.NotFoundException;
+import com.momoassistant.demo.persona.PersonaData;
 import com.momoassistant.scheduler.DailyJobService;
 import com.momoassistant.user.repository.UserRepository;
 
@@ -34,12 +35,16 @@ public class TimeTravelService {
         return new Result(to, true, created);
     }
 
-    /** Back to the real date. Data created while "in the future" stays as is. */
+    /**
+     * Back to the starting date: the real date, or for the demo account the sample data's own date (the data ends
+     * there, so the real date would be meaningless). Data created while "in the future" stays as is.
+     */
     public Result reset(long userId) {
-        setSimulatedToday(userId, null);
-        LocalDate today = clock.realToday();
+        boolean demo = users.findById(userId).map(u -> u.isDemo()).orElse(false);
+        LocalDate today = demo ? PersonaData.TODAY : clock.realToday();
+        setSimulatedToday(userId, demo ? today : null);
         int created = job.runDay(userId, today);
-        return new Result(today, false, created);
+        return new Result(today, demo, created);
     }
 
     private void setSimulatedToday(long userId, LocalDate date) {

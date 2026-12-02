@@ -11,6 +11,7 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.momoassistant.auth.dto.AuthDtos.RegisterRequest;
@@ -32,8 +33,8 @@ class AuthServiceTest {
     void setUp() {
         users = mock(UserRepository.class);
         tokens = mock(TokenService.class);
-        AppProperties props = new AppProperties(null, null, null, null, null, new AppProperties.Demo(DEMO_EMAIL));
-        auth = new AuthService(users, mock(PasswordEncoder.class), tokens, props);
+        AppProperties props = new AppProperties(null, null, null, null, null, new AppProperties.Demo(DEMO_EMAIL, true));
+        auth = new AuthService(users, mock(PasswordEncoder.class), tokens, props, mock(ApplicationEventPublisher.class));
     }
 
     @Test

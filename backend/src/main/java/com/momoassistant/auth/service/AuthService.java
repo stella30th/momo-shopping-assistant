@@ -2,6 +2,7 @@ package com.momoassistant.auth.service;
 
 import java.util.UUID;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,7 @@ import com.momoassistant.auth.dto.AuthDtos.UserInfo;
 import com.momoassistant.common.config.AppProperties;
 import com.momoassistant.common.security.TokenService;
 import com.momoassistant.common.web.BusinessException;
+import com.momoassistant.demo.DemoAccountOpened;
 import com.momoassistant.user.domain.User;
 import com.momoassistant.user.repository.UserRepository;
 
@@ -27,6 +29,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokens;
     private final AppProperties props;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public AuthResponse register(RegisterRequest req) {
@@ -46,10 +49,11 @@ public class AuthService {
         return toResponse(user);
     }
 
-    /** Logs into the shared demo account. Seeding of demo data lives in the demo module. */
+    /** Logs into the shared demo account. The demo module listens for {@link DemoAccountOpened} and loads the sample data. */
     @Transactional
     public AuthResponse demo() {
-        User user = users.findByEmailIgnoreCase(props.demo().email()).orElseGet(() -> {
+        var existing = users.findByEmailIgnoreCase(props.demo().email());
+        User user = existing.orElseGet(() -> {
             User u = new User(props.demo().email(), passwordEncoder.encode(UUID.randomUUID().toString()), "Linh (demo)");
             u.setDemo(true);
             return users.save(u);
@@ -57,6 +61,7 @@ public class AuthService {
         if (!user.isDemo()) {
             throw new BusinessException("DEMO_UNAVAILABLE", "Tài khoản demo không khả dụng", HttpStatus.CONFLICT);
         }
+        events.publishEvent(new DemoAccountOpened(user.getId(), existing.isEmpty()));
         return toResponse(user);
     }
 

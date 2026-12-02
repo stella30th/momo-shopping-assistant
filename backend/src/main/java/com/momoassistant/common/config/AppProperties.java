@@ -23,5 +23,6 @@ public record AppProperties(
 
     public record Ai(String apiKey, String model, List<String> fallbackModels, String baseUrl, Duration timeout) {}
 
-    public record Demo(String email) {}
+    /** @param resetOnLogin every demo login reloads the sample data (set false to share one demo account) */
+    public record Demo(String email, boolean resetOnLogin) {}
 }

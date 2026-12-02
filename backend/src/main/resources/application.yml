@@ -63,3 +63,5 @@ app:
   demo:
     # Not a secret; an empty value would create a demo user with a blank email.
     email: ${DEMO_EMAIL:demo@momo.local}
+    # true: "Vào tài khoản demo" always reloads the sample data (spec S1). false: only when the account is new.
+    reset-on-login: ${DEMO_RESET_ON_LOGIN:true}

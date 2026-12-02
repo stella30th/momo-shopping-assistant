@@ -19,12 +19,19 @@ import lombok.RequiredArgsConstructor;
 public class DemoController {
 
     private final TimeTravelService timeTravel;
+    private final DemoDataSeeder seeder;
 
     public record TimeTravelRequest(@Min(1) @Max(TimeTravelService.MAX_DAYS) int days) {}
 
     @PostMapping("/time-travel")
     public Result travel(@Valid @RequestBody TimeTravelRequest req) {
         return timeTravel.travel(CurrentUser.id(), req.days());
+    }
+
+    /** Wipes the demo account and loads the sample persona again. Only for the demo account. */
+    @PostMapping("/reset")
+    public Result reloadSampleData() {
+        return seeder.reseed(CurrentUser.id());
     }
 
     @PostMapping("/time-travel/reset")
