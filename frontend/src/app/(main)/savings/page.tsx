@@ -1,8 +1,10 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Badge, Button, Card, ErrorText, Field, Input, MoneyInput, Select } from "@/components/ui";
+import { CutSuggestionsCard } from "@/features/advisor/cut-suggestions";
 import { REASON_LABEL, savingsApi, type GoalInput, type SavingsPlan } from "@/features/savings/api";
 import { MonthDetail } from "@/features/savings/month-detail";
 import { PlanChart } from "@/features/savings/plan-chart";
@@ -90,6 +92,7 @@ function GoalForm({ onCreated }: { onCreated: (id: number) => void }) {
 
   const create = useMutation({
     mutationFn: () => savingsApi.create(input),
+    meta: { successMessage: "Đã tạo kế hoạch tiết kiệm" },
     onSuccess: (plan) => {
       qc.invalidateQueries({ queryKey: ["savings-goals"] });
       qc.invalidateQueries({ queryKey: ["notifications"] });
@@ -162,6 +165,7 @@ function GoalPlan({ goalId }: { goalId: number }) {
   });
   const rebalance = useMutation({
     mutationFn: () => savingsApi.rebalance(goalId),
+    meta: { successMessage: "Đã tái cân bằng kế hoạch" },
     onSuccess: () => {
       setVersion(undefined);
       qc.invalidateQueries({ queryKey: ["savings-plan", goalId] });
@@ -175,7 +179,7 @@ function GoalPlan({ goalId }: { goalId: number }) {
 
   const p = plan.data;
   if (plan.error) return <ErrorText error={plan.error} />;
-  if (!p) return <p className="text-sm text-zinc-500">Đang tải…</p>;
+  if (!p) return <SkeletonList count={3} lines={3} />;
 
   const g = p.goal;
   const isCurrent = p.version === g.currentVersion;
@@ -245,6 +249,8 @@ function GoalPlan({ goalId }: { goalId: number }) {
         </Card>
         {selectedMonth && <MonthDetail month={selectedMonth} all={p.months} />}
       </div>
+
+      {g.status === "ACTIVE" && isCurrent && <CutSuggestionsCard goalId={goalId} />}
 
       <Card className="space-y-2">
         <h3 className="font-semibold">Lịch sử tái cân bằng</h3>
