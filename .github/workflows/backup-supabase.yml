@@ -2,8 +2,8 @@ name: Backup Supabase to S3
 
 on:
   schedule:
-    - cron: '15 23,3,7 * * *' # 06:15, 10:15, 14:15 UTC7
-  workflow_dispatch:      
+    - cron: '15 23,3,5 * * *' # 06:15, 10:15, 12:15 giờ Việt Nam (UTC+7)
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
     steps:
       - name: Install PostgreSQL 17 client
         run: |
+          sudo apt-get update
           sudo apt-get install -y curl ca-certificates
           sudo install -d /usr/share/postgresql-common/pgdg
           sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
@@ -37,7 +38,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          TS=$(date -u +%Y-%m-%dT%H-%M-%SZ)
+          TS=$(TZ='Asia/Ho_Chi_Minh' date +%Y-%m-%dT%H-%M-%S+0700)
           echo "TS=${TS}" >> "$GITHUB_ENV"
 
           /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
@@ -61,8 +62,8 @@ jobs:
 
       - name: Upload to S3
         run: |
-          YEAR=$(date -u +%Y)
-          MONTH=$(date -u +%m)
+          YEAR=$(TZ='Asia/Ho_Chi_Minh' date +%Y)
+          MONTH=$(TZ='Asia/Ho_Chi_Minh' date +%m)
           aws s3 cp "supabase_${TS}.dump" \
             "s3://${S3_BUCKET}/${S3_PREFIX}/${YEAR}/${MONTH}/supabase_${TS}.dump" \
             --sse AES256
