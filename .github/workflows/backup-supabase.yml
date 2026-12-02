@@ -2,8 +2,8 @@ name: Backup Supabase to S3
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   
-  workflow_dispatch:        
+    - cron: '15 23,3,7 * * *' # 06:15, 10:15, 14:15 UTC7
+  workflow_dispatch:      
 
 permissions:
   contents: read
