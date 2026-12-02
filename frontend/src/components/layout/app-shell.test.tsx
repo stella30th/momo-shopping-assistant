@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/app/providers";
 import { AppShell } from "./app-shell";
@@ -56,6 +56,15 @@ describe("AppShell guard", () => {
     expect(screen.queryByText("Tổng quan")).toBeNull();
     expect(me).not.toHaveBeenCalled();
     expect(unreadCount).not.toHaveBeenCalled();
+  });
+
+  it("keeps the account name and the sign-out button together at the bottom of the sidebar", async () => {
+    window.localStorage.setItem("access_token", "token");
+    renderShell();
+    const sidebar = await screen.findByRole("complementary");
+    expect(await within(sidebar).findByText("Linh")).toBeTruthy();
+    expect(within(sidebar).getByRole("button", { name: "Đăng xuất" })).toBeTruthy();
+    expect(within(screen.getByRole("banner")).queryByRole("button", { name: "Đăng xuất" })).toBeNull();
   });
 
   it("signing out forgets the token, empties the app and goes to the login page without a next page", async () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Card, ErrorText, Field, Input } from "@/components/ui";
 import { useCategories } from "@/features/categories/api";
 import { formatDate, formatVnd } from "@/lib/format";
@@ -47,6 +47,7 @@ export function ReceiptImport() {
   const [result, setResult] = useState<PurchaseResult | null>(null);
   const [replaceBankRow, setReplaceBankRow] = useState(true);
   const [usePrinted, setUsePrinted] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   /** Switch every adjusted line between the price paid (incl. tax/fees) and the price as printed. */
   const togglePrinted = () => {
@@ -122,13 +123,12 @@ export function ReceiptImport() {
             ghép thành một hóa đơn.
           </p>
           {files.length < MAX_RECEIPT_PHOTOS && (
-            // Two separate inputs: phones mishandle one input that mixes `capture`, `multiple` and a list of
-            // image types (the picker shows nothing). "image/*" lets every gallery app offer its photos.
             <div className="flex flex-wrap gap-2">
-              <PhotoPicker label={files.length ? "Chụp thêm đoạn tiếp" : "Chụp ảnh"} camera onPick={addPhotos} />
+              <Button onClick={() => setCameraOpen(true)}>📷 {files.length ? "Chụp thêm đoạn tiếp" : "Chụp ảnh"}</Button>
               <PhotoPicker label={files.length ? "Thêm ảnh có sẵn" : "Chọn ảnh có sẵn"} onPick={addPhotos} />
             </div>
           )}
+          {cameraOpen && <CameraCapture onClose={() => setCameraOpen(false)} onCapture={(file) => addPhotos([file])} />}
           {previews.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {previews.map((url, i) => (
@@ -240,16 +240,85 @@ export function ReceiptImport() {
   );
 }
 
+function CameraCapture({ onClose, onCapture }: { onClose: () => void; onCapture: (file: File) => void }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    let stream: MediaStream | undefined;
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      // Camera access requires a supported browser and a secure context (HTTPS or localhost).
+      return;
+    }
+
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+      .then((opened) => {
+        if (!active) {
+          opened.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        stream = opened;
+        if (videoRef.current) videoRef.current.srcObject = opened;
+      })
+      .catch(() => {
+        if (active) setError("Không mở được camera. Hãy cho phép truy cập camera trong trình duyệt rồi thử lại.");
+      });
+
+    return () => {
+      active = false;
+      stream?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
+
+  const takePhoto = () => {
+    const video = videoRef.current;
+    if (!video?.videoWidth || !video.videoHeight) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d")?.drawImage(video, 0, 0);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setError("Không chụp được ảnh. Hãy thử lại.");
+        return;
+      }
+      onCapture(new File([blob], `hoa-don-${Date.now()}.jpg`, { type: "image/jpeg" }));
+      onClose();
+    }, "image/jpeg", 0.9);
+  };
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Chụp ảnh hóa đơn" className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+      <div className="w-full max-w-2xl space-y-3 rounded-xl bg-white p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-semibold">Chụp ảnh hóa đơn</h2>
+          <Button variant="ghost" onClick={onClose}>Đóng</Button>
+        </div>
+        {!navigator.mediaDevices?.getUserMedia ? (
+          <p role="alert" className="text-sm text-red-700">Trình duyệt chưa hỗ trợ camera hoặc trang chưa dùng HTTPS. Hãy mở trang qua HTTPS hoặc localhost.</p>
+        ) : (
+          <video ref={videoRef} autoPlay playsInline muted onLoadedMetadata={() => setReady(true)} className="max-h-[70vh] w-full rounded-lg bg-black object-contain" />
+        )}
+        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+        <Button disabled={!ready || !!error} onClick={takePhoto}>Chụp ảnh</Button>
+      </div>
+    </div>
+  );
+}
+
 /** A button-looking label around a visually hidden file input (works with taps on phones). */
-function PhotoPicker({ label, camera = false, onPick }: { label: string; camera?: boolean; onPick: (files: File[]) => void }) {
+function PhotoPicker({ label, onPick }: { label: string; onPick: (files: File[]) => void }) {
   return (
     <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-medium text-white hover:opacity-90">
-      <span aria-hidden>{camera ? "📷" : "🖼️"}</span>
+      <span aria-hidden>🖼️</span>
       {label}
       <input
         type="file"
         accept="image/*"
-        {...(camera ? { capture: "environment" as const } : { multiple: true })}
+        multiple
         className="sr-only"
         onChange={(e) => {
           const picked = Array.from(e.target.files ?? []);

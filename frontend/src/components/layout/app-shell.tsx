@@ -62,9 +62,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b bg-white md:w-60 md:border-b-0 md:border-r">
+      <aside className="flex flex-col border-b bg-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r">
         <div className="px-4 py-4 font-semibold text-brand">Trợ lý tủ đồ</div>
-        <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:pb-0">
+        <nav aria-label="Điều hướng chính" className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-1 md:flex-col md:overflow-y-auto md:pb-0">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -83,16 +83,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ))}
         </nav>
+
+        {/* Account block: who is signed in and the way out, pinned to the bottom of the sidebar. */}
+        <div className="flex items-center justify-between gap-2 border-t px-4 py-3 md:mt-auto">
+          <span className="min-w-0 truncate text-sm text-zinc-600" title={me.data?.displayName}>
+            {me.data?.displayName}
+          </span>
+          <Button variant="secondary" className="shrink-0 px-3 py-1" onClick={signOut}>
+            Đăng xuất
+          </Button>
+        </div>
       </aside>
 
       <div className="flex-1">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-white px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-zinc-600">{me.data?.displayName}</span>
-            <Button variant="ghost" className="px-2 py-1" onClick={signOut}>
-              Đăng xuất
-            </Button>
-          </div>
+        <header className="border-b bg-white px-4 py-3">
           <TimeTravelBar />
         </header>
         <main className="p-4 md:p-6">{children}</main>
