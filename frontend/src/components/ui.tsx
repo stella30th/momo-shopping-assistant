@@ -93,7 +93,7 @@ export function OptionalMoneyInput({
       inputMode="numeric"
       value={value === null ? "" : value.toLocaleString("vi-VN")}
       onChange={(e) => {
-        const digits = e.target.value.replace(/D/g, "").slice(0, 11);
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
         onChange(digits === "" ? null : Math.min(Number(digits), MAX_AMOUNT));
       }}
       {...props}

@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { OptionalMoneyInput } from "@/components/ui";
 import type { Category } from "@/features/categories/api";
 import { emptyRow, PurchaseLinesEditor, rowsTotal, rowsValid, toPurchaseItems, type LineRow } from "./purchase-lines";
 
@@ -43,6 +45,22 @@ function renderEditor(rows: LineRow[]) {
 }
 
 describe("price field of the line editor", () => {
+  it("keeps repeated digits and formats mixed digits without producing NaN", async () => {
+    const user = userEvent.setup();
+    function PriceField() {
+      const [price, setPrice] = useState<number | null>(null);
+      return <OptionalMoneyInput aria-label="Đơn giá" value={price} onChange={setPrice} />;
+    }
+    render(<PriceField />);
+    const input = screen.getByRole("textbox", { name: "Đơn giá" }) as HTMLInputElement;
+
+    await user.type(input, "999123");
+    expect(input.value).toBe((999123).toLocaleString("vi-VN"));
+    await user.clear(input);
+    await user.type(input, "450000");
+    expect(input.value).toBe((450000).toLocaleString("vi-VN"));
+  });
+
   it("asks for a price when it is empty, and says free items are entered as 0", () => {
     renderEditor([row({ unitPrice: null })]);
     expect(screen.getByText("Nhập đơn giá, hàng tặng thì nhập 0")).toBeTruthy();
