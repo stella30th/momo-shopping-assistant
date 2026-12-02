@@ -1,6 +1,12 @@
 import { api } from "@/lib/api";
 
-export type TimeTravelResult = { today: string; simulated: boolean; newNotifications: number };
+export type TimeTravelResult = {
+  today: string;
+  simulated: boolean;
+  newNotifications: number;
+  /** Transactions the demo account was given for the skipped days (0 for other accounts, or when already filled). */
+  generatedTransactions: number;
+};
 
 export const demoApi = {
   timeTravel: (days: number) =>

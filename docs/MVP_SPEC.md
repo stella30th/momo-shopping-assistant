@@ -37,6 +37,8 @@ Quy ước tiền: **`BIGINT` đơn vị VND**, không dùng float/double ở b�
 - Mọi logic lấy ngày qua `AppClock.today(userId)` = `users.simulated_today` nếu có, ngược lại ngày thật.
 - `POST /api/demo/time-travel {days}`: tăng `simulated_today`, **chạy lại job hằng ngày cho từng ngày bị bỏ qua** → thông báo, trạng thái tủ đồ, tái cân bằng xuất hiện đúng như thật.
 - Job idempotent nhờ `notifications.dedupe_key` (unique).
+- **Chỉ tài khoản demo**: trước job của mỗi ngày bị bỏ qua, `DemoDayGenerator` bổ sung những gì còn thiếu của ngày đó: lương ngày 01, khoản cố định đến hạn, chi tiêu hằng ngày (lặp lại nhịp chi của sao kê mẫu). Đó là đủ để kế hoạch tiết kiệm chốt tháng (thu − chi) và dự phóng các tháng sau. Không tạo hóa đơn, mặt hàng hay tủ đồ. Hàm chỉ trả về phần *còn thiếu*, nên tua lại cùng khoảng ngày không sinh bản ghi trùng. Tài khoản thường không có bước này.
+- **Về ngày gốc** chỉ đặt lại ngày ảo; giao dịch đã tạo vẫn còn. **Nạp lại dữ liệu mẫu** mới đưa tài khoản demo về trạng thái ban đầu. Tua ngày không tự ghi chi mua lại đồ: khoản đó chỉ xuất hiện khi lưu hóa đơn hoặc nhập tay, nên số tiết kiệm thực tế có thể cao hơn kế hoạch dự phóng.
 
 ---
 
@@ -242,6 +244,7 @@ POST /demo/time-travel {days};  POST /demo/reset
 - Khoản cố định: thuê nhà 3.500.000 (ngày 5), điện nước 600.000 (ngày 10), điện thoại 150.000 (ngày 15), gym 400.000 (ngày 1).
 - Tủ đồ (đã mua ≥ 2 lần để có chu kỳ học được): dầu gội 650ml (~50 ngày), sữa rửa mặt (~60), kem chống nắng (~45), nước giặt 3.6kg (~35), vitamin tổng hợp (~60), cà phê hạt (~20), **nước hoa 100ml 2.400.000đ (~150 ngày)**, serum 900.000đ (~75).
 - Cố ý để **tháng 02/2027** trùng: nước hoa + serum + kem chống nắng + vitamin hết cùng lúc (cộng Tết) → tháng "nặng".
+- Đây là **dự phóng chi mua lại** trong kế hoạch, không phải giao dịch mua thật được tự tạo khi tua ngày. Muốn kiểm tra kịch bản chi vượt hoặc mua sắm Tết, nhập khoản chi riêng hoặc lưu hóa đơn trong buổi demo.
 - Mục tiêu: **30.000.000đ trong 6 tháng (12/2026 → 05/2027)**.
 - Ngân sách: Ăn vặt 800.000, Mua sắm 1.500.000.
 
@@ -250,9 +253,9 @@ POST /demo/time-travel {days};  POST /demo/reset
 1. **Đăng nhập demo** → Tổng quan: số dư, 2 món sắp hết, tiền nhà sắp đến hạn.
 2. **Chụp hóa đơn siêu thị** (ảnh mẫu) → AI bóc 6 món, gợi ý "dầu gội này khớp món bạn đã có" → Lưu → chu kỳ dầu gội cập nhật từ 50 → 47 ngày (*đã học từ 3 lần mua*).
 3. **Tủ đồ** → mở nước hoa: timeline mua, dự kiến hết 02/2027.
-4. **Kế hoạch tiết kiệm** → biểu đồ: tháng 02/2027 cột tiết kiệm thấp hẳn, 03–04 cao bù lại; click tháng 2 → AI: "Tháng 2 có nước hoa, serum, kem chống nắng cùng đến kỳ mua lại (~3,9 triệu) nên kế hoạch chỉ giữ 2,1 triệu…". Tổng vẫn đúng 30 triệu.
-5. **Kiểm tra trước khi mua**: "Kem chống nắng 450.000đ" → trùng (còn ~20 ngày), vượt ngân sách mua sắm, làm trễ mục tiêu ~4 ngày + lời khuyên AI.
-6. **Tua thời gian +30 ngày** → thông báo nhắc hạn xuất hiện, tháng 12 được chốt, kế hoạch **tái cân bằng v2** (vì tháng 12 chi vượt) → so sánh v1/v2.
+4. **Kế hoạch tiết kiệm** → biểu đồ dự phóng tháng 02/2027 thấp vì nhiều món đến kỳ mua lại; mở tháng 2 để xem chi tiết. AI diễn giải từ số thuật toán đã tính; khi AI không sẵn sàng, UI dùng câu mẫu.
+5. **Kiểm tra trước khi mua**: "Kem chống nắng 450.000đ" → xem cảnh báo trùng món, khoản sắp trả và tác động mục tiêu theo dữ liệu lúc kiểm tra; bấm **Để sau** để không ghi giao dịch. Muốn mồi cache AI, chạy thử sau bước lưu hóa đơn với cùng đầu vào; không giả định cache luôn trúng hoặc phản hồi 0 ms.
+6. **Nhập chi Mua sắm 10.000.000đ rồi tua +30 ngày** từ 02/12/2026 → 01/01/2027. Tài khoản demo tự thêm lương còn thiếu, khoản cố định và chi thường ngày; không nhập lương tháng 12 lần nữa. Tháng 12 được chốt theo **toàn bộ** thu chi thực tế, kế hoạch tái cân bằng và thông báo xuất hiện. Đọc tiến độ, phiên bản và gợi ý cắt giảm theo kết quả màn hình, không dùng số từ kịch bản trước khi có dữ liệu tự tạo.
 7. *(tùy chọn)* Màn hình chi phí mỗi ngày dùng → slide roadmap.
 
 ## 11. Kế hoạch 7 ngày

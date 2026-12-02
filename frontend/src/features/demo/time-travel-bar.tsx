@@ -16,7 +16,9 @@ export function TimeTravelBar() {
   const [message, setMessage] = useState<string | null>(null);
 
   const onDone = (r: TimeTravelResult) => {
-    setMessage(r.newNotifications > 0 ? `${r.newNotifications} thông báo mới` : "Không có thông báo mới");
+    const parts = [r.newNotifications > 0 ? `${r.newNotifications} thông báo mới` : "Không có thông báo mới"];
+    if (r.generatedTransactions > 0) parts.push(`${r.generatedTransactions} giao dịch mẫu`);
+    setMessage(parts.join(" · "));
     // Every screen depends on "today": refetch everything.
     qc.invalidateQueries();
   };

@@ -84,7 +84,7 @@ public class DemoDataSeeder {
         // The daily job of the starting day: items about to run out, rent about to be due.
         int notifications = job.runDay(userId, PersonaData.TODAY);
         savings.create(userId, new CreateGoalRequest(GOAL_NAME, GOAL_AMOUNT, GOAL_MONTHS, GOAL_START));
-        return new Result(PersonaData.TODAY, true, notifications);
+        return new Result(PersonaData.TODAY, true, notifications, 0);
     }
 
     private void record(long userId, Money m) {

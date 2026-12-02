@@ -132,7 +132,8 @@ Nhờ theo dõi vòng đời từng món trong tủ đồ, hệ thống phát hi
    - **Tác động mục tiêu**: Vượt khoản tiền thở tháng 12 (`450.000 − 255.000 = 195.000đ`), làm chậm tiến độ mục tiêu **`~2 ngày`** (`ceil(195.000 / (5.430.000 / 30)) = 2`).
 6. **Tua thời gian `+30 ngày` (`02/12/2026 → 01/01/2027`)**:
    - Khi tua qua ngày `05/12`, `13/12`, `21/12`, `25/12`, job hằng ngày tự sinh các thông báo `RUNOUT_SOON` & `BILL_DUE`.
-   - Để kích hoạt **tái cân bằng v2 do chi vượt tháng 12** (`MVP_SPEC.md` Mục 10 bước 6), trong tháng 12 cần có giao dịch chi phát sinh khiến `actual_amount < planned_amount (5.430.000đ)` (ví dụ ghi thêm khoản mua sắm Giáng Sinh / chi tiêu tháng 12 làm tổng chi tháng 12 > `9.570.000đ`) trước khi chốt tháng vào `01/01/2027`.
+   - Với tài khoản demo, các ngày bị bỏ qua được app tự điền lương ngày `01` (kể cả lương `01/12` còn thiếu trong sao kê), bốn khoản cố định đến hạn và chi hằng ngày theo nhịp chi 09–11/2026 (`DemoDayGenerator`). Không tự tạo hóa đơn, mặt hàng hay khoản mua lại đồ. Nhờ vậy tháng 12 chốt `actual_amount = 8.130.000đ` so với `planned = 5.430.000đ` (dư vì chưa có khoản mua lại nào), kế hoạch lên v2 `MONTH_CLOSED`, không còn "để dành 0đ".
+   - Để kích hoạt **tái cân bằng do chi vượt tháng 12** (`MVP_SPEC.md` Mục 10 bước 6), cần nhập thêm chi sao cho tổng chi tháng 12 > `9.570.000đ`; riêng phần tự tạo đã là khoảng `6.870.000đ`, nên nhập thêm khoảng `3.000.000đ` trở lên là đủ (ví dụ chi Mua sắm Giáng Sinh). Lương tháng 12 nhập tay đủ `15.000.000đ` thì không bị tạo thêm lần nữa.
    - *(Lưu ý: cả 8 sản phẩm chủ lực đều có HSD xa `2027–2029` để không làm lệch dự phóng tái mua Spec 6.4; nếu cần test thêm badge `EXPIRY_SOON`, có thể thêm 1 món ngắn hạn tùy chọn lúc demo).*
 
 ---
