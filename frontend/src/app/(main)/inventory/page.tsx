@@ -3,10 +3,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import clsx from "clsx";
-import { Button, Card } from "@/components/ui";
+import { Button, Card, ErrorText } from "@/components/ui";
 import { inventoryApi, type InventoryItem } from "@/features/inventory/api";
 import { ItemBadges } from "@/features/inventory/item-badges";
-import { formatDate, formatVnd } from "@/lib/format";
+import { SkeletonList } from "@/components/skeleton";
+import { formatDate, formatDaysLeft, formatVnd } from "@/lib/format";
 
 export default function InventoryPage() {
   const items = useQuery({ queryKey: ["inventory"], queryFn: inventoryApi.list });
@@ -24,7 +25,8 @@ export default function InventoryPage() {
           + Thêm đồ mới mua
         </Link>
       </div>
-      {items.isLoading && <p className="text-sm text-zinc-500">Đang tải…</p>}
+      <ErrorText error={items.error} />
+      {items.isLoading && <SkeletonList count={3} lines={3} />}
       {items.data?.length === 0 && <Card className="text-sm text-zinc-500">Tủ đồ trống. Hãy nhập một lần mua đồ dùng.</Card>}
       {[...groups.entries()].map(([category, list]) => (
         <section key={category}>
@@ -43,8 +45,8 @@ export default function InventoryPage() {
 function ItemCard({ item }: { item: InventoryItem }) {
   const qc = useQueryClient();
   const refresh = () => qc.invalidateQueries({ predicate: (q) => ["inventory", "product"].includes(q.queryKey[0] as string) });
-  const finish = useMutation({ mutationFn: () => inventoryApi.finish(item.id), onSuccess: refresh });
-  const discard = useMutation({ mutationFn: () => inventoryApi.discard(item.id), onSuccess: refresh });
+  const finish = useMutation({ mutationFn: () => inventoryApi.finish(item.id), meta: { successMessage: "Đã đánh dấu dùng hết" }, onSuccess: refresh });
+  const discard = useMutation({ mutationFn: () => inventoryApi.discard(item.id), meta: { successMessage: "Đã bỏ món khỏi tủ đồ" }, onSuccess: refresh });
   const warn = item.flags.length > 0;
 
   return (
@@ -58,8 +60,8 @@ function ItemCard({ item }: { item: InventoryItem }) {
       </div>
       <div>
         <div className="mb-1 flex justify-between text-xs text-zinc-500">
-          <span>{item.daysLeft >= 0 ? `Còn ~${item.daysLeft} ngày` : `Quá ${-item.daysLeft} ngày`}</span>
-          <span>Hết ~{formatDate(item.predictedRunoutOn)}</span>
+          <span>{formatDaysLeft(item.daysLeft)}</span>
+          <span>Dự kiến hết {formatDate(item.predictedRunoutOn)}</span>
         </div>
         <div className="h-2 rounded-full bg-zinc-100">
           <div

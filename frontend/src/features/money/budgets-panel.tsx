@@ -11,7 +11,7 @@ import { moneyApi } from "./api";
 export function BudgetsPanel({ month }: { month: string }) {
   const qc = useQueryClient();
   const budgets = useQuery({ queryKey: ["budgets", month], queryFn: () => moneyApi.budgets(month) });
-  const remove = useMutation({ mutationFn: moneyApi.deleteBudget, onSuccess: () => qc.invalidateQueries({ queryKey: ["budgets"] }) });
+  const remove = useMutation({ mutationFn: moneyApi.deleteBudget, meta: { successMessage: "Đã xóa ngân sách" }, onSuccess: () => qc.invalidateQueries({ queryKey: ["budgets"] }) });
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -56,6 +56,7 @@ function BudgetForm({ month }: { month: string }) {
   const [limitAmount, setLimitAmount] = useState(0);
   const save = useMutation({
     mutationFn: moneyApi.upsertBudget,
+    meta: { successMessage: "Đã lưu ngân sách" },
     onSuccess: (data) => {
       setLimitAmount(0);
       qc.setQueryData(["budgets", month], data);

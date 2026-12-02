@@ -1,5 +1,6 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button, Card, Tabs } from "@/components/ui";
@@ -14,7 +15,7 @@ type Tab = "transactions" | "bills" | "budgets";
 
 export default function MoneyPage() {
   const me = useMe();
-  if (!me.data) return <p className="text-sm text-zinc-500">Đang tải…</p>;
+  if (!me.data) return <SkeletonList count={2} lines={2} />;
   return <MoneyView today={me.data.today} />;
 }
 

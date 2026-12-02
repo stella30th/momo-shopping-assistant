@@ -1,5 +1,6 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { useState } from "react";
 import { Tabs } from "@/components/ui";
 import { useMe } from "@/features/auth/use-me";
@@ -27,7 +28,7 @@ export default function AddTransactionPage() {
       />
       {tab === "receipt" && <ReceiptImport />}
       {tab === "csv" && <CsvImport />}
-      {tab === "manual" && (me.data ? <ManualPurchaseForm today={me.data.today} /> : <p className="text-sm text-zinc-500">Đang tải…</p>)}
+      {tab === "manual" && (me.data ? <ManualPurchaseForm today={me.data.today} /> : <SkeletonList count={1} lines={4} />)}
     </div>
   );
 }

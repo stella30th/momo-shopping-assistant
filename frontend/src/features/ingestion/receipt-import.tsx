@@ -93,6 +93,7 @@ export function ReceiptImport() {
       (draft?.total != null && samePayment(purchasedOn, draft.total, bank.occurredOn, bank.amount)));
 
   const confirm = useMutation({
+    meta: { successMessage: "Đã lưu hóa đơn" },
     mutationFn: () =>
       ingestionApi.confirmReceipt(
         draft!.receiptId,

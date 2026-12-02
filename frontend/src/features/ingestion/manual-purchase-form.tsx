@@ -20,6 +20,7 @@ export function ManualPurchaseForm({ today }: { today: string }) {
 
   const save = useMutation({
     mutationFn: ingestionApi.savePurchase,
+    meta: { successMessage: "Đã lưu giao dịch" },
     onSuccess: (res) => {
       setResult(res);
       setRows([emptyRow()]);

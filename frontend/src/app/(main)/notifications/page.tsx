@@ -1,5 +1,6 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import clsx from "clsx";
@@ -11,7 +12,7 @@ export default function NotificationsPage() {
   const qc = useQueryClient();
   const list = useQuery({ queryKey: ["notifications"], queryFn: () => notificationsApi.list() });
   const refresh = () => qc.invalidateQueries({ queryKey: ["notifications"] });
-  const readAll = useMutation({ mutationFn: notificationsApi.readAll, onSuccess: refresh });
+  const readAll = useMutation({ mutationFn: notificationsApi.readAll, meta: { successMessage: "Đã đánh dấu tất cả là đã đọc" }, onSuccess: refresh });
   const unread = list.data?.filter((n) => !n.read).length ?? 0;
 
   return (
@@ -23,7 +24,7 @@ export default function NotificationsPage() {
         </Button>
       </div>
       <ErrorText error={list.error} />
-      {list.isLoading && <p className="text-sm text-zinc-500">Đang tải…</p>}
+      {list.isLoading && <SkeletonList count={4} lines={2} />}
       {list.data?.length === 0 && (
         <Card className="text-sm text-zinc-500">
           Chưa có thông báo. Thử bấm <b>+30 ngày</b> ở thanh trên cùng để xem nhắc hạn.

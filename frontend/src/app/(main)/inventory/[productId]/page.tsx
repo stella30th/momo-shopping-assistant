@@ -1,5 +1,6 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -14,7 +15,7 @@ export default function ProductDetailPage() {
   const product = useQuery({ queryKey: ["product", productId], queryFn: () => inventoryApi.product(Number(productId)) });
   const p = product.data;
 
-  if (product.isLoading) return <p className="text-sm text-zinc-500">Đang tải…</p>;
+  if (product.isLoading) return <SkeletonList count={3} lines={3} />;
   if (!p) return <p className="text-sm text-red-600">Không tìm thấy món.</p>;
 
   return (

@@ -23,7 +23,7 @@ export function explainMonth(m: PlanMonth, all: PlanMonth[]) {
   const slackText = slack > 0 ? ` Sau khi để dành vẫn còn khoảng ${formatVnd(slack)} để xoay xở, như các tháng khác.` : "";
 
   if (m.reorderFc > avgReorder * 1.3 && top.length > 0) {
-    return `${label} có ${top.join(", ")} cùng đến kỳ mua lại (~${formatVnd(m.reorderFc)}), nên kế hoạch chỉ giữ ${formatVnd(
+    return `${label} có ${top.join(", ")} cùng đến kỳ mua lại (khoảng ${formatVnd(m.reorderFc)}), nên kế hoạch chỉ giữ ${formatVnd(
       m.planned,
     )}.${slackText}`;
   }

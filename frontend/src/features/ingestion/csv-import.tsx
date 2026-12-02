@@ -242,6 +242,7 @@ function ReviewStep({
   const receiptMatches = rows.filter((r) => r.receiptMatch).length;
 
   const confirm = useMutation({
+    meta: { successMessage: "Đã nhập giao dịch từ CSV" },
     mutationFn: () =>
       ingestionApi.csvConfirm(
         importable.map((r) => ({

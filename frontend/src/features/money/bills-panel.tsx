@@ -10,7 +10,7 @@ import { moneyApi } from "./api";
 export function BillsPanel() {
   const qc = useQueryClient();
   const bills = useQuery({ queryKey: ["bills"], queryFn: moneyApi.bills });
-  const remove = useMutation({ mutationFn: moneyApi.deleteBill, onSuccess: () => qc.invalidateQueries({ queryKey: ["bills"] }) });
+  const remove = useMutation({ mutationFn: moneyApi.deleteBill, meta: { successMessage: "Đã xóa khoản cố định" }, onSuccess: () => qc.invalidateQueries({ queryKey: ["bills"] }) });
   const total = (bills.data ?? []).filter((b) => b.active).reduce((s, b) => s + b.amount, 0);
 
   return (
@@ -52,6 +52,7 @@ function BillForm() {
   const [categoryCode, setCategoryCode] = useState("HOUSING");
   const create = useMutation({
     mutationFn: moneyApi.createBill,
+    meta: { successMessage: "Đã thêm khoản cố định" },
     onSuccess: () => {
       setName("");
       setAmount(0);

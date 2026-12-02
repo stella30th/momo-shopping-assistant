@@ -110,7 +110,7 @@ export function PurchaseLinesEditor({
                     Gộp với “{r.matchedProductName}”
                   </button>
                 )}
-                {consumable && !r.matchedProductName && r.suggestedCycleDays && <Badge color="brand">Món mới · dùng ~{r.suggestedCycleDays} ngày</Badge>}
+                {consumable && !r.matchedProductName && r.suggestedCycleDays && <Badge color="brand">Món mới · dùng khoảng {r.suggestedCycleDays} ngày</Badge>}
               </div>
               {rows.length > 1 && (
                 <Button type="button" variant="danger" className="px-2 py-1" onClick={() => onChange(rows.filter((x) => x.key !== r.key))}>

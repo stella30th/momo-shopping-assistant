@@ -1,5 +1,6 @@
 "use client";
 
+import { SkeletonList } from "@/components/skeleton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Badge, Button, Card, ErrorText, Field, Input, MoneyInput, Select } from "@/components/ui";
@@ -14,13 +15,18 @@ export function TransactionsPanel({ month, today }: { month: string; today: stri
   const list = useQuery({ queryKey: ["transactions", month], queryFn: () => moneyApi.transactions(month) });
   const remove = useMutation({
     mutationFn: moneyApi.deleteTransaction,
+    meta: { successMessage: "Đã xóa giao dịch" },
     onSuccess: () => qc.invalidateQueries({ predicate: (q) => ["transactions", "summary", "budgets"].includes(q.queryKey[0] as string) }),
   });
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
       <Card className="p-0">
-        {list.isLoading && <p className="p-4 text-sm text-zinc-500">Đang tải…</p>}
+        {list.isLoading && (
+          <div className="p-4">
+            <SkeletonList count={4} lines={1} />
+          </div>
+        )}
         {list.data?.length === 0 && <p className="p-4 text-sm text-zinc-500">Chưa có giao dịch trong tháng này.</p>}
         <ul className="divide-y">
           {list.data?.map((t) => (
@@ -58,6 +64,7 @@ function QuickTransactionForm({ today }: { today: string }) {
 
   const create = useMutation({
     mutationFn: moneyApi.createTransaction,
+    meta: { successMessage: "Đã thêm giao dịch" },
     onSuccess: () => {
       setAmount(0);
       setDescription("");
