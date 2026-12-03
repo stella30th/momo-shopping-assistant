@@ -33,6 +33,9 @@ public final class TransactionDtos {
         }
     }
 
+    /** Month income and expense totals without running-balance aggregation. */
+    public record MonthTotals(long income, long expense) {}
+
     /** Month totals plus the running balance as of "today" (AppClock). */
     public record MonthSummary(String month, long income, long expense, long balance, LocalDate today) {}
 }

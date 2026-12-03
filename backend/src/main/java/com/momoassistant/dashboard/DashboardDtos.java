@@ -15,7 +15,7 @@ public final class DashboardDtos {
      * @param month   first day of the previous month
      * @param saved   actual savings (closed plan month {@code actual}, or {@code max(0, income - expense)})
      * @param planned target planned for that month (only non-null when {@code inPlan} is true)
-     * @param inPlan  true when the previous month was closed inside this savings plan; false when it predates the plan
+     * @param inPlan  true when the previous month belongs to this savings plan; false when it predates the plan
      */
     public record LastMonthProgress(LocalDate month, long saved, Long planned, boolean inPlan) {}
 

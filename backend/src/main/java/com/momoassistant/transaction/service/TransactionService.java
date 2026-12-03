@@ -16,6 +16,7 @@ import com.momoassistant.transaction.domain.TransactionSource;
 import com.momoassistant.transaction.domain.TransactionType;
 import com.momoassistant.transaction.dto.TransactionDtos.CreateTransactionRequest;
 import com.momoassistant.transaction.dto.TransactionDtos.MonthSummary;
+import com.momoassistant.transaction.dto.TransactionDtos.MonthTotals;
 import com.momoassistant.transaction.repository.TransactionRepository;
 import com.momoassistant.user.repository.UserRepository;
 
@@ -64,13 +65,19 @@ public class TransactionService {
     }
 
     @Transactional(readOnly = true)
-    public MonthSummary summary(long userId, YearMonth month) {
-        LocalDate today = clock.today(userId);
+    public MonthTotals monthTotals(long userId, YearMonth month) {
         LocalDate from = month.atDay(1);
         LocalDate to = month.atEndOfMonth();
         long income = transactions.sumAmount(userId, TransactionType.INCOME, from, to);
         long expense = transactions.sumAmount(userId, TransactionType.EXPENSE, from, to);
-        return new MonthSummary(month.toString(), income, expense, balance(userId, today), today);
+        return new MonthTotals(income, expense);
+    }
+
+    @Transactional(readOnly = true)
+    public MonthSummary summary(long userId, YearMonth month) {
+        LocalDate today = clock.today(userId);
+        MonthTotals totals = monthTotals(userId, month);
+        return new MonthSummary(month.toString(), totals.income(), totals.expense(), balance(userId, today), today);
     }
 
     /** Opening balance + all income − all expense up to and including {@code asOf}. */

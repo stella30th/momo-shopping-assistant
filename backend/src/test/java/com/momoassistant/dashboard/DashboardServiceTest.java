@@ -2,6 +2,8 @@ package com.momoassistant.dashboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -21,6 +23,7 @@ import com.momoassistant.savings.dto.SavingsDtos.MonthDto;
 import com.momoassistant.savings.dto.SavingsDtos.PlanDto;
 import com.momoassistant.savings.service.SavingsPlanService;
 import com.momoassistant.transaction.dto.TransactionDtos.MonthSummary;
+import com.momoassistant.transaction.dto.TransactionDtos.MonthTotals;
 import com.momoassistant.transaction.service.TransactionService;
 
 class DashboardServiceTest {
@@ -78,13 +81,42 @@ class DashboardServiceTest {
     }
 
     @Test
+    void lastMonthInsideUnclosedPlanKeepsPlannedTargetAndUsesMonthTotals() {
+        LocalDate today = LocalDate.of(2027, 1, 1);
+        when(clock.today(USER_ID)).thenReturn(today);
+        when(transactions.summary(USER_ID, YearMonth.of(2027, 1)))
+                .thenReturn(new MonthSummary("2027-01", 0, 0, 28_697_000, today));
+        when(transactions.monthTotals(USER_ID, YearMonth.of(2026, 12)))
+                .thenReturn(new MonthTotals(15_000_000, 10_000_000));
+
+        GoalDto goal = new GoalDto(10L, "Nhật Bản", 30_000_000, LocalDate.of(2026, 12, 1), 6,
+                SavingsGoal.Status.ACTIVE, 2);
+        MonthDto decStillOpen = new MonthDto(LocalDate.of(2026, 12, 1), 15_000_000, 4_650_000, 2_600_000, 1_315_000,
+                750_000, 5_685_000, 5_430_000, null, null, List.of());
+        MonthDto janOpen = new MonthDto(LocalDate.of(2027, 1, 1), 15_000_000, 4_650_000, 2_600_000, 815_000,
+                750_000, 6_185_000, 5_960_000, null, null, List.of());
+        when(savings.list(USER_ID)).thenReturn(List.of(goal));
+        when(savings.plan(USER_ID, 10L, null))
+                .thenReturn(new PlanDto(goal, 2, List.of(), List.of(decStillOpen, janOpen), 30_000_000, 0,
+                        true, 0, null));
+
+        var dto = service.get(USER_ID);
+        assertThat(dto.goal().lastMonth()).isNotNull();
+        assertThat(dto.goal().lastMonth().inPlan()).isTrue();
+        assertThat(dto.goal().lastMonth().month()).isEqualTo(LocalDate.of(2026, 12, 1));
+        assertThat(dto.goal().lastMonth().saved()).isEqualTo(5_000_000);
+        assertThat(dto.goal().lastMonth().planned()).isEqualTo(5_430_000);
+        verify(transactions, never()).summary(USER_ID, YearMonth.of(2026, 12));
+    }
+
+    @Test
     void lastMonthBeforePlanStartFallsBackToPreviousMonthSurplus() {
         LocalDate today = LocalDate.of(2026, 12, 2);
         when(clock.today(USER_ID)).thenReturn(today);
         when(transactions.summary(USER_ID, YearMonth.of(2026, 12)))
                 .thenReturn(new MonthSummary("2026-12", 0, 0, 24_190_000, today));
-        when(transactions.summary(USER_ID, YearMonth.of(2026, 11)))
-                .thenReturn(new MonthSummary("2026-11", 15_000_000, 9_230_000, 24_190_000, today));
+        when(transactions.monthTotals(USER_ID, YearMonth.of(2026, 11)))
+                .thenReturn(new MonthTotals(15_000_000, 9_230_000));
 
         GoalDto goal = new GoalDto(10L, "Nhật Bản", 30_000_000, LocalDate.of(2026, 12, 1), 6,
                 SavingsGoal.Status.ACTIVE, 1);
@@ -101,6 +133,7 @@ class DashboardServiceTest {
         assertThat(dto.goal().lastMonth().month()).isEqualTo(LocalDate.of(2026, 11, 1));
         assertThat(dto.goal().lastMonth().saved()).isEqualTo(5_770_000);
         assertThat(dto.goal().lastMonth().planned()).isNull();
+        verify(transactions, never()).summary(USER_ID, YearMonth.of(2026, 11));
     }
 
     @Test
@@ -109,8 +142,8 @@ class DashboardServiceTest {
         when(clock.today(USER_ID)).thenReturn(today);
         when(transactions.summary(USER_ID, YearMonth.of(2026, 12)))
                 .thenReturn(new MonthSummary("2026-12", 0, 0, 0, today));
-        when(transactions.summary(USER_ID, YearMonth.of(2026, 11)))
-                .thenReturn(new MonthSummary("2026-11", 0, 0, 0, today));
+        when(transactions.monthTotals(USER_ID, YearMonth.of(2026, 11)))
+                .thenReturn(new MonthTotals(0, 0));
 
         GoalDto goal = new GoalDto(10L, "Quỹ mới", 10_000_000, LocalDate.of(2026, 12, 1), 5,
                 SavingsGoal.Status.ACTIVE, 1);

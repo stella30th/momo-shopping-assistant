@@ -26,6 +26,7 @@ import com.momoassistant.savings.dto.SavingsDtos.MonthDto;
 import com.momoassistant.savings.dto.SavingsDtos.PlanDto;
 import com.momoassistant.savings.service.SavingsPlanService;
 import com.momoassistant.transaction.dto.TransactionDtos.MonthSummary;
+import com.momoassistant.transaction.dto.TransactionDtos.MonthTotals;
 import com.momoassistant.transaction.service.TransactionService;
 
 import lombok.RequiredArgsConstructor;
@@ -75,19 +76,25 @@ public class DashboardService {
     }
 
     private LastMonthProgress lastMonth(long userId, YearMonth prev, PlanDto plan) {
-        var closed = plan.months().stream()
-                .filter(m -> YearMonth.from(m.month()).equals(prev) && m.actual() != null)
+        var inPlan = plan.months().stream()
+                .filter(m -> YearMonth.from(m.month()).equals(prev))
                 .findFirst();
-        if (closed.isPresent()) {
-            MonthDto row = closed.get();
-            return new LastMonthProgress(row.month(), row.actual(), row.planned(), true);
+        if (inPlan.isPresent()) {
+            MonthDto row = inPlan.get();
+            long saved = row.actual() != null
+                    ? row.actual()
+                    : surplus(transactions.monthTotals(userId, prev));
+            return new LastMonthProgress(row.month(), saved, row.planned(), true);
         }
-        MonthSummary prevSummary = transactions.summary(userId, prev);
-        if (prevSummary.income() == 0 && prevSummary.expense() == 0) {
+        MonthTotals prevTotals = transactions.monthTotals(userId, prev);
+        if (prevTotals.income() == 0 && prevTotals.expense() == 0) {
             return null;
         }
-        return new LastMonthProgress(prev.atDay(1), Math.max(0, prevSummary.income() - prevSummary.expense()),
-                null, false);
+        return new LastMonthProgress(prev.atDay(1), surplus(prevTotals), null, false);
+    }
+
+    private static long surplus(MonthTotals totals) {
+        return Math.max(0, totals.income() - totals.expense());
     }
 
     private List<SoonItem> itemsSoon(long userId, LocalDate today) {
