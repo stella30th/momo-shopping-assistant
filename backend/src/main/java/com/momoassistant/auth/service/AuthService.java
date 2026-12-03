@@ -3,6 +3,7 @@ package com.momoassistant.auth.service;
 import java.util.UUID;
 
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,14 @@ public class AuthService {
         if (req.email().equalsIgnoreCase(props.demo().email()) || users.existsByEmailIgnoreCase(req.email())) {
             throw new BusinessException("EMAIL_TAKEN", "Email đã được sử dụng", HttpStatus.CONFLICT);
         }
-        User user = users.save(new User(req.email().toLowerCase(), passwordEncoder.encode(req.password()), req.displayName()));
+        User user;
+        try {
+            // The ids are IDENTITY, so this inserts right away. Two people registering the same address at the same
+            // moment both pass the check above; the unique index lets one in, and the other is told so here (not a 500).
+            user = users.save(new User(req.email().toLowerCase(), passwordEncoder.encode(req.password()), req.displayName()));
+        } catch (DataIntegrityViolationException e) {
+            throw new BusinessException("EMAIL_TAKEN", "Email đã được sử dụng", HttpStatus.CONFLICT);
+        }
         return toResponse(user);
     }
 

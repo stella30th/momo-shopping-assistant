@@ -14,7 +14,7 @@ Vấn đề: lương và chi tiêu hằng ngày thì ổn định, nhưng mỹ p
 |---|---|
 | Link sản phẩm | https://momo-assistant-system.vercel.app |
 | Tài khoản dùng thử | Bấm nút **"Vào tài khoản demo"** ở màn hình đăng nhập, không cần mật khẩu. Hệ thống tự nạp nhân vật mẫu *Linh* (dữ liệu 08–11/2026, ngày ứng dụng đặt ở 02/12/2026). |
-| Nếu muốn đăng nhập tay | Điền email/mật khẩu  |
+| Nếu muốn dùng tài khoản riêng | Ở màn hình đăng nhập, chọn **"Tạo tài khoản"** rồi nhập họ tên, email và mật khẩu. Có thể nhập số dư hiện có làm số dư đầu kỳ; bỏ trống thì bắt đầu từ 0. Đăng ký xong sẽ vào ứng dụng. Các lần sau đăng nhập bằng email/mật khẩu đã tạo. |
 | Thời hạn duy trì | Sản phẩm sẽ được giữ hoạt động đến hết ngày Techday (11/12/2026).|
 
 
@@ -61,7 +61,7 @@ docker compose up --build
 
 - Frontend: http://localhost:3000
 - Backend: http://localhost:8080 (health: `/actuator/health`)
-- Mở frontend, bấm **"Vào tài khoản demo"**.
+- Mở frontend, bấm **"Vào tài khoản demo"** hoặc **"Tạo tài khoản"** để dùng tài khoản riêng.
 
 ### Chạy local để dev
 
@@ -98,7 +98,7 @@ Bấm **"Vào tài khoản demo"**: backend xóa dữ liệu của tài khoản 
 - Chỉ nạp **đầu vào** (giao dịch, lịch sử mua, khoản cố định, ngân sách). Chu kỳ học được, ngày hết dự kiến, thông báo và kế hoạch tiết kiệm do chính các thuật toán tính ra.
 - Tài khoản demo có nhãn **Dữ liệu mẫu**, nút **Nạp lại dữ liệu mẫu** và nút **Về ngày gốc**.
 - Khi tài khoản demo tua ngày (+1 / +7 / +30), các ngày bị bỏ qua được tự điền lương, khoản cố định đến hạn và chi tiêu hằng ngày theo nhịp chi của Linh, để kế hoạch tiết kiệm chốt tháng được. Tua lại cùng khoảng ngày không tạo bản ghi trùng. Không tự tạo hóa đơn hay mặt hàng. Mỗi ngày được xử lý trọn gói (giao dịch, job hằng ngày, rồi mới dời ngày ảo), nên tua lỗi giữa chừng thì ngày ảo dừng ở ngày cuối thành công và lần tua sau làm tiếp. Khoản cố định thêm sau ngày đến hạn của tháng hiện tại chỉ bắt đầu từ kỳ kế tiếp (cột `last_settled_month`, migration V4).
-- Tài khoản thật không bị ảnh hưởng: đăng ký mới luôn bắt đầu từ trống; `POST /api/demo/reset` trả 403 với tài khoản không phải demo.
+- Tài khoản riêng mới không có giao dịch, tủ đồ hay kế hoạch mẫu; số dư đầu kỳ là số người dùng nhập khi đăng ký (mặc định 0). `POST /api/demo/reset` trả 403 với tài khoản không phải demo.
 
 ---
 
@@ -173,7 +173,7 @@ backend/src/main/java/com/momoassistant/
 backend/src/main/resources/db/migration/   Flyway
 
 frontend/src/
-  app/(auth)/login        app/(main)/<màn hình>
+  app/(auth)/login|register   app/(main)/<màn hình>
   components/  features/<module>/  lib/
 ```
 

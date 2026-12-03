@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loginUrl, safeNext } from "./auth-redirect";
+import { authPageUrl, loginUrl, safeNext } from "./auth-redirect";
 
 describe("loginUrl", () => {
   it("remembers the page the visitor asked for", () => {
@@ -36,5 +36,24 @@ describe("safeNext", () => {
   it("never loops back to the login page", () => {
     expect(safeNext("/login")).toBe("/dashboard");
     expect(safeNext("/login?next=/x")).toBe("/dashboard");
+  });
+});
+
+describe("register page", () => {
+  it("is never a place to go back to after signing in", () => {
+    expect(safeNext("/register")).toBe("/dashboard");
+    expect(safeNext("/register?next=/x")).toBe("/dashboard");
+  });
+
+  it("is linked with and without the page the visitor asked for", () => {
+    expect(authPageUrl("register", "/inventory/77")).toBe("/register?next=%2Finventory%2F77");
+    expect(authPageUrl("login", "/savings")).toBe("/login?next=%2Fsavings");
+    expect(authPageUrl("login", null)).toBe("/login");
+  });
+
+  it("drops an unsafe next page from the link", () => {
+    expect(authPageUrl("register", "https://evil.example")).toBe("/register");
+    expect(authPageUrl("login", "//evil.example")).toBe("/login");
+    expect(authPageUrl("login", "/register")).toBe("/login");
   });
 });

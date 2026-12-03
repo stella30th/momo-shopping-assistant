@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Input, PasswordInput } from "@/components/ui";
 import { authApi, type AuthResponse } from "@/features/auth/api";
-import { safeNext } from "@/lib/auth-redirect";
+import { authPageUrl, safeNext } from "@/lib/auth-redirect";
 import { setToken } from "@/lib/auth-storage";
 
 export default function LoginPage() {
@@ -12,6 +14,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [next, setNext] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNext(new URLSearchParams(window.location.search).get("next"));
+  }, []);
 
   async function run(fn: () => Promise<AuthResponse>) {
     setLoading(true);
@@ -41,17 +48,15 @@ export default function LoginPage() {
             run(() => authApi.login(email, password));
           }}
         >
-          <input
-            className="w-full rounded-lg border px-3 py-2"
+          <Input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <input
-            className="w-full rounded-lg border px-3 py-2"
-            type="password"
+          <PasswordInput
+            autoComplete="current-password"
             placeholder="Mật khẩu"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -70,6 +75,13 @@ export default function LoginPage() {
         >
           Vào tài khoản demo
         </button>
+
+        <p className="mt-4 text-center text-sm text-zinc-500">
+          Chưa có tài khoản?{" "}
+          <Link href={authPageUrl("register", next)} className="font-medium text-brand hover:underline">
+            Tạo tài khoản
+          </Link>
+        </p>
       </div>
     </main>
   );
