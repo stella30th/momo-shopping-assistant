@@ -1,26 +1,17 @@
-# Kịch bản Video Demo 3 Phút (One-Take · Chuẩn số liệu tuyệt đối)
+# Kịch bản demo 3 phút
 
-> Phiên bản rút gọn **đúng 3 phút (180 giây)**, thiết kế để **quay liền một mạch từ đầu đến cuối (One-Take)**: mọi thao tác ở bước trước (kể cả việc lưu hóa đơn `493.000đ`) đều đã được cộng trừ chính xác vào số dư và kết quả thuật toán của tất cả các bước sau.
-> Tổng lời thuyết minh: **~390 từ** (~130 từ/phút — tốc độ đọc tự nhiên, rõ chữ, có câu dẫn nối mạch giữa các cảnh).
+Quay một mạch, mục tiêu **2:50** để chừa thời gian cho tải trang và phản hồi AI. Bắt đầu từ tài khoản demo vừa nạp lại, ngày ứng dụng **02/12/2026**. Các khoản thu chi được tạo khi tua ngày chỉ dành cho tài khoản demo; hóa đơn và mặt hàng vẫn phải được người dùng nhập hoặc quét.
 
----
+## Chuẩn bị và chạy thử
 
-## 0. Checklist chuẩn bị trước khi bấm máy quay (2 phút)
+1. Mở bản sẽ quay, kiểm tra backend và Gemini hoạt động. Đặt sẵn ảnh `docs/samples/receipts/Supermarket&Convenient_Store/synthetic_coopmart_persona_linh.jpg` và tên `Kem chống nắng La Roche-Posay Anthelios 50ml` để dán nhanh.
+2. **Chạy thử theo đúng thứ tự quay:** vào tài khoản demo → đọc **và lưu** hóa đơn → mở Tủ đồ và Kế hoạch tiết kiệm → Kiểm tra trước khi mua với giá `450000`, danh mục **Mỹ phẩm & skincare** → nhập khoản chi 10 triệu → bấm `+30 ngày`. Ghi lại nhãn, số tiền và thời gian phản hồi thực tế trên bản sẽ quay.
+3. Bấm **Nạp lại dữ liệu mẫu**, rồi đăng xuất để quay lại màn hình đầu. Chạy lại trên **cùng tiến trình backend** nếu muốn tận dụng cache AI. Cache phụ thuộc chính xác vào dữ liệu đầu vào; kết quả quét hóa đơn hoặc dữ liệu thay đổi có thể làm cache không khớp. **Không hứa phản hồi 0 ms hay chắc chắn có nhãn “Lời khuyên do AI viết”.** Nếu AI không sẵn sàng, ứng dụng có lời khuyên mẫu; lời thoại chỉ nói “ứng dụng gợi ý”.
+4. Kiểm tra số trong bảng dưới với bản chạy thử. Nếu khác, đọc số đang hiện trên màn hình; không đọc một con số cũ thuộc trạng thái dữ liệu khác.
 
-1. **Chạy Docker local** (`docker compose up --build`), đợi `http://localhost:8080/actuator/health` báo `UP` *(dùng PostgreSQL local trong Docker để nút `+30 ngày` chạy dưới `0,5 giây`)*.
-2. **Mồi sẵn Cache AI (Rất quan trọng):**
-   - Trước khi quay thật, bấm **Vào tài khoản demo** → chạy thử qua bước mở **Kế hoạch tiết kiệm** (tháng `02/2027`) và bước **Kiểm tra trước khi mua** (`Kem chống nắng La Roche-Posay Anthelios 50ml`, `450000`, `Mỹ phẩm & skincare`) → sau đó bấm **Nạp lại dữ liệu mẫu** (hoặc đăng xuất ra màn hình Login).
-   - Nhờ vậy `AdviceWriter.cache` trên RAM đã lưu sẵn câu trả lời hợp lệ của Gemini: lúc quay thật phản hồi tức thì (`0ms`) và chắc chắn 100% hiện nhãn *"Lời khuyên do AI viết"*.
-3. **Copy sẵn vào Clipboard (`Ctrl+C`):**
-   `Kem chống nắng La Roche-Posay Anthelios 50ml` *(để ở Cảnh 4 chỉ cần `Ctrl+V`)*.
-4. **Để sẵn file ảnh hóa đơn ngoài Desktop:**
-   `docs/samples/receipts/Supermarket&Convenient_Store/synthetic_coopmart_persona_linh.jpg`
+## Kịch bản quay
 
----
-
-## 1. Kịch bản chi tiết từng giây (`0:00 → 3:00`)
-
-| Thời lượng | Màn hình & Thao tác chuẩn | Con số CHÍNH XÁC sẽ hiện trên màn hình | Lời thuyết minh (Liên kết xuyên suốt) |
+| Thời gian | Thao tác | Điều cần chỉ trên màn hình | Lời thoại gợi ý |
 |---|---|---|---|
 | **Cảnh 1**<br>`0:00 – 0:25`<br>*(25 giây)* | **Đăng nhập → Tổng quan (`/dashboard`)**<br>1. Bấm **Vào tài khoản demo**.<br>2. Rê chuột lần lượt qua: Số dư → Thẻ *Sắp hết* → Thẻ *Khoản sắp trả* → Thẻ *Mục tiêu*. | • Ngày ứng dụng: **`02/12/2026 (ảo)`**<br>• Số dư: **`24.190.000 đ`**<br>• Sắp hết (trong 7 ngày): **2 món**, đều còn **`3 ngày`** (`05/12/2026`): *Dầu gội TRESemmé 650ml* & *Vitamin Blackmores*<br>• Khoản sắp phải trả: *Tiền thuê nhà* **`3.500.000 đ`** (`05/12 còn 3 ngày`)<br>• Mục tiêu: **`0 đ / 30.000.000 đ`**, tháng `12/2026` kế hoạch **`5.430.000 đ`** | *"Đây là Linh — lương 15 triệu mỗi tháng, chi sinh hoạt rất đều nhưng hay hụt tiền vì mỹ phẩm, đồ dùng đắt tiền hết cùng một lúc. Ứng dụng của chúng tôi giải bài toán này bằng cách gắn quản lý tiền với **vòng đời đồ dùng**. Ngay tại Tổng quan ngày 02/12, Linh có số dư **24.190.000 đồng**, biết trước tiền nhà **3.500.000 đồng** và 2 món dầu gội, vitamin sẽ cùng chạm hạn sau **3 ngày**."* |
 | **Cảnh 2**<br>`0:25 – 1:00`<br>*(35 giây)* | **Thêm giao dịch (`/add` → Ảnh hóa đơn)**<br>1. Bấm **Chọn ảnh có sẵn** → chọn ảnh hóa đơn Co.opmart → bấm **Đọc hóa đơn**.<br>2. Chỉ vào nhãn xanh ở Món 1 → bấm **Lưu hóa đơn**.<br>3. Chỉ thẻ kết quả vừa lưu. | • Trước khi lưu: Ngày mua **`29/11/2026`**, **6 món**, tổng **`493.000 đ`**. Món 1 gắn nhãn xanh: **`Khớp món trong tủ · chu kỳ 50 ngày`** (`175.000 đ`).<br>• Sau khi bấm **Lưu hóa đơn**: Đã lưu **`493.000 đ`** (6 giao dịch) → Số dư tài khoản tự giảm còn **`23.697.000 đ`**. Dầu gội tính khoảng cách `16/10 → 29/11 = 44 ngày`, cập nhật chu kỳ **`50 → 47 ngày`**, dự kiến hết mới **`15/01/2027`**. | *"Thấy dầu gội sắp hết, Linh đi siêu thị mua sẵn và chụp hóa đơn. AI bóc tách đủ **6 món**, tổng **493.000 đồng**, và tự nhận ra chai TRESemmé khớp món đang có trong tủ với chu kỳ **50 ngày**. Ngay khi bấm Lưu, từ khoảng cách **44 ngày** thực tế, thuật toán EWMA cập nhật chu kỳ xuống **47 ngày** qua 3 lần mua, đồng thời dời ngày hết sang **15/01/2027**."* |
@@ -32,16 +23,12 @@
 
 ## 2. Bảng đối chiếu công thức (Chứng minh mọi con số trên màn hình)
 
-Để bạn hoàn toàn yên tâm trước khi bấm nút hoặc trả lời giám khảo vì sao màn hình ra đúng con số đó:
+## Kiểm tra số liệu trước khi quay
 
-| Thao tác trên UI | Công thức Backend thực thi | Kết quả hiện trên màn hình |
-|---|---|---|
-| **1. Đăng nhập Demo** (`02/12/2026`) | `1.850.000 (đầu kỳ) + 60.000.000 (thu 4T) − 37.660.000 (chi 4T)` | Số dư = **`24.190.000 đ`** |
-| **2. Lưu hóa đơn Co.opmart** (`29/11/2026`) | `175k + 119k + 42k + 32k×2 + 55k + 38k = 493.000 đ`<br>Số dư mới = `24.190.000 − 493.000` | Đã lưu **`493.000 đ`**<br>Số dư mới = **`23.697.000 đ`** |
-| **3. Học chu kỳ Dầu gội TRESemmé** | Khoảng cách: `29/11/2026 − 16/10/2026 = 44 ngày`<br>`EWMA = round(0.5 × 44 + 0.5 × 50) = 47 ngày`<br>Ngày hết = `29/11/2026 + 47 ngày` | Chu kỳ: **`50 → 47 ngày`**<br>Dự kiến hết: **`15/01/2027`** |
-| **4. Tháng nặng `02/2027` (`v1`)** | Tái mua = `2.400k (Nước hoa) + 900k (Serum) + 450k (KCN) + 350k (Vitamin) + 145k (Cà phê)`<br>`capacity = 15M − 4,65M − 2,6M − 4,245M − 750k (đệm 5%) = 2.755.000 đ`<br>Water-filling chừa `λ ≈ 255.000 đ` | Tái mua = **`4.245.000 đ`**<br>Khả năng = **`2.755.000 đ`**<br>Kế hoạch cất = **`2.500.000 đ`** |
-| **5. Kiểm tra Kem chống nắng `450.000 đ`** | • Vòng đời còn lại: `(21/12 − 02/12) / (21/12 − 06/11) = 19 / 45 = 42.2%`<br>• Số dư sau mua: `23.697.000 − 450.000`<br>• Vượt tiền thở tháng 12: `450.000 − (5.685.000 − 5.430.000) = 450.000 − 255.000`<br>• Trễ mục tiêu: `ceil(195.000 / (5.430.000 / 30)) = ceil(195.000 / 181.000)` | • Còn **`42%`** (**`19 ngày`**)<br>• Còn **`23.247.000 đ`**<br>• Vượt **`195.000 đ`**<br>• Trễ **`2 ngày`** · Nhãn **`Nên để sau`** |
-| **6. Nhập Lương `15M` + Chi Mua sắm `10M`** | • Số dư = `23.697.000 + 15.000.000 − 10.000.000`<br>• Vượt ngân sách `SHOPPING`: `10.000.000 − 1.500.000`<br>• Trần chi cho phép tháng 12 (`v1`): `15.000.000 − 5.430.000 = 9.570.000 đ`<br>• Mức còn giữ được (`v2` & `v3`): `15.000.000 − 10.000.000` | • Số dư = **`28.697.000 đ`**<br>• Vượt ngân sách **`8.500.000 đ`**<br>• Vượt dự kiến **`9.570.000 đ`**<br>• Chốt tháng 12 = **`5.000.000 đ`** (**`17%`**) |
-| **7. Gợi ý cắt giảm tại `01/01/2027`** *(còn 5 tháng = `151 ngày`)* | • `SHOPPING` TB 3T (`10/2026..12/2026`): `(540k + 1.120k + 10.000k) / 3 = 3.886.666 đ` → cắt `20%` = `777.333 đ/tháng` × `5 tháng`<br>• Nước hoa (`150 → 180 ngày`): `floor(151/150) − floor(151/180) = 1 − 0 = 1 lần`<br>• Serum (`75 → 90 ngày`): `floor(151/75) − floor(151/90) = 2 − 1 = 1 lần` | • Mua sắm: **`+3.886.665 đ`**<br>• Nước hoa: **`+2.400.000 đ`**<br>• Serum: **`+900.000 đ`** |
+- **Cảnh 1–4:** ảnh hóa đơn ghi ngày **29/11/2026**, nên khoản 493.000đ khi lưu ảnh hưởng số dư và dữ liệu tháng 11, không phải chi tháng 12. Các số sau khi quét có thể phụ thuộc vào bản review được xác nhận; dùng đúng số màn hình vừa tạo.
+- **Cảnh 5:** chỉ nhập **10 triệu chi**. Khi tua từ **02/12/2026** thêm 30 ngày, ngày ứng dụng là **01/01/2027**. Bộ tạo dữ liệu demo tự thêm lương còn thiếu, khoản cố định đến hạn và chi hằng ngày; lương tháng 12 không cần nhập lại. Theo mẫu hiện tại, trước khoản mua sắm thêm, tháng 12 để dành khoảng **8,13 triệu**; thêm 10 triệu chi khiến tiền thực để dành của tháng 12 được kẹp ở **0đ**. Xác nhận con số và các phiên bản kế hoạch trên bản chạy thật trước khi đọc thành lời.
+- **Nếu tua tiếp các tháng:** ngày hết và chi tái mua vẫn là **dự báo**; ứng dụng không tự ghi khoản mua lại đồ dùng. Tiền thực để dành mỗi tháng được tính từ khoản thu trừ khoản chi đã ghi (tối thiểu 0đ). Vì các lần mua dự báo chưa phát sinh thành giao dịch, Linh có thể đạt mục tiêu sớm hơn lịch dự kiến. Khi thuyết minh, đọc tiến độ đang hiện trên màn hình và nói rõ lý do này; không khẳng định kế hoạch ban đầu đã dự đoán đúng ngày về đích thực tế.
+- Không dùng lại các mốc **5 triệu đã để dành**, **17% tiến độ**, số tiền gợi ý cắt giảm hay thứ tự phiên bản từ kịch bản cũ. Chúng được tính khi **chưa** có dữ liệu tự tạo qua ngày.
+- **Về ngày gốc** chỉ đưa đồng hồ về 02/12, vẫn giữ giao dịch đã tạo. Để quay lại từ đầu, bấm **Nạp lại dữ liệu mẫu**.
 
-> **Lưu ý duy nhất về 1 con số phụ ở Cảnh 5:** Tổng tiền thiếu (`shortfall`) của `v3` trên thanh màu vàng phụ thuộc nhẹ (`±100k–200k` quanh mốc `~14–15 triệu`) vào việc ở Cảnh 2 Gemini gợi ý chu kỳ bao nhiêu ngày cho 4 món mới trên hóa đơn Co.opmart (`Sữa tắm Dove`, `Sunlight`, `Bánh Cosy`, `Cà phê G7`). Vì vậy trong lời thoại Cảnh 5, chúng ta đọc các mốc **cố định bất biến 100%** (`10.000.000 đ`, `9.570.000 đ`, `5.000.000 đ`, `3.886.665 đ`, `2.400.000 đ`) — đảm bảo quay bao nhiêu lần cũng khớp từng đồng!
+Nếu phản hồi AI hoặc thao tác chậm, quay từng đoạn rồi ghép; kiểm tra file MP4 cuối cùng **dưới 3:00**.

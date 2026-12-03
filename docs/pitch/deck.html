@@ -16,7 +16,7 @@ html,body{background:#d8d2d6}
 body{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slide{width:1920px;height:1080px;background:var(--bg);position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:72px 96px}
 .slide:last-child{page-break-after:auto;break-after:auto}
-@media screen{.slide{margin:24px auto}}
+@media screen{.slide{margin:24px auto;zoom:var(--z,1)}}
 .num{position:absolute;right:96px;bottom:44px;font-size:22px;color:var(--grey);font-weight:500}
 .foot{position:absolute;left:96px;bottom:44px;font-size:22px;color:var(--grey)}
 h1{font-size:64px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
@@ -40,35 +40,34 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
 <!-- 1. BÌA -->
 <section class="slide" style="padding:0;background:#fff">
   <div style="position:absolute;left:0;top:0;bottom:0;width:760px;background:var(--mag);color:#fff;padding:96px 80px">
-    <div style="font-size:24px;font-weight:700;letter-spacing:2px;opacity:.85">MOMO TECH CONTEST 2026 · CHUNG KẾT</div>
+    <div style="font-size:24px;font-weight:700;letter-spacing:2px;opacity:.85">MOMO TECH CONTEST 2026</div>
     <h1 style="font-size:92px;margin-top:230px;line-height:1.05">Trợ lý<br>tủ đồ</h1>
     <p style="font-size:38px;line-height:1.35;margin-top:44px;font-weight:500">Biết trước món nào sắp hết, để tiền luôn đủ khi đến kỳ mua lại.</p>
     <div style="position:absolute;left:80px;bottom:80px;font-size:24px;opacity:.9">Đội WENEEDJOB</div>
   </div>
-  <div class="shot" style="position:absolute;left:830px;top:110px;width:1130px;border-radius:18px 0 0 18px;border-right:none">
+  <div class="shot" style="position:absolute;left:830px;top:130px;width:1010px">
     <img src="assets/dashboard.png" style="margin-left:0">
   </div>
-  <div style="position:absolute;left:830px;bottom:52px;font-size:22px;color:var(--grey)">Ảnh chụp sản phẩm đang chạy · dữ liệu mẫu của nhân vật Linh</div>
 </section>
 
 <!-- 2. VẤN ĐỀ -->
 <section class="slide">
   <div class="kicker">Vấn đề · câu chuyện của Linh</div>
-  <h2>Tháng 2/2027, 5 món cùng hết một lúc. Chia đều 5 triệu mỗi tháng sẽ hụt <em>2,2 triệu</em>.</h2>
+  <h2>Tháng 2/2027, 5 món cùng đến kỳ mua lại. Chia đều 5 triệu mỗi tháng sẽ hụt <em>2,2 triệu</em>.</h2>
 
   <div style="display:flex;gap:70px;margin-top:56px;align-items:flex-start">
     <!-- timeline -->
-    <div style="width:690px">
+    <div style="width:780px">
       <div class="small" style="margin-bottom:18px;font-weight:600">Món đến kỳ mua lại trong tháng 2</div>
       <div id="tl"></div>
       <div style="margin-top:16px;padding-top:16px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;font-size:36px;font-weight:800">
-        <span>Tổng chi tái mua</span><span style="color:var(--amber)">4.245.000đ</span>
+        <span>Tổng chi tái mua</span><span style="color:#B45309">4.245.000đ</span>
       </div>
     </div>
     <!-- waterfall -->
-    <div style="flex:1">
+    <div style="flex:1;margin-left:-20px">
       <div class="small" style="margin-bottom:18px;font-weight:600">Tiền Linh còn lại để dành trong tháng 2 (đồng)</div>
-      <svg id="wf" width="920" height="560" viewBox="0 0 920 560"></svg>
+      <svg id="wf" width="900" height="580" viewBox="-70 0 1000 580"></svg>
     </div>
   </div>
   <div class="foot">Dữ liệu demo giả lập: Linh, 24 tuổi, lương 15 triệu. 5 triệu = 30 triệu ÷ 6 tháng.</div>
@@ -79,8 +78,8 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
 <section class="slide">
   <div class="kicker">Giải pháp</div>
   <h2>Một tờ hóa đơn đi qua 5 bước để trở thành một quyết định mua sắm đúng lúc.</h2>
-  <div id="flow" style="margin-top:110px;display:flex;align-items:stretch;gap:0"></div>
-  <div style="margin-top:70px;display:flex;gap:40px;font-size:26px;align-items:center">
+  <div id="flow" style="margin-top:130px;display:flex;align-items:stretch;gap:0"></div>
+  <div style="margin-top:60px;display:flex;gap:40px;font-size:28px;align-items:center">
     <span><span class="chip ai">AI</span>&nbsp; đọc ảnh, phân loại, diễn giải bằng lời</span>
     <span><span class="chip al">Thuật toán</span>&nbsp; tính chu kỳ, ngày hết, số tiền</span>
   </div>
@@ -92,22 +91,21 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
   <div class="kicker">Bước 1–2 · Hóa đơn và tủ đồ</div>
   <h2>Chụp một hóa đơn siêu thị, 6 món vào tủ đồ, món nào đã có thì tự nhận ra.</h2>
   <div style="display:flex;gap:50px;margin-top:44px;align-items:flex-start">
-    <div class="shot" style="width:1180px">
+    <div class="shot" style="width:1220px">
       <img src="assets/receipt_top.png">
       <div class="box" style="left:.3%;top:.8%;width:24.6%;height:91%"></div><div class="tag" style="left:23%;top:2%">1</div>
       <div class="box" style="left:64%;top:45.5%;width:20.5%;height:9%"></div><div class="tag" style="left:84%;top:36%">2</div>
     </div>
-    <div class="shot" style="width:540px">
-      <img src="assets/inventory_top.png">
-      <div class="box" style="left:22%;top:62%;width:26.5%;height:10%"></div><div class="tag" style="left:47%;top:52%">3</div>
+    <div class="shot" style="width:460px;margin-top:70px">
+      <img src="assets/card_shampoo.png">
+      <div class="box" style="left:3.5%;top:55%;width:29%;height:14%"></div><div class="tag" style="left:34%;top:54%">3</div>
     </div>
   </div>
-  <div style="display:flex;gap:44px;margin-top:40px">
-    <div class="note" style="width:540px"><b>1</b> · AI đọc ảnh, tách tên món, giá, ngày. Bạn xem lại rồi mới lưu.</div>
-    <div class="note" style="width:540px"><b>2</b> · “Khớp món trong tủ · chu kỳ 50 ngày”: dầu gội đã có sẵn.</div>
-    <div class="note" style="width:540px"><b>3</b> · Mỗi món có ngày hết dự kiến và nhãn “chu kỳ đã học”.</div>
+  <div style="display:flex;gap:44px;margin-top:64px">
+    <div class="note" style="width:540px;font-size:31px"><b>1</b> · AI đọc ảnh, tách tên món, giá, ngày. Bạn xem lại rồi mới lưu.</div>
+    <div class="note" style="width:540px;font-size:31px"><b>2</b> · “Khớp món trong tủ · chu kỳ 50 ngày”: dầu gội đã có sẵn.</div>
+    <div class="note" style="width:540px;font-size:31px"><b>3</b> · Sau khi lưu, thẻ dầu gội trong tủ đồ có ngày hết dự kiến 15/01/2027.</div>
   </div>
-  <div class="foot" style="left:auto;right:150px">Ảnh chụp sản phẩm thật · hóa đơn tổng hợp do đội tự tạo</div>
   <div class="num">4</div>
 </section>
 
@@ -118,11 +116,11 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
   <div style="display:flex;gap:80px;margin-top:50px;align-items:flex-start">
     <div>
       <div class="small" style="font-weight:600;margin-bottom:10px">Chi tái mua dự phóng theo tháng (triệu đồng)</div>
-      <svg id="bars" width="960" height="560" viewBox="0 0 960 560"></svg>
+      <svg id="bars" width="960" height="620" viewBox="0 0 960 620"></svg>
     </div>
     <div style="flex:1">
       <div class="small" style="font-weight:600;margin-bottom:14px">5 món đến kỳ mua lại trong tháng 2</div>
-      <div class="shot" style="width:640px"><img src="assets/feb_items.png"></div>
+      <div class="shot" style="width:680px"><img src="assets/feb_items.png"></div>
       <div class="small" style="margin-top:20px;width:640px">Ngày mua lại do thuật toán ước tính từ chu kỳ dùng của từng món.</div>
     </div>
   </div>
@@ -137,15 +135,14 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
   <div style="display:flex;gap:56px;margin-top:44px;align-items:flex-start">
     <div style="width:1130px">
       <div class="shot"><img src="assets/chart.png">
-        <div class="box" style="left:33%;top:42%;width:11%;height:26%"></div>
+        <div class="box" style="left:37%;top:53%;width:13.4%;height:33%"></div>
       </div>
-      <div class="note" style="margin-top:26px">Cột <b>vàng</b> là chi tái mua, cột <b>hồng đậm</b> là tiền để dành. Các tháng khác gánh bù, tổng vẫn đúng <b>30.000.000đ</b>.</div>
+      <div class="note" style="margin-top:26px">Cột <b>vàng</b> là chi tái mua, cột <b>hồng đậm</b> là tiền để dành. Các tháng khác gánh bù, tổng vẫn đúng <b>30.000.000đ</b>.<br>Tháng 2 có thể để dành tối đa 2.755.000đ; kế hoạch phân bổ <b>2.500.000đ</b>, tháng 2 còn dư 255.000đ sau khi phân bổ.</div>
     </div>
     <div style="flex:1">
-      <div class="shot" style="width:580px"><img src="assets/feb_panel.png"></div>
+      <div class="shot" style="width:470px;margin-left:auto"><img src="assets/feb_panel.png"></div>
     </div>
   </div>
-  <div class="foot">Ảnh chụp sản phẩm thật · lời giải thích do AI viết từ số liệu của thuật toán</div>
   <div class="num">6</div>
 </section>
 
@@ -153,23 +150,22 @@ h2 em,h1 em{font-style:normal;color:var(--mag)}
 <section class="slide">
   <div class="kicker">Bước 5 · Kiểm tra trước khi mua</div>
   <h2>Định mua kem chống nắng 450.000đ? Món này còn dùng 19 ngày, mua thêm sẽ <em>trễ mục tiêu 2 ngày</em>.</h2>
-  <div class="shot" style="width:1500px;margin:44px auto 0 0">
+  <div class="shot" style="width:1440px;margin:40px 0 0 0">
     <img src="assets/check.png">
-    <div class="box" style="left:.3%;top:30.5%;width:49.4%;height:23%"></div><div class="tag" style="left:-1.2%;top:26%">1</div>
-    <div class="box" style="left:50.5%;top:56.4%;width:49%;height:23%"></div><div class="tag" style="left:49.4%;top:52%">2</div>
+    <div class="box" style="left:.3%;top:30.5%;width:49.4%;height:23%"></div><div class="tag" style="left:.8%;top:24.8%">1</div>
+    <div class="box" style="left:50.5%;top:56.4%;width:49%;height:23%"></div><div class="tag" style="left:51%;top:52.5%">2</div>
   </div>
-  <div style="position:absolute;right:96px;top:380px;width:260px">
+  <div style="position:absolute;left:1580px;top:470px;width:250px">
     <div class="note" style="margin-bottom:60px"><b>1</b> · Cảnh báo trùng đồ</div>
     <div class="note"><b>2</b> · Tác động tới mục tiêu</div>
   </div>
-  <div class="foot">Ảnh chụp sản phẩm thật · bấm “Để sau” thì không ghi giao dịch nào</div>
   <div class="num">7</div>
 </section>
 
 <!-- 8. ĐÁNG TIN -->
 <section class="slide">
   <div class="kicker">Vì sao đáng tin</div>
-  <h2>AI viết lời, thuật toán giữ con số. Câu nào có số lạ sẽ bị loại.</h2>
+  <h2>AI viết lời, thuật toán giữ con số. Lời AI có số ngoài dữ liệu sẽ bị bỏ và thay bằng câu mẫu.</h2>
   <div id="trust" style="display:flex;gap:0;margin-top:90px;align-items:stretch"></div>
   <div style="margin-top:56px;font-size:28px;color:var(--ink)">AI lỗi hoặc chậm: đọc hóa đơn chuyển sang <b>nhập tay</b>, lời khuyên chuyển sang <b>câu mẫu</b>, phần tính toán vẫn chạy.</div>
   <div class="num">8</div>
@@ -193,16 +189,16 @@ const fmt=n=>n.toLocaleString('vi-VN');
 // --- slide 2 timeline
 const items=[['03/02','Vitamin Blackmores',350000],['03/02','Serum Vichy 89 Booster',900000],['04/02','Kem chống nắng La Roche-Posay',450000],['11/02','Cà phê Arabica Cầu Đất',145000],['11/02','Nước hoa Chanel Chance',2400000]];
 document.getElementById('tl').innerHTML=items.map(([d,n,p])=>{
-  const w=Math.max(6,Math.round(p/2400000*200));
-  return `<div style="display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:28px">
-   <span style="width:90px;font-weight:700;color:var(--amber)">${d}</span>
+  const w=Math.max(6,Math.round(p/2400000*110));
+  return `<div style="display:flex;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:27px">
+   <span style="width:110px;font-weight:700;color:#B45309">${d}</span>
    <span style="flex:1">${n}</span>
-   <span style="width:110px"><i style="display:block;height:14px;border-radius:7px;background:var(--amber);width:${w}px"></i></span>
-   <span style="width:150px;text-align:right;font-weight:700">${fmt(p)}</span></div>`}).join('');
+   <span style="width:130px"><i style="display:block;height:14px;border-radius:7px;background:var(--amber);width:${w}px"></i></span>
+   <span style="width:140px;text-align:right;font-weight:700">${fmt(p)}</span></div>`}).join('');
 // --- slide 2 waterfall
 (function(){
   const steps=[['Lương',15000000,'t'],['Chi cố định',-4650000],['Chi sinh hoạt',-2600000],['Chi tái mua',-4245000,'a'],['Đệm 5%',-750000],['Còn để dành',2755000,'r']];
-  const W=920,H=560,base=470,top=50,sc=(base-top)/15000000,bw=110,gap=(W-bw*6)/5;
+  const W=860,H=560,base=470,top=50,sc=(base-top)/15000000,bw=110,gap=(W-bw*6)/5;
   let s='',cur=0;
   steps.forEach(([l,v,k],i)=>{
     const x=i*(bw+gap); let y0,y1;
@@ -210,13 +206,13 @@ document.getElementById('tl').innerHTML=items.map(([d,n,p])=>{
     const yTop=base-Math.max(y0,y1)*sc,h=Math.abs(y1-y0)*sc;
     const col=k==='t'?'#6B6470':k==='a'?'#F59E0B':k==='r'?'#A50064':'#B8AEB5';
     s+=`<rect x="${x}" y="${yTop}" width="${bw}" height="${h}" rx="6" fill="${col}"/>`;
-    s+=`<text x="${x+bw/2}" y="${yTop-12}" text-anchor="middle" font-size="24" font-weight="700" fill="#1F1A1D">${(v<0?'−':'')+fmt(Math.abs(v))}</text>`;
+    s+=`<text x="${x+bw/2}" y="${yTop-12}" text-anchor="middle" font-size="21" font-weight="700" fill="#1F1A1D">${(v<0?'−':'')+fmt(Math.abs(v))}</text>`;
     s+=`<text x="${x+bw/2}" y="${base+34}" text-anchor="middle" font-size="22" fill="#6B6470">${l}</text>`;
   });
   // even-plan line
   const y5=base-5000000*sc;
-  s+=`<line x1="${5*(bw+gap)-40}" x2="${W}" y1="${y5}" y2="${y5}" stroke="#C2262E" stroke-width="4" stroke-dasharray="10 8"/>`;
-  s+=`<text x="${W}" y="${y5-14}" text-anchor="end" font-size="24" font-weight="700" fill="#C2262E">Chia đều cần 5.000.000</text>`;
+  s+=`<line x1="${5*(bw+gap)-10}" x2="${W}" y1="${y5}" y2="${y5}" stroke="#C2262E" stroke-width="4" stroke-dasharray="10 8"/>`;
+  s+=`<text x="${W}" y="${y5-12}" text-anchor="end" font-size="24" font-weight="700" fill="#C2262E">Chia đều: 5.000.000</text>`;
   s+=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#1F1A1D" stroke-width="2"/>`;
   document.getElementById('wf').innerHTML=s;
 })();
@@ -225,21 +221,21 @@ document.getElementById('tl').innerHTML=items.map(([d,n,p])=>{
   const st=[['Hóa đơn','Chụp ảnh, AI đọc từng món','ai'],['Tủ đồ','Mỗi món có chu kỳ và ngày hết','al'],['Dự phóng','Tháng nào phải mua lại gì, bao nhiêu','al'],['Kế hoạch','Chia mục tiêu không đều theo tháng','al'],['Kiểm tra','Cảnh báo trước khi chi','al']];
   let h='';
   st.forEach(([t,d,k],i)=>{
-    h+=`<div style="flex:1;background:#fff;border:2px solid var(--line);border-top:10px solid ${k==='ai'?'#A50064':'#0F766E'};border-radius:18px;padding:34px 28px;min-height:330px">
+    h+=`<div style="flex:1;background:#fff;border:2px solid var(--line);border-top:10px solid ${k==='ai'?'#A50064':'#0F766E'};border-radius:18px;padding:34px 28px;min-height:430px">
       <div style="font-size:26px;font-weight:700;color:var(--grey)">Bước ${i+1}</div>
-      <div style="font-size:48px;font-weight:800;margin:10px 0 18px">${t}</div>
-      <div style="font-size:28px;line-height:1.4">${d}</div></div>`;
-    if(i<4)h+=`<svg width="64" height="330" viewBox="0 0 64 330"><path d="M10 165 H48 M36 147 L54 165 L36 183" stroke="#A50064" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      <div style="font-size:42px;font-weight:800;margin:12px 0 24px;white-space:nowrap">${t}</div>
+      <div style="font-size:31px;line-height:1.4">${d}</div></div>`;
+    if(i<4)h+=`<svg width="64" height="430" viewBox="0 0 64 430"><path d="M10 215 H48 M36 197 L54 215 L36 233" stroke="#A50064" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   });
   document.getElementById('flow').innerHTML=h;
 })();
 // --- slide 5 bars
 (function(){
   const d=[['12/2026',1315000],['01/2027',815000],['02/2027',4245000],['03/2027',1265000],['04/2027',1590000],['05/2027',1265000]];
-  const W=960,base=470,sc=380/4245000,bw=110,gap=(W-bw*6)/5;let s='';
+  const W=960,base=530,sc=440/4245000,bw=110,gap=(W-bw*6)/5;let s='';
   d.forEach(([l,v],i)=>{const x=i*(bw+gap),h=v*sc,hi=i===2;
     s+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="${hi?'#F59E0B':'#E7C98A'}"/>`;
-    s+=`<text x="${x+bw/2}" y="${base-h-14}" text-anchor="middle" font-size="${hi?34:26}" font-weight="${hi?800:600}" fill="#1F1A1D">${(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:3,maximumFractionDigits:3}).replace(/0+$/,'').replace(/,$/,'')}</text>`;
+    s+=`<text x="${x+bw/2}" y="${base-h-14}" text-anchor="middle" font-size="${hi?34:26}" font-weight="${hi?800:600}" fill="#1F1A1D">${(v/1e6).toFixed(3).replace('.',',')}</text>`;
     s+=`<text x="${x+bw/2}" y="${base+36}" text-anchor="middle" font-size="24" fill="${hi?'#1F1A1D':'#6B6470'}" font-weight="${hi?700:400}">${l}</text>`;});
   s+=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#1F1A1D" stroke-width="2"/>`;
   document.getElementById('bars').innerHTML=s;
@@ -248,7 +244,7 @@ document.getElementById('tl').innerHTML=items.map(([d,n,p])=>{
 (function(){
   const c=[['AI (Gemini)','Chỉ đọc và viết',['Đọc ảnh hóa đơn','Phân loại giao dịch','Viết lời giải thích và lời khuyên'],'#A50064','#FBEAF3'],
            ['Thuật toán backend','Chỉ tính',['Chu kỳ dùng, học từ các lần mua','Dự phóng chi tái mua','Chia kế hoạch tiết kiệm theo tháng','Tác động của một khoản chi'],'#0F766E','#E3F3F1'],
-           ['NumberGuard','Chặn số lạ',['Mỗi số trong lời AI phải có trong dữ liệu đã tính','Không khớp: bỏ câu, dùng câu mẫu'],'#1F1A1D','#EEE9EC']];
+           ['NumberGuard','Chặn số lạ',['Mỗi số trong lời AI phải có trong dữ liệu đã tính','Không khớp: bỏ lời AI, dùng câu mẫu'],'#1F1A1D','#EEE9EC']];
   let h='';
   c.forEach(([t,s,l,col,bg],i)=>{
     h+=`<div style="flex:1;background:${bg};border-radius:20px;padding:40px 36px;min-height:420px">
@@ -259,6 +255,9 @@ document.getElementById('tl').innerHTML=items.map(([d,n,p])=>{
   });
   document.getElementById('trust').innerHTML=h;
 })();
+// Xem trên màn hình: thu cả slide vừa khung cửa sổ (không ảnh hưởng khi in PDF)
+function fit(){const z=Math.min(innerWidth/1960,(innerHeight-8)/1100,1);document.documentElement.style.setProperty('--z',z)}
+fit();addEventListener('resize',fit);
 </script>
 </body>
 </html>

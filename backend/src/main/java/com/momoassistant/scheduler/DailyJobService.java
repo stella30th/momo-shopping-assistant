@@ -9,7 +9,6 @@ import java.util.Set;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import com.momoassistant.bill.service.BillService;
 import com.momoassistant.budget.service.BudgetService;
@@ -35,7 +34,6 @@ public class DailyJobService {
     private final BudgetService budgets;
     private final NotificationService notifications;
     private final ApplicationEventPublisher events;
-    private final TransactionTemplate tx;
 
     /**
      * Published after each processed day. Modules that act on calendar milestones
@@ -68,19 +66,6 @@ public class DailyJobService {
         }
         events.publishEvent(new DayProcessedEvent(userId, day));
         log.debug("Daily job user={} day={} new notifications={}", userId, day, created);
-        return created;
-    }
-
-    /**
-     * Runs every day in {@code (from, to]} in order — used by time travel. Each day commits on its own.
-     * Self-invocation bypasses the @Transactional proxy, hence the explicit template.
-     */
-    public int runRange(long userId, LocalDate fromExclusive, LocalDate toInclusive) {
-        int created = 0;
-        for (LocalDate d = fromExclusive.plusDays(1); !d.isAfter(toInclusive); d = d.plusDays(1)) {
-            LocalDate day = d;
-            created += tx.execute(s -> runDay(userId, day));
-        }
         return created;
     }
 }

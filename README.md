@@ -97,6 +97,7 @@ Bấm **"Vào tài khoản demo"**: backend xóa dữ liệu của tài khoản 
 - Đầu vào là 4 file CSV trong `backend/src/main/resources/demo/` (bản sao của `docs/samples/persona/`; sửa cả hai nơi nếu đổi persona).
 - Chỉ nạp **đầu vào** (giao dịch, lịch sử mua, khoản cố định, ngân sách). Chu kỳ học được, ngày hết dự kiến, thông báo và kế hoạch tiết kiệm do chính các thuật toán tính ra.
 - Tài khoản demo có nhãn **Dữ liệu mẫu**, nút **Nạp lại dữ liệu mẫu** và nút **Về ngày gốc**.
+- Khi tài khoản demo tua ngày (+1 / +7 / +30), các ngày bị bỏ qua được tự điền lương, khoản cố định đến hạn và chi tiêu hằng ngày theo nhịp chi của Linh, để kế hoạch tiết kiệm chốt tháng được. Tua lại cùng khoảng ngày không tạo bản ghi trùng. Không tự tạo hóa đơn hay mặt hàng. Mỗi ngày được xử lý trọn gói (giao dịch, job hằng ngày, rồi mới dời ngày ảo), nên tua lỗi giữa chừng thì ngày ảo dừng ở ngày cuối thành công và lần tua sau làm tiếp. Khoản cố định thêm sau ngày đến hạn của tháng hiện tại chỉ bắt đầu từ kỳ kế tiếp (cột `last_settled_month`, migration V4).
 - Tài khoản thật không bị ảnh hưởng: đăng ký mới luôn bắt đầu từ trống; `POST /api/demo/reset` trả 403 với tài khoản không phải demo.
 
 ---

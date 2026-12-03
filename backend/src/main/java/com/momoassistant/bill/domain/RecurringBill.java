@@ -1,5 +1,7 @@
 package com.momoassistant.bill.domain;
 
+import java.time.LocalDate;
+
 import com.momoassistant.category.domain.Category;
 import com.momoassistant.common.persistence.BaseEntity;
 
@@ -39,6 +41,13 @@ public class RecurringBill extends BaseEntity {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    /**
+     * 1st of the latest month whose payment is already accounted for (see V4 migration); the demo time travel
+     * only records months after it. Null: unknown, nothing is accounted for.
+     */
+    @Column(name = "last_settled_month")
+    private LocalDate lastSettledMonth;
 
     public RecurringBill(Long userId) {
         this.userId = userId;

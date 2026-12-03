@@ -4,12 +4,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/app/providers";
 import { TimeTravelBar } from "./time-travel-bar";
 
-const { me, reloadSampleData } = vi.hoisted(() => ({ me: vi.fn(), reloadSampleData: vi.fn() }));
+const { me, reloadSampleData, timeTravel } = vi.hoisted(() => ({
+  me: vi.fn(),
+  reloadSampleData: vi.fn(),
+  timeTravel: vi.fn(),
+}));
 
 vi.mock("@/features/auth/use-me", () => ({ useMe: () => me() }));
 vi.mock("./api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./api")>()),
-  demoApi: { timeTravel: vi.fn(), resetTime: vi.fn(), reloadSampleData },
+  demoApi: { timeTravel, resetTime: vi.fn(), reloadSampleData },
 }));
 
 const demoUser = { data: { demo: true, today: "2026-12-02", simulated: true } };
@@ -26,7 +30,23 @@ function renderBar() {
 describe("TimeTravelBar", () => {
   beforeEach(() => {
     reloadSampleData.mockReset().mockResolvedValue({ today: "2026-12-02", simulated: true, newNotifications: 3 });
+    timeTravel.mockReset();
     vi.restoreAllMocks();
+  });
+
+  it("says how many sample transactions a trip created, and none when the days were already filled", async () => {
+    me.mockReturnValue(demoUser);
+    timeTravel
+      .mockResolvedValueOnce({ today: "2026-12-09", simulated: true, newNotifications: 2, generatedTransactions: 31 })
+      .mockResolvedValueOnce({ today: "2026-12-16", simulated: true, newNotifications: 0, generatedTransactions: 0 });
+    renderBar();
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole("button", { name: "+7 ngày" }));
+    await screen.findByText("2 thông báo mới · 31 giao dịch mẫu");
+
+    await user.click(screen.getByRole("button", { name: "+7 ngày" }));
+    await screen.findByText("Không có thông báo mới");
   });
 
   it("marks the demo account as sample data and offers to reload it", () => {
