@@ -1,13 +1,21 @@
 import { api } from "@/lib/api";
 import type { AppNotification } from "@/features/notifications/api";
 
+export type DashboardLastMonth = {
+  month: string;
+  saved: number;
+  planned: number | null;
+  inPlan: boolean;
+};
+
 export type DashboardGoal = {
   id: number;
   name: string;
   targetAmount: number;
   savedSoFar: number;
+  currentMonth: string;
   monthPlanned: number;
-  monthSoFar: number;
+  lastMonth: DashboardLastMonth | null;
   version: number;
   feasible: boolean;
 };

@@ -14,6 +14,7 @@ import com.momoassistant.common.time.AppClock;
 import com.momoassistant.dashboard.DashboardDtos.DashboardDto;
 import com.momoassistant.dashboard.DashboardDtos.DueBill;
 import com.momoassistant.dashboard.DashboardDtos.GoalProgress;
+import com.momoassistant.dashboard.DashboardDtos.LastMonthProgress;
 import com.momoassistant.dashboard.DashboardDtos.SoonItem;
 import com.momoassistant.dashboard.DashboardDtos.SoonKind;
 import com.momoassistant.inventory.domain.InventoryItem;
@@ -25,6 +26,7 @@ import com.momoassistant.savings.dto.SavingsDtos.MonthDto;
 import com.momoassistant.savings.dto.SavingsDtos.PlanDto;
 import com.momoassistant.savings.service.SavingsPlanService;
 import com.momoassistant.transaction.dto.TransactionDtos.MonthSummary;
+import com.momoassistant.transaction.dto.TransactionDtos.MonthTotals;
 import com.momoassistant.transaction.service.TransactionService;
 
 import lombok.RequiredArgsConstructor;
@@ -51,13 +53,14 @@ public class DashboardService {
         MonthSummary summary = transactions.summary(userId, YearMonth.from(today));
 
         return new DashboardDto(summary.balance(), summary.income(), summary.expense(),
-                goal(userId, today, summary), itemsSoon(userId, today), billsDue(userId, today),
+                goal(userId, today), itemsSoon(userId, today), billsDue(userId, today),
                 notifications.list(userId, LATEST_NOTIFICATIONS).stream().map(NotificationDto::of).toList(),
                 notifications.unreadCount(userId));
     }
 
-    private GoalProgress goal(long userId, LocalDate today, MonthSummary summary) {
+    private GoalProgress goal(long userId, LocalDate today) {
         YearMonth month = YearMonth.from(today);
+        YearMonth prev = month.minusMonths(1);
         return savings.list(userId).stream()
                 .filter(g -> g.status() == SavingsGoal.Status.ACTIVE)
                 .findFirst()
@@ -65,10 +68,33 @@ public class DashboardService {
                     PlanDto plan = savings.plan(userId, g.id(), null);
                     long planned = plan.months().stream().filter(m -> YearMonth.from(m.month()).equals(month))
                             .mapToLong(MonthDto::planned).findFirst().orElse(0);
-                    return new GoalProgress(g.id(), g.name(), g.targetAmount(), plan.savedSoFar(), planned,
-                            Math.max(0, summary.income() - summary.expense()), plan.version(), plan.feasible());
+                    LastMonthProgress lastMonth = lastMonth(userId, prev, plan);
+                    return new GoalProgress(g.id(), g.name(), g.targetAmount(), plan.savedSoFar(), month.atDay(1),
+                            planned, lastMonth, plan.version(), plan.feasible());
                 })
                 .orElse(null);
+    }
+
+    private LastMonthProgress lastMonth(long userId, YearMonth prev, PlanDto plan) {
+        var inPlan = plan.months().stream()
+                .filter(m -> YearMonth.from(m.month()).equals(prev))
+                .findFirst();
+        if (inPlan.isPresent()) {
+            MonthDto row = inPlan.get();
+            long saved = row.actual() != null
+                    ? row.actual()
+                    : surplus(transactions.monthTotals(userId, prev));
+            return new LastMonthProgress(row.month(), saved, row.planned(), true);
+        }
+        MonthTotals prevTotals = transactions.monthTotals(userId, prev);
+        if (prevTotals.income() == 0 && prevTotals.expense() == 0) {
+            return null;
+        }
+        return new LastMonthProgress(prev.atDay(1), surplus(prevTotals), null, false);
+    }
+
+    private static long surplus(MonthTotals totals) {
+        return Math.max(0, totals.income() - totals.expense());
     }
 
     private List<SoonItem> itemsSoon(long userId, LocalDate today) {
